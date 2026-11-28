@@ -1,0 +1,33 @@
+#ifndef BB_DICTIONARY_H
+#define BB_DICTIONARY_H
+
+
+#include "bbFlag.h"
+#include "bbHandle.h"
+#include "engine/data/bbConstants.h"
+
+typedef struct bbDictionary bbDictionary;
+
+
+/// create a new dictionary
+bbFlag bbDictionary_new(bbDictionary** dict, I32 num_bins, I32 min_bin_size);
+
+/// delete an existing dictionary
+bbFlag bbDictionary_delete(bbDictionary* dict);
+
+///Add a key, value pair to the dictionary
+///if the key exists replace its value, return a handle if asked, return bbNone
+///return bbSuccess
+bbFlag bbDictionary_add(bbDictionary* dict, char* key, bbHandle value, bbHandle* entry_handle);
+
+/// remove a key from dictionary
+bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key);
+
+/// remove a key from dictionary
+bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle);
+
+/// get value from key
+bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHandle* entry_handle);
+
+
+#endif //BB_DICTIONARY_H
