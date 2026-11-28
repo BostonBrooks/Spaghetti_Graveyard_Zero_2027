@@ -34,6 +34,7 @@ add_library(bbEngine STATIC
         engine/profiling/bbProfiling.c
         engine/storage/threadsafe_deque/bbThreadedDeque.c
         engine/storage/tree/bbTree.c
+        engine/gui/bbWidgets.c
 
 )
 
@@ -368,5 +369,26 @@ target_compile_options(Test_Tree PRIVATE
         -g
 )
 target_link_options(Test_Tree PRIVATE
+        #-fsanitize=address,undefined
+)
+
+
+add_executable(Test_Widgets
+        games/test_game/maps/stand_alone_tests/Test_Widgets.c
+)
+target_compile_definitions(Test_Widgets PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Widgets PRIVATE
+        bbEngine
+        Test_Game
+)
+target_compile_options(Test_Widgets PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_Widgets PRIVATE
         #-fsanitize=address,undefined
 )
