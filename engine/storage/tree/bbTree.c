@@ -88,30 +88,47 @@ bbFlag bbTreeNode_setParent(bbTree* tree,
     return bbSuccess;
 
 }
-
-bbFlag bbTree_preOrderMap(bbTree* tree,
+bbFlag bbTree_preOrderMapVisible(bbTree* tree,
                             void* element,
                             bbTreeFunction* my_func,
-                            void* cl) {
+                            void* my_func_cl,
+                            bbTreeVisibilityFunction* visibility_func,
+                            void* visibility_func_cl) {
 
     bbAssert(tree != NULL, "Passing a NULL tree\n");
     bbAssert(my_func != NULL, "Passing a NULL my_func\n");
-
+    bbFlag flag;
 
     if (element == NULL) {
         bbHandle root_handle = tree->root;
         if (root_handle.system.generation == BB_POOL_NULL_GENERATION) {
             return bbContinue;
         }
-        bbFlag flag = bbSegmentedPool_lookup(tree->pool,root_handle,&element);
+        flag = bbSegmentedPool_lookup(tree->pool,root_handle,&element);
         bbAssert(flag == bbSuccess, "Pool lookup failed\n");
     }
 
-    bbFlag flag = my_func(tree,element,cl);
-    if (flag == bbBreak) {
-        return bbBreak;
+
+    bbTreeVisibility visibility = {
+        .visit_element = true,
+        .visit_children = true};
+
+    if (visibility_func != NULL) {
+        visibility = visibility_func(tree,element,visibility_func_cl);
     }
-    if (flag == bbSkipChildren) {
+
+    if (visibility.visit_element) {
+        flag = my_func(tree,element,my_func_cl);
+
+        if (flag == bbSkipChildren) {
+            return bbContinue;
+        }
+        if (flag != bbContinue) {
+            return flag;
+        }
+    }
+
+    if (!visibility.visit_children) {
         return bbContinue;
     }
 
@@ -132,16 +149,26 @@ bbFlag bbTree_preOrderMap(bbTree* tree,
     }
     bbAssert(flag == bbSuccess, "Peek list failed\n");
     while (1) {
-        flag = bbTree_preOrderMap(tree,child_element,my_func,cl);
+        flag = bbTree_preOrderMapVisible(
+            tree,
+            child_element,
+            my_func,
+            my_func_cl,
+            visibility_func,
+            visibility_func_cl);
+
         switch (flag) {
             case bbBreak:
                 return bbBreak;
+            case bbFail:
+                return bbFail;
 
             case bbContinue: {
                 bbFlag flag2 = bbSegmentedListHeader_getNext(&tree->list,&node->children, child_element,&child_element);
                 if (flag2 == bbEmpty) {
                     return bbContinue;
                 }
+                //bbDebug("bbSegmentedListHeader_getNext returned %u\n",flag2);
             }
                 break;
 
@@ -155,4 +182,17 @@ bbFlag bbTree_preOrderMap(bbTree* tree,
 
         }
     }
+}
+
+bbFlag bbTree_preOrderMap(bbTree* tree,
+                            void* element,
+                            bbTreeFunction* my_func,
+                            void* cl) {
+
+    return bbTree_preOrderMapVisible(tree,
+                            element,
+                            my_func,
+                            cl,
+                            NULL,
+                            NULL);
 }

@@ -54,7 +54,7 @@ target_compile_options(bbEngine PRIVATE
         -Wpedantic
         #-fsanitize=address,undefined
         -fno-omit-frame-pointer
-        -O3
+        #-O3
         -g
 )
 target_compile_definitions(bbEngine PRIVATE

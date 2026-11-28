@@ -25,7 +25,7 @@ typedef struct bbTreeVisibility {
 } bbTreeVisibility;
 
 typedef bbFlag bbTreeFunction(bbTree* tree, void* element, void* cl);
-typedef bbFlag bbTreeVisibilityFunction(bbTree* tree, void* element, void* cl);
+typedef bbTreeVisibility bbTreeVisibilityFunction(bbTree* tree, void* element, void* cl);
 
 bbFlag bbTree_init(bbTree* tree,
     bbSegmentedPool* pool,
