@@ -23,7 +23,7 @@ add_library(bbEngine STATIC
         engine/storage/deque/bbSegmentedDeque.c
         engine/storage/deque/bbSegmentedDeque_iterator.c
         engine/storage/segmented/bbSegmentedPool3.c
-        engine/storage/segmented/bbSegmentedList.c
+        engine/storage/segmented/bbSegmentedList2.c
         engine/storage/segmented/bbSegmentedList_sort.c
         engine/core/bbCore.c
         engine/core/bbInstruction.c
@@ -55,6 +55,7 @@ target_compile_options(bbEngine PRIVATE
         #-fsanitize=address,undefined
         -fno-omit-frame-pointer
         -O3
+        -g
 )
 target_compile_definitions(bbEngine PRIVATE
         _POSIX_C_SOURCE=200809L
@@ -140,6 +141,7 @@ target_link_libraries(Segmented_List PRIVATE
 target_compile_options(Segmented_List PRIVATE
         -fsanitize=address,undefined
         -fno-omit-frame-pointer
+        -g
 )
 
 target_link_options(Segmented_List PRIVATE
