@@ -1,14 +1,58 @@
 
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "engine/common/bbTerminal.h"
 #include "engine/gui/bbWidgets.h"
+#include "engine/gui/bbWidgets_draw.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
-int main (void) {
+
+static void test_init_widget(void) {
     bbWidgets widgets;
+    bbFlag flag;
 
-    bbWidgets_init(&widgets);
-
+    flag = bbWidgets_init(&widgets);
+    bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
     bbWidget* widget;
-    bbWidget_newEmpty(&widgets, &widget, "ROOT");
+    flag = bbWidget_newEmpty(&widgets, &widget, "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    flag = bbWidget_setRoot(&widgets, "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
+    flag = bbWidget_newEmpty(&widgets, &widget, "CHILD");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    flag = bbWidget_setParent(&widgets, "CHILD", "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
+
+
+    printf("we got this far\n");
+}
+
+static void test_draw_widgets(void) {
+    bbWidgets widgets;
+    bbFlag flag;
+
+    flag = bbWidgets_init(&widgets);
+    bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
+    bbWidget* widget;
+    flag = bbWidget_newEmpty(&widgets, &widget, "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    flag = bbWidget_setRoot(&widgets, "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
+    flag = bbWidget_newEmpty(&widgets, &widget, "CHILD");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    flag = bbWidget_setParent(&widgets, "CHILD", "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
+
+    bbWidgets_draw(&widgets,NULL);
+
+    printf("test_draw_widget\n");
+}
+
+int main (void) {
+    test_init_widget();
+    test_draw_widgets();
+    printf("all widget tests passed\n");
 
 
 }
