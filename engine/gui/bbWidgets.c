@@ -2,7 +2,8 @@
 
 #include <stdalign.h>
 #include <stdlib.h>
-#include <SFML/Graphics/Text.h>
+
+#include "engine/dependencies/CSFML.h"
 
 #include "engine/common/bbTerminal.h"
 

@@ -1,6 +1,6 @@
 #ifndef BB_GUI_H
 #define BB_GUI_H
-#include <SFML/Graphics/Types.h>
+#include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbWidgets.h"
 
 typedef struct bbGUI_app {

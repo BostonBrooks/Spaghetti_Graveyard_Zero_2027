@@ -1,7 +1,7 @@
 #ifndef BB_WIDGETS_H
 #define BB_WIDGETS_H
 
-#include <SFML/Graphics/Color.h>
+#include "engine/dependencies/CSFML.h"
 
 #include "engine/storage/tree/bbTree.h"
 #include "bbScreenCoords.h"

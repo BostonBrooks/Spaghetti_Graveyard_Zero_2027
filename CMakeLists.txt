@@ -13,6 +13,7 @@ set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
+find_package(Lua 5.4 REQUIRED)
 #enable link time optimisation
 #set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 
@@ -438,5 +439,30 @@ target_compile_options(Test_GUI PRIVATE
         -g
 )
 target_link_options(Test_GUI PRIVATE
+        #-fsanitize=address,undefined
+)
+
+
+
+
+add_executable(Test_Lua
+        games/test_game/maps/stand_alone_tests/Test_Lua.c
+)
+target_include_directories(Test_Lua PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Lua PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+target_compile_options(Test_Lua PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_Lua PRIVATE
         #-fsanitize=address,undefined
 )

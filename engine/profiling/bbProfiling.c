@@ -1,8 +1,8 @@
 
 #include "bbProfiling.h"
 
-#include <SFML/System/Clock.h>
 
+#include "engine/dependencies/CSFML.h"
 
 bbFlag bbProfilingData_init(bbProfilingData * data) {
 

@@ -1,8 +1,8 @@
 #include "engine/gui/bbGUI.h"
 
 #include <stdlib.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Window/VideoMode.h>
+
+#include "engine/dependencies/CSFML.h"
 
 #include "bbWidgets_draw.h"
 #include "engine/common/bbTerminal.h"

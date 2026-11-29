@@ -1,6 +1,6 @@
 #ifndef BB_PROFILING_H
 #define BB_PROFILING_H
-#include <SFML/System/Types.h>
+#include "engine/dependencies/CSFML.h"
 
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"

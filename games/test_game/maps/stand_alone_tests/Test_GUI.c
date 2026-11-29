@@ -1,8 +1,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/System/Sleep.h>
+
+#include "engine/dependencies/CSFML.h"
 
 #include "engine/common/bbTerminal.h"
 #include "engine/gui/bbGUI.h"

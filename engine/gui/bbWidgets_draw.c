@@ -1,9 +1,7 @@
 #include "engine/gui/bbWidgets_draw.h"
 
 #include <stdio.h>
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Types.h>
+#include "engine/dependencies/CSFML.h"
 
 #include "bbGUI.h"
 

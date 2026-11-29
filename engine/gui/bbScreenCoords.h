@@ -3,7 +3,7 @@
 #ifndef BB_SCREEN_COORDS_H
 #define BB_SCREEN_COORDS_H
 
-#include <SFML/System/Vector2.h>
+#include "engine/dependencies/CSFML.h"
 #include "engine/common/bbIntTypes.h"
 
 #define SCREEN_POINTS_PER_PIXEL 8
