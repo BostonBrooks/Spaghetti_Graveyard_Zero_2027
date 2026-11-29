@@ -8,7 +8,9 @@ function load_widgets()
 end
 
 function resize_widgets()
+    local w = window_width * points_per_pixel
+    local h = window_height * points_per_pixel
 
-    gui.setRect('ROOT',0,0,window_width*points_per_pixel,window_height*points_per_pixel)
-    gui.setRect('CHILD',window_width*points_per_pixel/4,window_height*points_per_pixel/4,window_width*points_per_pixel/2,window_height*points_per_pixel/2)
+    gui.setRect('ROOT', 0, 0, w, h)
+    gui.setRect('CHILD', w/4, h/4, w/2, h/2)
 end
