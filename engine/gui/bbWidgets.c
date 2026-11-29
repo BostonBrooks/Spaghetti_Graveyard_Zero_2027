@@ -16,6 +16,9 @@ bbFlag bbWidget_initFn(
     bbWidget* widget = (bbWidget*)object;
     *widget = (bbWidget){0};
     bbTreeNode_init(&widget->node);
+    widget->visibility.visit_element = true;
+    widget->visibility.visit_children = true;
+
 
     return bbSuccess;
 }
@@ -47,12 +50,14 @@ bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key) {
     bbAssert(key != NULL, "Passing null key\n");
 
     bbWidget* new_widget;
-    bbHandle new_handle;
-    bbFlag flag = bbSegmentedPool_alloc(widgets->pool, &new_handle,(void**)&new_widget);
+    bbFlag flag = bbSegmentedPool_alloc(widgets->pool, NULL,(void**)&new_widget);
     if (flag != bbSuccess) {
         bbWarning(false,"segmented pool allocation failed\n");
         return flag;
     }
+
+    bbHandle new_handle;
+    new_handle.ptr = new_widget;
     bbHandle dict_handle;
     bbDictionary_add(widgets->dict,key,new_handle,&dict_handle);
 
@@ -64,13 +69,11 @@ bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key) {
 
 bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget_key){
     bbHandle widget_handle;
-    bbWidget* widget;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    flag = bbSegmentedPool_lookup(widgets->pool,widget_handle,(void**)&widget);
-    bbAssert(flag == bbSuccess, "bbSegmentedPool_lookup() failed\n");
-    flag = bbTree_setRoot(&widgets->tree,widget);
-    bbAssert(flag == bbSuccess, "bbTreeNode_setParent() failed\n");
+
+    flag = bbTree_setRoot(&widgets->tree,widget_handle.ptr);
+    bbAssert(flag == bbSuccess, "bbTreeNode_setRoot() failed\n");
 
     return bbSuccess;
 
@@ -78,21 +81,37 @@ bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget_key){
 
 bbFlag bbWidget_setParent(bbWidgets* widgets, char* widget_key, char* parent_key) {
     bbHandle widget_handle;
-    bbWidget* widget;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    flag = bbSegmentedPool_lookup(widgets->pool,widget_handle,(void**)&widget);
-    bbAssert(flag == bbSuccess, "bbSegmentedPool_lookup() failed\n");
+    bbWidget *widget = (bbWidget *) widget_handle.ptr;
     bbHandle parent_handle;
-    bbWidget* parent_widget;
     flag = bbDictionary_lookup(widgets->dict,parent_key,&parent_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    flag = bbSegmentedPool_lookup(widgets->pool,parent_handle,(void**)&parent_widget);
-    bbAssert(flag == bbSuccess, "bbSegmentedPool_lookup() failed\n");
-
+    bbWidget *parent_widget = (bbWidget *) parent_handle.ptr;
     flag = bbTreeNode_setParent(&widgets->tree,widget,parent_widget);
     bbAssert(flag == bbSuccess, "bbTreeNode_setParent() failed\n");
 
     return bbSuccess;
 
+}
+
+
+bbFlag bbWidget_setRect(bbWidgets* widgets, char* widget_key, bbScreenPointsRect rect) {
+    bbHandle widget_handle;
+    bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
+    bbWidget *widget = widget_handle.ptr;
+    widget->rect = rect;
+    return bbSuccess;
+}
+
+
+
+bbFlag bbWidget_setColor(bbWidgets* widgets, char* widget_key, sfColor color) {
+    bbHandle widget_handle;
+    bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
+    bbWidget *widget = widget_handle.ptr;
+    widget->color = color;
+    return bbSuccess;
 }

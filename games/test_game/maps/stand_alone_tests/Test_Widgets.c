@@ -39,12 +39,26 @@ static void test_draw_widgets(void) {
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setRoot(&widgets, "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
+
     flag = bbWidget_newEmpty(&widgets, &widget, "CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setParent(&widgets, "CHILD", "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
 
-    bbWidgets_draw(&widgets,NULL);
+    flag = bbWidget_newEmpty(&widgets, &widget, "SECOND_CHILD");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    widget->visibility.visit_element = false;
+    flag = bbWidget_setParent(&widgets, "SECOND_CHILD", "ROOT");
+    bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
+
+
+
+    flag = bbWidget_newEmpty(&widgets, &widget, "GRANDCHILD");
+    bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
+    flag = bbWidget_setParent(&widgets, "GRANDCHILD", "SECOND_CHILD");
+    bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
+
+    bbWidgets_list(&widgets,NULL);
 
     printf("test_draw_widget\n");
 }

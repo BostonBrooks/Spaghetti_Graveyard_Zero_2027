@@ -37,6 +37,9 @@ add_library(bbEngine STATIC
         engine/gui/bbWidgets.c
         engine/gui/bbWidgets_draw.c
         engine/storage/dictionary/bbDictionary.c
+        engine/gui/bbGUI.c
+        engine/gui/bbScreenCoords.c
+
 
 )
 
@@ -413,5 +416,27 @@ target_compile_options(Test_Dictionary PRIVATE
         -g
 )
 target_link_options(Test_Dictionary PRIVATE
+        #-fsanitize=address,undefined
+)
+
+
+
+add_executable(Test_GUI
+        games/test_game/maps/stand_alone_tests/Test_GUI.c
+)
+target_compile_definitions(Test_GUI PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_GUI PRIVATE
+        bbEngine
+        Test_Game
+)
+target_compile_options(Test_GUI PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_GUI PRIVATE
         #-fsanitize=address,undefined
 )

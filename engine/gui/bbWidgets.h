@@ -4,15 +4,14 @@
 #include <SFML/Graphics/Color.h>
 
 #include "engine/storage/tree/bbTree.h"
-#include "engine/graphics/bbScreenCoords.h"
+#include "bbScreenCoords.h"
 #include "engine/storage/dictionary/bbDictionary.h"
 typedef struct bbWidget {
     bbTreeNode node;
     bbScreenPointsRect rect;
     sfColor color;
     bbHandle dict_handle;
-    bool visible;
-    bool children_visible;
+    bbTreeVisibility visibility;
 
 } bbWidget;
 
@@ -34,5 +33,7 @@ bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key);
 bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget);
 bbFlag bbWidget_setParent(bbWidgets* widgets, char* widget, char* parent);
 
+bbFlag bbWidget_setRect(bbWidgets* widgets, char* widget, bbScreenPointsRect rect);
+bbFlag bbWidget_setColor(bbWidgets* widgets, char* widget, sfColor color);
 
 #endif //BB_WIDGETS_H
