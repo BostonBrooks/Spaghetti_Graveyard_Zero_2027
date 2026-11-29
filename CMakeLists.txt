@@ -551,3 +551,31 @@ set_target_properties(Test_Lua_Code PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
 )
+
+
+add_executable(Test_Lua_Resize
+        games/test_game/maps/test_lua/Test_Lua_Resize.c
+)
+target_include_directories(Test_Lua_Resize PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua_Resize PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Lua_Resize PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+target_compile_options(Test_Lua_Resize PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_Lua_Resize PRIVATE
+        #-fsanitize=address,undefined
+)
+
+set_target_properties(Test_Lua_Resize PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
+)
