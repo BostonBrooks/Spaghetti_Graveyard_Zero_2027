@@ -1,10 +1,9 @@
 #ifndef BB_DICTIONARY_H
 #define BB_DICTIONARY_H
+#include "engine/common/bbFlag.h"
+#include "engine/common/bbHandle.h"
+#include "engine/common/bbIntTypes.h"
 
-
-#include "bbFlag.h"
-#include "bbHandle.h"
-#include "engine/data/bbConstants.h"
 
 typedef struct bbDictionary bbDictionary;
 
@@ -28,6 +27,9 @@ bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle);
 
 /// get value from key
 bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHandle* entry_handle);
+
+/// get key from entry_handle
+bbFlag bbDictionary_getKey(bbDictionary* dict, char* key, bbHandle entry_handle);
 
 
 #endif //BB_DICTIONARY_H

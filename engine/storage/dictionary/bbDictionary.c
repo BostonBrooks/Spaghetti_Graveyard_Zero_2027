@@ -1,7 +1,13 @@
-#include "engine/logic/bbDictionary.h"
+#include "engine/storage/dictionary/bbDictionary.h"
 
 #include <stdlib.h>
 #include <string.h>
+
+#include "engine/common/bbFlag.h"
+#include "engine/common/bbHandle.h"
+#include "engine/common/bbIntTypes.h"
+#include "engine/common/bbString.h"
+#include "engine/common/bbTerminal.h"
 
 #define KEY_LENGTH 32
 
@@ -18,7 +24,7 @@ typedef struct {
 } bbDictionary_bin;
 
 
-typedef struct {
+typedef struct bbDictionary {
     I32 num_bins;
     I32 min_bin_size;
     bbDictionary_bin bins[];
@@ -85,7 +91,7 @@ static bbFlag bbDictionary_increase_bin_size(bbDictionary* dict, I32 bin_number)
 
     for (I32 i = old_size; i<new_size; i++) {
         new_entries[i].hash = 0;
-        new_entries[i].value = no_handle;
+        new_entries[i].value = (bbHandle){0};
         new_entries[i].key[0] = 0;
     }
     bin->entries = new_entries;
@@ -107,12 +113,12 @@ bbFlag bbDictionary_add(bbDictionary* dict, char* key, bbHandle value,bbHandle* 
         if (bin->entries[i].hash == hash && 0 == strcmp(bin->entries[i].key, key)) {
 
                 bin->entries[i].value = value;
-                if (entry_handle == NULL) return bbNone;
+                if (entry_handle == NULL) return bbFull;
                 bbHandle new_handle;
-                new_handle.bloated.index = bin_number;
-                new_handle.bloated.collision = i;
+                new_handle.vec2u.x = bin_number;
+                new_handle.vec2u.y = i;
                 *entry_handle = new_handle;
-                return bbNone;
+                return bbFull;
 
         }
     }
@@ -122,12 +128,12 @@ bbFlag bbDictionary_add(bbDictionary* dict, char* key, bbHandle value,bbHandle* 
         if (bin->entries[i].hash == 0) {
             bin->entries[i].hash = hash;
             bin->entries[i].value = value;
-            bbStr_putStr(bin->entries[i].key, key, KEY_LENGTH);
+            bbStr_setStr(bin->entries[i].key, key, KEY_LENGTH);
 
             if (entry_handle == NULL) return bbSuccess;
             bbHandle new_handle;
-            new_handle.bloated.index = bin_number;
-            new_handle.bloated.collision = i;
+            new_handle.vec2u.x = bin_number;
+            new_handle.vec2u.y = i;
             *entry_handle = new_handle;
             return bbSuccess;
         }
@@ -138,12 +144,12 @@ bbFlag bbDictionary_add(bbDictionary* dict, char* key, bbHandle value,bbHandle* 
 
     bin->entries[old_bin_size].hash = hash;
     bin->entries[old_bin_size].value = value;
-    bbStr_putStr(bin->entries[old_bin_size].key, key, KEY_LENGTH);
+    bbStr_setStr(bin->entries[old_bin_size].key, key, KEY_LENGTH);
 
     if (entry_handle == NULL) return bbSuccess;
     bbHandle new_handle;
-    new_handle.bloated.index = bin_number;
-    new_handle.bloated.collision = old_bin_size;
+    new_handle.vec2u.x = bin_number;
+    new_handle.vec2u.y = old_bin_size;
     *entry_handle = new_handle;
     return bbSuccess;
 
@@ -163,14 +169,14 @@ bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHan
                 *value = bin->entries[i].value;
                 if (entry_handle == NULL) return bbSuccess;
                 bbHandle new_handle;
-                new_handle.bloated.index = bin_number;
-                new_handle.bloated.collision = i;
+                new_handle.vec2u.x = bin_number;
+                new_handle.vec2u.y = i;
                 *entry_handle = new_handle;
                 return bbSuccess;
 
         }
     }
-    return bbNone;
+    return bbEmpty;
 }
 
 bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key) {
@@ -181,19 +187,19 @@ bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key) {
     for (U32 i=0; i<old_bin_size; i++) {
         if (bin->entries[i].hash == hash && 0 == strcmp(bin->entries[i].key, key)) {
 
-            bin->entries[i].value = no_handle;
+            bin->entries[i].value = (bbHandle){0};
             bin->entries[i].hash = 0;
             bin->entries[i].key[0] = 0;
             return bbSuccess;
 
         }
     }
-    return bbNone;
+    return bbEmpty;
 }
 
 bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle) {
-    U32 bin_number = entry_handle.bloated.index;
-    U32 bin_index = entry_handle.bloated.collision;
+    U32 bin_number = entry_handle.vec2u.x;
+    U32 bin_index = entry_handle.vec2u.y;
 
     bbAssert(bin_number < dict->num_bins, "index out of bounds\n");
 
@@ -203,7 +209,24 @@ bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle) {
     bbDictionary_entry * entry = &bin->entries[bin_index];
 
     entry->hash = 0;
-    entry->value = no_handle;
+    entry->value = (bbHandle){0};
     entry->key[0] = 0;
+    return bbSuccess;
+}
+
+
+bbFlag bbDictionary_getKey(bbDictionary* dict, char* key, bbHandle entry_handle) {
+    U32 bin_number = entry_handle.vec2u.x;
+    U32 bin_index = entry_handle.vec2u.y;
+
+    bbAssert(bin_number < dict->num_bins, "index out of bounds\n");
+
+    bbDictionary_bin* bin = &dict->bins[bin_number];
+    bbAssert(bin_index < bin->size, "index out of bounds\n");
+
+    bbDictionary_entry * entry = &bin->entries[bin_index];
+
+    bbStr_setStr(key, entry->key, KEY_LENGTH);
+
     return bbSuccess;
 }

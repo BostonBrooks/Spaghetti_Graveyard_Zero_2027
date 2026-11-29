@@ -12,11 +12,19 @@ typedef struct
     U16 generation;
 } bbSystem_Handle;
 
+typedef struct
+{
+    U32 x;
+    U32 y;
+} bbVec2u;
+
+
 typedef union {
     void* ptr;
     U64 u64;
     bbSystem_Handle system;
     I64 i64;
+    bbVec2u vec2u;
 } bbHandle;
 
 
