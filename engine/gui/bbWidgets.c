@@ -45,7 +45,10 @@ bbFlag bbWidgets_init(bbWidgets* widgets) {
 }
 
 
-bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key) {
+bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, const char* key) {
+
+    bbDebug("key = %s\n", key);
+
     bbAssert(widgets != NULL, "Passing null widgets object\n");
     bbAssert(widget != NULL, "Passing null widget pointer\n");
     bbAssert(key != NULL, "Passing null key\n");
@@ -68,7 +71,7 @@ bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key) {
     return bbSuccess;
 }
 
-bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget_key){
+bbFlag bbWidget_setRoot(bbWidgets* widgets, const char* widget_key){
     bbHandle widget_handle;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
@@ -80,7 +83,7 @@ bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget_key){
 
 }
 
-bbFlag bbWidget_setParent(bbWidgets* widgets, char* widget_key, char* parent_key) {
+bbFlag bbWidget_setParent(bbWidgets* widgets, const  char* widget_key, const  char* parent_key) {
     bbHandle widget_handle;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
@@ -97,7 +100,7 @@ bbFlag bbWidget_setParent(bbWidgets* widgets, char* widget_key, char* parent_key
 }
 
 
-bbFlag bbWidget_setRect(bbWidgets* widgets, char* widget_key, bbScreenPointsRect rect) {
+bbFlag bbWidget_setRect(bbWidgets* widgets, const  char* widget_key, bbScreenPointsRect rect) {
     bbHandle widget_handle;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
@@ -108,7 +111,7 @@ bbFlag bbWidget_setRect(bbWidgets* widgets, char* widget_key, bbScreenPointsRect
 
 
 
-bbFlag bbWidget_setColor(bbWidgets* widgets, char* widget_key, sfColor color) {
+bbFlag bbWidget_setColor(bbWidgets* widgets, const  char* widget_key, sfColor color) {
     bbHandle widget_handle;
     bbFlag flag = bbDictionary_lookup(widgets->dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");

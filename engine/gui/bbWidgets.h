@@ -28,12 +28,12 @@ bbFlag bbWidget_initFn(
 
 bbFlag bbWidgets_init(bbWidgets* widgets);
 
-bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, char* key);
+bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, const char* key);
 
-bbFlag bbWidget_setRoot(bbWidgets* widgets, char* widget);
-bbFlag bbWidget_setParent(bbWidgets* widgets, char* widget, char* parent);
+bbFlag bbWidget_setRoot(bbWidgets* widgets, const char* widget);
+bbFlag bbWidget_setParent(bbWidgets* widgets, const char* widget, const char* parent);
 
-bbFlag bbWidget_setRect(bbWidgets* widgets, char* widget, bbScreenPointsRect rect);
-bbFlag bbWidget_setColor(bbWidgets* widgets, char* widget, sfColor color);
+bbFlag bbWidget_setRect(bbWidgets* widgets, const char* widget, bbScreenPointsRect rect);
+bbFlag bbWidget_setColor(bbWidgets* widgets, const char* widget, sfColor color);
 
 #endif //BB_WIDGETS_H

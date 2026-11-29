@@ -1,10 +1,11 @@
-#include "engine/gui/bbGUI.h"
+
 
 #include <stdlib.h>
 
 #include "engine/dependencies/CSFML.h"
-
-#include "bbWidgets_draw.h"
+#include "engine/gui/bbGUI.h"
+#include "engine/gui/bbWidgets_draw.h"
+#include "engine/gui/bbWidgets_lua.h"
 #include "engine/common/bbTerminal.h"
 
 
@@ -33,6 +34,16 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
     gui->window = window;
 
     bbFlag flag = bbWidgets_init(&gui->widgets);
-
+    bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
+    flag = bbLuaGui_init(&gui->widgets,&gui->lua);
+    bbAssert(flag == bbSuccess, "bbLuaGui_init() failed\n");
+    flag = bbWidgetsLua_init(&gui->lua);
     return bbSuccess;
+}
+
+
+
+bbFlag bbGUI_quit(bbGUI_app* gui)
+{
+    bbNotImplemented()
 }

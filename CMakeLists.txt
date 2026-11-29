@@ -17,6 +17,11 @@ find_package(Lua 5.4 REQUIRED)
 #enable link time optimisation
 #set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 
+# Allow includes relative to the repository root
+include_directories(bbEngine PUBLIC
+        ${PROJECT_SOURCE_DIR}
+        ${LUA_INCLUDE_DIR}
+)
 
 # Engine library
 add_library(bbEngine STATIC
@@ -40,6 +45,8 @@ add_library(bbEngine STATIC
         engine/storage/dictionary/bbDictionary.c
         engine/gui/bbGUI.c
         engine/gui/bbScreenCoords.c
+        engine/gui/bbLuaGui.c
+        engine/gui/bbWidgets_lua.c
 
 
 )
@@ -47,6 +54,7 @@ add_library(bbEngine STATIC
 # Allow includes relative to the repository root
 target_include_directories(bbEngine PUBLIC
         ${PROJECT_SOURCE_DIR}
+        ${LUA_LIBRARIES}
 )
 target_link_libraries(bbEngine PRIVATE
         csfml-graphics
@@ -83,6 +91,7 @@ target_link_libraries(Test_Game PUBLIC
 # Allow includes relative to the repository root
 target_include_directories(Test_Game PUBLIC
         ${PROJECT_SOURCE_DIR}
+        ${LUA_LIBRARIES}
 )
 target_link_libraries(Test_Game PRIVATE
         csfml-graphics
@@ -464,5 +473,28 @@ target_compile_options(Test_Lua PRIVATE
         -g
 )
 target_link_options(Test_Lua PRIVATE
+        #-fsanitize=address,undefined
+)
+
+
+add_executable(Lua_Test_Map
+        games/test_game/maps/test_lua/Test_Lua_Init.c
+)
+target_include_directories(Lua_Test_Map PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Lua_Test_Map PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+target_compile_options(Lua_Test_Map PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Lua_Test_Map PRIVATE
         #-fsanitize=address,undefined
 )
