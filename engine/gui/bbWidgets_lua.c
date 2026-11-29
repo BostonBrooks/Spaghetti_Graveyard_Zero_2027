@@ -24,17 +24,14 @@ static int bbLuaGui_newEmpty(lua_State* L)
     return 0;
 }
 
-static int bbLuaGui_newEmpty(lua_State* L)
+static int bbLuaGui_setRoot(lua_State* L)
 {
     bbLuaGui* luaGui =
         lua_touserdata(L, lua_upvalueindex(1));
 
     const char* key = luaL_checkstring(L, 1);
 
-    bbWidget* widget;
-
-    bbFlag flag = bbWidget_newEmpty(
-        luaGui->widgets, &widget, (char*)key);
+    bbFlag flag = bbWidget_setRoot(luaGui->widgets,(char*)key);
 
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to create widget '%s'", key);
@@ -42,13 +39,83 @@ static int bbLuaGui_newEmpty(lua_State* L)
     return 0;
 }
 
+static int bbLuaGui_setParent(lua_State* L)
+{
+    bbLuaGui* luaGui =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+    const char* key = luaL_checkstring(L, 1);
+    const char* parent = luaL_checkstring(L, 2);
+
+    bbFlag flag = bbWidget_setParent(
+        luaGui->widgets,(char*)key, (char*)parent);
+
+    if (flag != bbSuccess)
+        return luaL_error(L,
+            "Failed to set parent of widget '%s' to '%s'",
+            key, parent);
+
+    return 0;
+}
+
+
+static int bbLuaGui_setRect(lua_State* L)
+{
+    bbLuaGui* luaGui =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+    const char* key = luaL_checkstring(L, 1);
+    const lua_Integer position_x = luaL_checkinteger(L, 2);
+    const lua_Integer position_y = luaL_checkinteger(L, 3);
+    const lua_Integer size_x = luaL_checkinteger(L, 4);
+    const lua_Integer size_y = luaL_checkinteger(L, 5);
+
+    bbScreenPointsRect rect;
+    rect.position.x = (I32)position_x;
+    rect.position.y = (I32)position_y;
+    rect.size.x = (I32)size_x;
+    rect.size.y = (I32)size_y;
+
+    bbFlag flag = bbWidget_setRect(
+        luaGui->widgets,(char*)key, rect);
+
+    if (flag != bbSuccess)
+        return luaL_error(L,
+            "Failed to set position of widget '%s'",key);
+
+    return 0;
+}
+
+static int bbLuaGui_setColor(lua_State* L)
+{
+    bbLuaGui* luaGui =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+    const char* key = luaL_checkstring(L, 1);
+    lua_Integer value = luaL_checkinteger(L, 2);
+
+    if (value < 0 || value > UINT32_MAX)
+    {
+        return luaL_error(L, "Invalid RGBA color");
+    }
+
+    sfColor color = sfColor_fromInteger((uint64_t)value);
+
+    bbFlag flag = bbWidget_setColor(luaGui->widgets,(char*)key, color);
+
+    if (flag != bbSuccess)
+        return luaL_error(L,"failed to set color of widget '%s'",key);
+
+    return 0;
+}
+
 static const luaL_Reg guiFunctions[] =
 {
     {"newEmpty",  bbLuaGui_newEmpty},
-   // {"setRoot",   bbLuaGui_setRoot},
-   // {"setParent", bbLuaGui_setParent},
-   // {"setRect",   bbLuaGui_setRect},
-   // {"setColor",  bbLuaGui_setColor},
+    {"setRoot",   bbLuaGui_setRoot},
+    {"setParent", bbLuaGui_setParent},
+    {"setRect",   bbLuaGui_setRect},
+    {"setColor",  bbLuaGui_setColor},
     {NULL, NULL}
 };
 

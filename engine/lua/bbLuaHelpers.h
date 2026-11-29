@@ -28,4 +28,34 @@ static void set_global_integer(
              lua_tostring((L), -1));                       \
 } while (0)
 
+#define bbLua_doFile(L, filename) do {                   \
+    int status = luaL_dofile((L), (filename));           \
+    bbAssert(status == LUA_OK, "Lua error: %s\n",        \
+             lua_tostring((L), -1));                     \
+} while (0)
+
+#define BB_LUA_COLOR(L, name) do {                       \
+    lua_pushinteger((L), sfColor_toInteger(sf##name));   \
+    lua_setfield((L), -2, #name);                        \
+} while (0)
+
+
+
+static void bbLuaGui_registerColors(lua_State* L)
+{
+    lua_newtable(L);
+
+    BB_LUA_COLOR(L, Black);
+    BB_LUA_COLOR(L, White);
+    BB_LUA_COLOR(L, Red);
+    BB_LUA_COLOR(L, Green);
+    BB_LUA_COLOR(L, Blue);
+    BB_LUA_COLOR(L, Yellow);
+    BB_LUA_COLOR(L, Magenta);
+    BB_LUA_COLOR(L, Cyan);
+    BB_LUA_COLOR(L, Transparent);
+
+    lua_setglobal(L, "Color");
+}
+
 #endif

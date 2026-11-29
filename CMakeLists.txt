@@ -477,24 +477,51 @@ target_link_options(Test_Lua PRIVATE
 )
 
 
-add_executable(Lua_Test_Map
+add_executable(Test_Lua_Init
         games/test_game/maps/test_lua/Test_Lua_Init.c
 )
-target_include_directories(Lua_Test_Map PRIVATE ${LUA_INCLUDE_DIR})
-target_compile_definitions(Test_Lua PRIVATE
+target_include_directories(Test_Lua_Init PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua_Init PRIVATE
         _POSIX_C_SOURCE=200809L
 )
-target_link_libraries(Lua_Test_Map PRIVATE
+target_link_libraries(Test_Lua_Init PRIVATE
         bbEngine
         Test_Game
         ${LUA_LIBRARIES}
 )
-target_compile_options(Lua_Test_Map PRIVATE
+target_compile_options(Test_Lua_Init PRIVATE
         #-fsanitize=address,undefined
         -fno-omit-frame-pointer
         -O3
         -g
 )
-target_link_options(Lua_Test_Map PRIVATE
+target_link_options(Test_Lua_Init PRIVATE
         #-fsanitize=address,undefined
+)
+
+add_executable(Test_Lua_Script
+        games/test_game/maps/test_lua/Test_Lua_Script.c
+)
+target_include_directories(Test_Lua_Script PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua_Script PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Lua_Script PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+target_compile_options(Test_Lua_Script PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_Lua_Script PRIVATE
+        #-fsanitize=address,undefined
+)
+
+set_target_properties(Test_Lua_Script PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
 )

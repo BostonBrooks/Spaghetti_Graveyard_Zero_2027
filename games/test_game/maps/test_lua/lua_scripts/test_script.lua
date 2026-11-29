@@ -1,0 +1,8 @@
+gui.newEmpty('ROOT')
+gui.setRoot('ROOT')
+gui.setRect('ROOT',0,0,5760,3840)
+gui.setColor('ROOT',Color.White)
+gui.newEmpty('CHILD')
+gui.setParent('CHILD', 'ROOT')
+gui.setRect('CHILD',400,400,800,800)
+gui.setColor('CHILD',Color.Cyan)

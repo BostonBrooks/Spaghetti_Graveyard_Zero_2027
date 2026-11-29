@@ -14,6 +14,6 @@ bbFlag bbLuaGui_init(bbWidgets* widgets, bbLuaGui* lua_gui)
     luaL_openlibs(L);
     lua_gui->L = L;
     bbLua_dostring(L, "print('Hello from Lua!')");
-
+    bbLuaGui_registerColors(L);
     return bbSuccess;
 }

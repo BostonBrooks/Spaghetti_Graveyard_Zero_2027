@@ -47,8 +47,6 @@ bbFlag bbWidgets_init(bbWidgets* widgets) {
 
 bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, const char* key) {
 
-    bbDebug("key = %s\n", key);
-
     bbAssert(widgets != NULL, "Passing null widgets object\n");
     bbAssert(widget != NULL, "Passing null widget pointer\n");
     bbAssert(key != NULL, "Passing null key\n");
