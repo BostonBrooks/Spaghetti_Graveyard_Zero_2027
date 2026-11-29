@@ -47,8 +47,6 @@ add_library(bbEngine STATIC
         engine/gui/bbScreenCoords.c
         engine/gui/bbLuaGui.c
         engine/gui/bbWidgets_lua.c
-
-
 )
 
 # Allow includes relative to the repository root
@@ -522,6 +520,34 @@ target_link_options(Test_Lua_Script PRIVATE
 )
 
 set_target_properties(Test_Lua_Script PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
+)
+
+
+add_executable(Test_Lua_Code
+        games/test_game/maps/test_lua/Test_Lua_Code.c
+)
+target_include_directories(Test_Lua_Code PRIVATE ${LUA_INCLUDE_DIR})
+target_compile_definitions(Test_Lua_Code PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Lua_Code PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+target_compile_options(Test_Lua_Code PRIVATE
+        #-fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -O3
+        -g
+)
+target_link_options(Test_Lua_Code PRIVATE
+        #-fsanitize=address,undefined
+)
+
+set_target_properties(Test_Lua_Code PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
 )
