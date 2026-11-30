@@ -104,3 +104,21 @@ bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
 
     return bbFail;
 }
+
+
+bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 window, U32 height, U32 width) {
+
+    lua_State* L = gui_app->lua.L;
+    lua_getglobal(L, "resize_widgets2");
+
+    lua_pushinteger(L, window);
+    lua_pushinteger(L, width);
+    lua_pushinteger(L, height);
+
+    if (lua_pcall(L, 3, 0, 0) != LUA_OK) {
+        fprintf(stderr, "Lua error: %s\n", lua_tostring(L, -1));
+        lua_pop(L, 1);
+    }
+
+    return bbSuccess;
+}

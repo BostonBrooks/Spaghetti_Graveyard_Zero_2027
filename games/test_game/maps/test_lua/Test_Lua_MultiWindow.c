@@ -24,41 +24,40 @@ int main(void) {
 
     bbWindows_draw(&gui_app);
     while (1) {
-        sfEvent event;
+        for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
 
-        while (sfRenderWindow_pollEvent(gui_app.windows->window, &event)) {
-            if (event.type == sfEvtClosed)
-                exit(0);
+            if (gui_app.windows[i].window == NULL) continue;
 
-            if (event.type == sfEvtResized) {
+            sfEvent event;
+
+            while (sfRenderWindow_pollEvent(gui_app.windows[i].window, &event)) {
+                if (event.type == sfEvtClosed)
+                    exit(0);
+
+                if (event.type == sfEvtResized) {
 #ifdef BB_CSFML3
-                U32 new_width = event.size.size.x;
-                U32 new_height = event.size.size.y;
+                    U32 new_width = event.size.size.x;
+                    U32 new_height = event.size.size.y;
 #else
-                U32 new_width = event.size.width;
-                U32 new_height = event.size.height;
+                    U32 new_width = event.size.width;
+                    U32 new_height = event.size.height;
 
 #endif
-                sfFloatRect visibleArea = {
-                    0.f, 0.f,
-                    (float)new_width,
-                    (float)new_height
-                };
+                    sfFloatRect visibleArea = {
+                        0.f, 0.f,
+                        (float)new_width,
+                        (float)new_height
+                    };
 
-                sfView* view = sfView_createFromRect(visibleArea);
-                sfRenderWindow_setView(gui_app.windows->window, view);
-                sfView_destroy(view);
+                    sfView* view = sfView_createFromRect(visibleArea);
+                    sfRenderWindow_setView(gui_app.windows[i].window, view);
+                    sfView_destroy(view);
 
-                set_global_integer(gui_app.lua.L,
-                                   "window_height", new_height);
-                set_global_integer(gui_app.lua.L,
-                                   "window_width", new_width);
-
-                bbLua_dostring(gui_app.lua.L, "resize_widgets()");
+                    bbWindow_resizeWidgets(&gui_app, i, new_height, new_width);
+                }
             }
         }
 
-        sfRenderWindow_clear(gui_app.windows->window, sfBlack);
 
         bbWindows_draw(&gui_app);
         bbWindows_display(&gui_app);

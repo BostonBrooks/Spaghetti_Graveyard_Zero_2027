@@ -29,5 +29,7 @@ bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
 bbFlag bbWindows_draw(bbGUI_app *gui_app);
 bbFlag bbWindows_display(bbGUI_app *gui_app);
 
+bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 index, U32 height, U32 width);
+
 
 #endif //BB_WINDOW_H
