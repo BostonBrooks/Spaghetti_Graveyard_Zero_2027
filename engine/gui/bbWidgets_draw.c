@@ -54,7 +54,7 @@ bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
     };
 
     bbFlag flag = bbTree_preOrderMapVisible(
-         &gui_app->widgets.tree,
+         &gui_app->window->widget_tree,
         NULL,
         bbWidgets_list_fn,
         &args,

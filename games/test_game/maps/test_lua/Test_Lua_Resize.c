@@ -29,7 +29,7 @@ int main(void) {
 
     bbWidgets_draw(
         &gui_app,
-        &gui_app.widgets.tree,
+        &gui_app.window->widget_tree,
         bbWidgets_draw_fn,
         &args);
 
@@ -66,7 +66,7 @@ int main(void) {
         sfRenderWindow_clear(gui_app.window->window, sfBlack);
 
         bbWidgets_draw(&gui_app,
-            &gui_app.widgets.tree,
+            &gui_app.window->widget_tree,
             bbWidgets_draw_fn,
             &args);
 

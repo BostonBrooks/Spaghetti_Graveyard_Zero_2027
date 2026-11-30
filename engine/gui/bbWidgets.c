@@ -37,7 +37,7 @@ bbFlag bbWidgets_init(bbGUI_app* gui_app, bbWidgets* widgets) {
     NULL);
 
     bbFlag flag;
-    flag = bbTree_init(&widgets->tree,widgets->pool, offsetof(bbWidget,node));
+    flag = bbTree_init(&gui_app->window->widget_tree,widgets->pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
     flag = bbDictionary_new(&widgets->dict,193,8);
     bbAssert(flag == bbSuccess, "bbDictionary_new() failed\n");
@@ -78,7 +78,7 @@ bbFlag bbWidget_setRoot(bbGUI_app* gui_app, U32 window, const char* widget_key){
     bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
 
-    flag = bbTree_setRoot(&gui_app->widgets.tree,widget_handle.ptr);
+    flag = bbTree_setRoot(&gui_app->window->widget_tree,widget_handle.ptr);
     bbAssert(flag == bbSuccess, "bbTreeNode_setRoot() failed\n");
 
     return bbSuccess;
@@ -94,7 +94,7 @@ bbFlag bbWidget_setParent(bbGUI_app* gui_app, const  char* widget_key, const  ch
     flag = bbDictionary_lookup(gui_app->widgets.dict,parent_key,&parent_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
     bbWidget *parent_widget = (bbWidget *) parent_handle.ptr;
-    flag = bbTreeNode_setParent(&gui_app->widgets.tree,widget,parent_widget);
+    flag = bbTreeNode_setParent(&gui_app->window->widget_tree,widget,parent_widget);
     bbAssert(flag == bbSuccess, "bbTreeNode_setParent() failed\n");
 
     return bbSuccess;

@@ -20,7 +20,6 @@ typedef struct bbWidget {
 
 typedef struct bbWidgets {
     bbSegmentedPool* pool;
-    bbTree tree;
     bbDictionary* dict;
 } bbWidgets;
 
