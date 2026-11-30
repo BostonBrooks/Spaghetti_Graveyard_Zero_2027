@@ -12,7 +12,7 @@
 #define KEY_LENGTH 32
 
 typedef struct {
-    char key[KEY_LENGTH];
+    char* key;
     //hash should always be non-zero
     U32 hash;
     bbHandle value;
@@ -92,7 +92,7 @@ static bbFlag bbDictionary_increase_bin_size(bbDictionary* dict, I32 bin_number)
     for (I32 i = old_size; i<new_size; i++) {
         new_entries[i].hash = 0;
         new_entries[i].value = (bbHandle){0};
-        new_entries[i].key[0] = 0;
+        new_entries[i].key = NULL;
     }
     bin->entries = new_entries;
     bin->size = new_size;
@@ -128,7 +128,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
         if (bin->entries[i].hash == 0) {
             bin->entries[i].hash = hash;
             bin->entries[i].value = value;
-            bbStr_setStr(bin->entries[i].key, key, KEY_LENGTH);
+            bbStr_duplicate(&bin->entries[i].key, key);
 
             if (entry_handle == NULL) return bbSuccess;
             bbHandle new_handle;
@@ -144,7 +144,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
 
     bin->entries[old_bin_size].hash = hash;
     bin->entries[old_bin_size].value = value;
-    bbStr_setStr(bin->entries[old_bin_size].key, key, KEY_LENGTH);
+    bbStr_duplicate(&bin->entries[old_bin_size].key, key);
 
     if (entry_handle == NULL) return bbSuccess;
     bbHandle new_handle;
@@ -189,7 +189,8 @@ bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key) {
 
             bin->entries[i].value = (bbHandle){0};
             bin->entries[i].hash = 0;
-            bin->entries[i].key[0] = 0;
+            free(bin->entries[i].key);
+            bin->entries[i].key = NULL;
             return bbSuccess;
 
         }
