@@ -4,7 +4,7 @@
 #include "engine/gui/bbGUI.h"
 #include "engine/common/bbTerminal.h"
 
-
+#include "engine/gui/bbWindows_lua.inc"
 
 static int bbLuaGui_newEmpty(lua_State* L)
 {
@@ -119,13 +119,16 @@ static int bbLuaGui_setColor(lua_State* L)
 
 static const luaL_Reg guiFunctions[] =
 {
-    {"newEmpty",  bbLuaGui_newEmpty},
-    {"setRoot",   bbLuaGui_setRoot},
+    {"newEmpty", bbLuaGui_newEmpty},
+    {"setRoot", bbLuaGui_setRoot},
     {"setParent", bbLuaGui_setParent},
-    {"setRect",   bbLuaGui_setRect},
-    {"setColor",  bbLuaGui_setColor},
+    {"setRect", bbLuaGui_setRect},
+    {"setColor", bbLuaGui_setColor},
+    {"initWindow", bbLuaGui_initWindow},
     {NULL, NULL}
 };
+
+
 
 bbFlag bbWidgetsLua_init(bbGUI_app* gui_app)
 {

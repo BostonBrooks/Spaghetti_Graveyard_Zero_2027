@@ -25,18 +25,18 @@ int main(void) {
     bbWidgets_draw_fnArgs args;
     args.widgets = &gui_app.widgets;
     args.gui_app = &gui_app;
-    args.window = gui_app.window->window;
+    args.window = gui_app.windows->window;
 
     bbWidgets_draw(
         &gui_app,
-        &gui_app.window->widget_tree,
+        &gui_app.windows->widget_tree,
         bbWidgets_draw_fn,
         &args);
 
     while (1) {
         sfEvent event;
 
-        while (sfRenderWindow_pollEvent(gui_app.window->window, &event)) {
+        while (sfRenderWindow_pollEvent(gui_app.windows->window, &event)) {
             if (event.type == sfEvtClosed)
                 exit(0);
 
@@ -51,7 +51,7 @@ int main(void) {
                 };
 
                 sfView* view = sfView_createFromRect(visibleArea);
-                sfRenderWindow_setView(gui_app.window->window, view);
+                sfRenderWindow_setView(gui_app.windows->window, view);
                 sfView_destroy(view);
 
                 set_global_integer(gui_app.lua.L,
@@ -63,14 +63,14 @@ int main(void) {
             }
         }
 
-        sfRenderWindow_clear(gui_app.window->window, sfBlack);
+        sfRenderWindow_clear(gui_app.windows->window, sfBlack);
 
         bbWidgets_draw(&gui_app,
-            &gui_app.window->widget_tree,
+            &gui_app.windows->widget_tree,
             bbWidgets_draw_fn,
             &args);
 
-        sfRenderWindow_display(gui_app.window->window);
+        sfRenderWindow_display(gui_app.windows->window);
     }
 
     return 0;

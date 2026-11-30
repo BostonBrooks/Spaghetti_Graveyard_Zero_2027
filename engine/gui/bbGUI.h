@@ -5,15 +5,10 @@
 #include "engine/gui/bbLuaGui.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbWidgets.h"
-
-typedef struct bbWindow
-{
-    sfRenderWindow *window;
-    bbTree widget_tree;
-} bbWindow;
+#include "engine/gui/bbWindows.h"
 
 typedef struct bbGUI_app {
-    bbWindow* window;
+    bbWindow* windows;
     bbWidgets widgets;
     bbLuaGui lua;
 } bbGUI_app;

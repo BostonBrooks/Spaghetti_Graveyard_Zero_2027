@@ -88,7 +88,7 @@ static void test_draw_GUI(void) {
         bbWidgets_draw_fn,
         &args);
 
-    sfRenderWindow_display(gui_app.window);
+    sfRenderWindow_display(gui_app.windows);
     sfSleep(sfSeconds(3.f));
 
     printf("test_draw_GUI\n");

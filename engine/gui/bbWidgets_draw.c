@@ -38,7 +38,7 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     sfRectangleShape_setSize(rectangle,size);
     sfRectangleShape_setFillColor(rectangle,widget->color);
 
-    sfRenderWindow_drawRectangleShape(args->gui_app->window->window,rectangle,NULL);
+    sfRenderWindow_drawRectangleShape(args->gui_app->windows->window,rectangle,NULL);
 
     sfRectangleShape_destroy(rectangle);
 
@@ -54,7 +54,7 @@ bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
     };
 
     bbFlag flag = bbTree_preOrderMapVisible(
-         &gui_app->window->widget_tree,
+         &gui_app->windows->widget_tree,
         NULL,
         bbWidgets_list_fn,
         &args,
