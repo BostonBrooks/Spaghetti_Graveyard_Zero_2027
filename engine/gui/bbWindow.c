@@ -35,7 +35,7 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 #endif
     bbAssert(window != NULL, "sfRenderWindow_create() failed\n");
 
-    bbFlag flag = bbTree_init(&gui_app->windows[index]->widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
+    bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);

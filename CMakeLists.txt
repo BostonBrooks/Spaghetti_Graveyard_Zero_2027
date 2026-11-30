@@ -356,3 +356,21 @@ set_target_properties(Test_Lua_Resize PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
 )
+
+###################################################
+
+add_executable(Test_Lua_MultiWindow
+        games/test_game/maps/test_lua/Test_Lua_MultiWindow.c
+)
+target_compile_definitions(Test_Lua_MultiWindow PRIVATE
+        _POSIX_C_SOURCE=200809L
+)
+target_link_libraries(Test_Lua_MultiWindow PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
+set_target_properties(Test_Lua_MultiWindow PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
+)

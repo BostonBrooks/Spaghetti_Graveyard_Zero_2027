@@ -7,6 +7,8 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbWidgets.h"
 
+typedef struct bbWindow bbWindow;
+
 typedef struct bbGUI_app {
     bbWindow* windows;
     bbWidgets widgets;
