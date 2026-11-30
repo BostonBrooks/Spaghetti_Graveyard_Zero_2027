@@ -33,11 +33,11 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
 
     gui->window = window;
 
-    bbFlag flag = bbWidgets_init(&gui->widgets);
+    bbFlag flag = bbWidgets_init(gui,&gui->widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
-    flag = bbLuaGui_init(&gui->widgets,&gui->lua);
+    flag = bbLuaGui_init(gui, &gui->lua);
     bbAssert(flag == bbSuccess, "bbLuaGui_init() failed\n");
-    flag = bbWidgetsLua_init(&gui->lua);
+    flag = bbWidgetsLua_init(gui);
     return bbSuccess;
 }
 

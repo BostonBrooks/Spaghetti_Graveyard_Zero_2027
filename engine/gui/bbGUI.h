@@ -6,6 +6,12 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbWidgets.h"
 
+typedef struct bbWindow
+{
+    sfRenderWindow *window;
+    bbTree widget_tree;
+} bbWindow;
+
 typedef struct bbGUI_app {
     sfRenderWindow* window;
     bbWidgets widgets;

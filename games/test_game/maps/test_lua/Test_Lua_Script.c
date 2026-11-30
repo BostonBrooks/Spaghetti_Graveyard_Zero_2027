@@ -15,14 +15,15 @@ int main(void)
 
 
 
-    bbWidgets_list(&gui_app.widgets,NULL);
+    bbWidgets_list(&gui_app,NULL);
 
     bbWidgets_draw_fnArgs args;
     args.widgets = &gui_app.widgets;
     args.gui_app = &gui_app;
 
     bbWidgets_draw(
-        &gui_app.widgets,
+        &gui_app,
+        &gui_app.widgets.tree,
         bbWidgets_draw_fn,
         &args);
 

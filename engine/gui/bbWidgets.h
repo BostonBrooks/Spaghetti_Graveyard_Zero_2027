@@ -6,6 +6,9 @@
 #include "engine/storage/tree/bbTree.h"
 #include "bbScreenCoords.h"
 #include "engine/storage/dictionary/bbDictionary.h"
+
+typedef struct bbGUI_app bbGUI_app;
+
 typedef struct bbWidget {
     bbTreeNode node;
     bbScreenPointsRect rect;
@@ -26,14 +29,14 @@ bbFlag bbWidget_initFn(
     void *object,
     void *cl) ;
 
-bbFlag bbWidgets_init(bbWidgets* widgets);
+bbFlag bbWidgets_init(bbGUI_app* gui_app, bbWidgets* widgets);
 
-bbFlag bbWidget_newEmpty(bbWidgets* widgets, bbWidget** widget, const char* key);
+bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, const char* widget_key);
 
-bbFlag bbWidget_setRoot(bbWidgets* widgets, const char* widget);
-bbFlag bbWidget_setParent(bbWidgets* widgets, const char* widget, const char* parent);
+bbFlag bbWidget_setRoot(bbGUI_app* gui_app, U32 window, const char* widget_key);
+bbFlag bbWidget_setParent(bbGUI_app* gui_app, const char* widget_key, const char* parent_key);
 
-bbFlag bbWidget_setRect(bbWidgets* widgets, const char* widget, bbScreenPointsRect rect);
-bbFlag bbWidget_setColor(bbWidgets* widgets, const char* widget, sfColor color);
+bbFlag bbWidget_setRect(bbGUI_app* gui_app, const char* widget_key, bbScreenPointsRect rect);
+bbFlag bbWidget_setColor(bbGUI_app* gui_app, const char* widget_key, sfColor color);
 
 #endif //BB_WIDGETS_H

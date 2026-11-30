@@ -45,16 +45,16 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     return bbContinue;
 }
 
-
-bbFlag bbWidgets_list(bbWidgets* widgets, void* render_target) {
+bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
 
     bbWidgets_draw_fnArgs args = {
-        .widgets = widgets,
-        .render_target = render_target,
+        .gui_app = gui_app,
+        .widgets = &gui_app->widgets,
+        .window = NULL,
     };
 
     bbFlag flag = bbTree_preOrderMapVisible(
-         &widgets->tree,
+         &gui_app->widgets.tree,
         NULL,
         bbWidgets_list_fn,
         &args,
@@ -65,11 +65,14 @@ bbFlag bbWidgets_list(bbWidgets* widgets, void* render_target) {
 
     return bbSuccess;
 }
-
-bbFlag bbWidgets_draw(bbWidgets* widgets, bbTreeFunction* draw_function, bbWidgets_draw_fnArgs* render_target) {
+bbFlag bbWidgets_draw(
+    bbGUI_app* gui_app,
+    bbTree* tree,
+    bbTreeFunction* draw_function,
+    bbWidgets_draw_fnArgs* render_target) {
 
     bbFlag flag = bbTree_preOrderMapVisible(
-         &widgets->tree,
+         tree,
         NULL,
         draw_function,
         render_target,

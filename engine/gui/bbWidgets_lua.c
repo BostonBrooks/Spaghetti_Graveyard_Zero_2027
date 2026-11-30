@@ -13,10 +13,10 @@ static int bbLuaGui_newEmpty(lua_State* L)
 
     const char* key = luaL_checkstring(L, 1);
 
+    bbGUI_app* gui_app = luaGui->gui;
     bbWidget* widget;
-
     bbFlag flag = bbWidget_newEmpty(
-        luaGui->widgets, &widget, (char*)key);
+        gui_app, &widget, (char*)key);
 
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to create widget '%s'", key);
@@ -24,14 +24,17 @@ static int bbLuaGui_newEmpty(lua_State* L)
     return 0;
 }
 
+#define TODO_CONST 0
+
 static int bbLuaGui_setRoot(lua_State* L)
 {
     bbLuaGui* luaGui =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app = luaGui->gui;
 
     const char* key = luaL_checkstring(L, 1);
 
-    bbFlag flag = bbWidget_setRoot(luaGui->widgets,(char*)key);
+    bbFlag flag = bbWidget_setRoot(gui_app,TODO_CONST,(char*)key);
 
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to create widget '%s'", key);
@@ -43,12 +46,14 @@ static int bbLuaGui_setParent(lua_State* L)
 {
     bbLuaGui* luaGui =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app = luaGui->gui;
+
 
     const char* key = luaL_checkstring(L, 1);
     const char* parent = luaL_checkstring(L, 2);
 
     bbFlag flag = bbWidget_setParent(
-        luaGui->widgets,(char*)key, (char*)parent);
+        gui_app,(char*)key, (char*)parent);
 
     if (flag != bbSuccess)
         return luaL_error(L,
@@ -64,6 +69,9 @@ static int bbLuaGui_setRect(lua_State* L)
     bbLuaGui* luaGui =
         lua_touserdata(L, lua_upvalueindex(1));
 
+    bbGUI_app* gui_app = luaGui->gui;
+
+
     const char* key = luaL_checkstring(L, 1);
     const lua_Integer position_x = luaL_checkinteger(L, 2);
     const lua_Integer position_y = luaL_checkinteger(L, 3);
@@ -76,8 +84,7 @@ static int bbLuaGui_setRect(lua_State* L)
     rect.size.x = (I32)size_x;
     rect.size.y = (I32)size_y;
 
-    bbFlag flag = bbWidget_setRect(
-        luaGui->widgets,(char*)key, rect);
+    bbFlag flag = bbWidget_setRect(gui_app,(char*)key, rect);
 
     if (flag != bbSuccess)
         return luaL_error(L,
@@ -90,6 +97,7 @@ static int bbLuaGui_setColor(lua_State* L)
 {
     bbLuaGui* luaGui =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app = luaGui->gui;
 
     const char* key = luaL_checkstring(L, 1);
     lua_Integer value = luaL_checkinteger(L, 2);
@@ -101,7 +109,7 @@ static int bbLuaGui_setColor(lua_State* L)
 
     sfColor color = sfColor_fromInteger((uint64_t)value);
 
-    bbFlag flag = bbWidget_setColor(luaGui->widgets,(char*)key, color);
+    bbFlag flag = bbWidget_setColor(gui_app,(char*)key, color);
 
     if (flag != bbSuccess)
         return luaL_error(L,"failed to set color of widget '%s'",key);
@@ -119,12 +127,13 @@ static const luaL_Reg guiFunctions[] =
     {NULL, NULL}
 };
 
-bbFlag bbWidgetsLua_init(bbLuaGui* lua_gui)
+bbFlag bbWidgetsLua_init(bbGUI_app* gui_app)
 {
-    lua_State* L = lua_gui->L;
+    lua_State* L = gui_app->lua.L;
+
 
     lua_newtable(L);
-    lua_pushlightuserdata(L, lua_gui);
+    lua_pushlightuserdata(L, &gui_app->lua);
     luaL_setfuncs(L,guiFunctions,1);
     lua_setglobal(L, "gui");
 

@@ -6,9 +6,9 @@
 
 
 
-bbFlag bbLuaGui_init(bbWidgets* widgets, bbLuaGui* lua_gui)
+bbFlag bbLuaGui_init(bbGUI_app* gui,bbLuaGui* lua_gui)
 {
-    lua_gui->widgets = widgets;
+    lua_gui->gui = gui;
 
     lua_State* L = luaL_newstate();
     luaL_openlibs(L);

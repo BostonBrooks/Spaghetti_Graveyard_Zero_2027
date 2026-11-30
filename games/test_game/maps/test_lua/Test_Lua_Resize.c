@@ -20,16 +20,19 @@ int main(void) {
     bbLua_dostring(gui_app.lua.L, "load_widgets()");
     bbLua_dostring(gui_app.lua.L, "resize_widgets()");
 
-    bbWidgets_list(&gui_app.widgets,NULL);
+    bbWidgets_list(&gui_app,NULL);
 
     bbWidgets_draw_fnArgs args;
     args.widgets = &gui_app.widgets;
     args.gui_app = &gui_app;
+    args.window = gui_app.window;
 
     bbWidgets_draw(
-        &gui_app.widgets,
+        &gui_app,
+        &gui_app.widgets.tree,
         bbWidgets_draw_fn,
         &args);
+
     while (1) {
         sfEvent event;
 
@@ -38,8 +41,8 @@ int main(void) {
                 exit(0);
 
             if (event.type == sfEvtResized) {
-                U32 new_height = event.size.height;
-                U32 new_width = event.size.width;
+                U32 new_width = event.size.size.x;
+                U32 new_height = event.size.size.y;
 
                 sfFloatRect visibleArea = {
                     0.f, 0.f,
@@ -62,8 +65,8 @@ int main(void) {
 
         sfRenderWindow_clear(gui_app.window, sfBlack);
 
-        bbWidgets_draw(
-            &gui_app.widgets,
+        bbWidgets_draw(&gui_app,
+            &gui_app.widgets.tree,
             bbWidgets_draw_fn,
             &args);
 

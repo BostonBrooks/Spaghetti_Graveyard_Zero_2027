@@ -17,7 +17,7 @@ bbFlag bbDictionary_delete(bbDictionary* dict);
 ///Add a key, value pair to the dictionary
 ///if the key exists replace its value, return a handle if asked, return bbNone
 ///return bbSuccess
-bbFlag bbDictionary_add(bbDictionary* dict, char* key, bbHandle value, bbHandle* entry_handle);
+bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value, bbHandle* entry_handle);
 
 /// remove a key from dictionary
 bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key);

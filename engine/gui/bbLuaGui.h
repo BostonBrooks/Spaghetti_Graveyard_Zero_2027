@@ -12,9 +12,9 @@ typedef struct bbGUI_app bbGUI_app;
 typedef struct bbLuaGui
 {
     lua_State* L;
-    bbWidgets* widgets;
+    bbGUI_app* gui;
 } bbLuaGui;
 
 
-bbFlag bbLuaGui_init(bbWidgets* widgets, bbLuaGui* lua_gui);
+bbFlag bbLuaGui_init(bbGUI_app* gui_app, bbLuaGui* lua_gui);
 #endif //BB_LUA_GUI_H

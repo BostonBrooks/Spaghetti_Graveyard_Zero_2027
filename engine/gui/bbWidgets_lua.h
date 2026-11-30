@@ -5,6 +5,6 @@
 #include "engine/gui/bbGUI.h"
 #include "engine/common/bbTerminal.h"
 
-bbFlag bbWidgetsLua_init(bbLuaGui* lua_gui);
+bbFlag bbWidgetsLua_init(bbGUI_app* gui);
 
 #endif //BB_WIDGETS_LUA_H
