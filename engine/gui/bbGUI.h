@@ -1,11 +1,11 @@
 #ifndef BB_GUI_H
 #define BB_GUI_H
 
+#include "engine/gui/bbWindow.h"
 
 #include "engine/gui/bbLuaGui.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbWidgets.h"
-#include "engine/gui/bbWindows.h"
 
 typedef struct bbGUI_app {
     bbWindow* windows;

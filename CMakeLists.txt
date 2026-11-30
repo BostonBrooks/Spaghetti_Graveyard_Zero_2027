@@ -87,8 +87,8 @@ add_library(bbEngine STATIC
         engine/gui/bbGUI.c
         engine/gui/bbScreenCoords.c
         engine/gui/bbLuaGui.c
-        engine/gui/bbWidgets_lua.c
-        engine/gui/bbWindows.c
+        engine/gui/bbGUI_registerLua.c
+        engine/gui/bbWindow.c
 )
 
 # Allow includes relative to the repository root

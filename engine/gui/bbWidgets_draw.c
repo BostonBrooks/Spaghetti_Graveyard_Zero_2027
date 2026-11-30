@@ -16,7 +16,7 @@ bbTreeVisibility visibility_func (bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
-    bbWidgets_draw_fnArgs* args = (bbWidgets_draw_fnArgs*) cl;
+    bbWidgets_draw_cl* args = (bbWidgets_draw_cl*) cl;
     char key[32];
     bbFlag flag = bbDictionary_getKey(args->widgets->dict, key, widget->dict_handle);
     if (flag != bbSuccess) {return bbBreak;}
@@ -27,7 +27,7 @@ bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
-    bbWidgets_draw_fnArgs* args = (bbWidgets_draw_fnArgs*) cl;
+    bbWidgets_draw_cl* args = (bbWidgets_draw_cl*) cl;
 
     sfRectangleShape* rectangle = sfRectangleShape_create();
 
@@ -38,7 +38,7 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     sfRectangleShape_setSize(rectangle,size);
     sfRectangleShape_setFillColor(rectangle,widget->color);
 
-    sfRenderWindow_drawRectangleShape(args->gui_app->windows->window,rectangle,NULL);
+    sfRenderWindow_drawRectangleShape(args->window,rectangle,NULL);
 
     sfRectangleShape_destroy(rectangle);
 
@@ -47,7 +47,7 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
 
-    bbWidgets_draw_fnArgs args = {
+    bbWidgets_draw_cl args = {
         .gui_app = gui_app,
         .widgets = &gui_app->widgets,
         .window = NULL,
@@ -69,7 +69,7 @@ bbFlag bbWidgets_draw(
     bbGUI_app* gui_app,
     bbTree* tree,
     bbTreeFunction* draw_function,
-    bbWidgets_draw_fnArgs* render_target) {
+    bbWidgets_draw_cl* render_target) {
 
     bbFlag flag = bbTree_preOrderMapVisible(
          tree,

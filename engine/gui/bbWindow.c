@@ -1,0 +1,77 @@
+#include "engine/gui/bbWindow.h"
+#include "engine/gui/bbGUI.h"
+#include "bbGUI.h"
+#include "engine/dependencies/CSFML.h"
+#include "engine/common/bbFlag.h"
+#include "engine/common/bbString.h"
+#include "engine/common/bbTerminal.h"
+#include "engine/gui/bbWidgets_draw.h"
+
+
+
+bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name)
+{
+    bbAssert(index < MAX_WINDOWS, "I've only allocated spase for 4 windows!\n");
+    bbAssert(gui_app->windows[index].window == NULL, "window at index %u already initialized!\n", index);
+
+    sfVideoMode mode;
+#ifdef BB_CSFML3
+    mode.size.x = width;
+    mode.size.y = height;
+    mode.bitsPerPixel = 32;
+#endif
+#ifndef BB_CSFML3
+    mode.height = height;
+    mode.width = width;
+    mode.bitsPerPixel = 32;
+#endif
+
+    sfRenderWindow* window;
+#ifdef BB_CSFML3
+    window = sfRenderWindow_create(mode, name, sfResize | sfClose,sfWindowed, NULL);
+#endif
+#ifndef BB_CSFML3
+    window = sfRenderWindow_create(mode, name, sfResize | sfClose, NULL);
+#endif
+    bbAssert(window != NULL, "sfRenderWindow_create() failed\n");
+
+    bbFlag flag = bbTree_init(&gui_app->windows[index]->widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
+    bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
+
+    bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
+    gui_app->windows[index].window = window;
+
+    return bbSuccess;
+}
+
+bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
+{
+    bbWindow* window = &gui_app->windows[index];
+
+    bbWidgets_draw_cl draw_cl;
+
+    draw_cl.window = window->window;
+    draw_cl.widgets = &gui_app->widgets;
+    draw_cl.gui_app = gui_app;
+
+    return bbWidgets_draw(
+        gui_app,
+        &window->widget_tree,
+        bbWidgets_draw_fn,
+        &draw_cl);
+}
+
+
+
+bbFlag bbWindows_draw(bbGUI_app *gui_app)
+{
+    for(U32 i = 0; i < MAX_WINDOWS; i++)
+    {
+        if (gui_app->windows[i].window != NULL)
+        {
+            bbWindow_draw(gui_app, i);
+        }
+    }
+
+    return bbSuccess;
+}

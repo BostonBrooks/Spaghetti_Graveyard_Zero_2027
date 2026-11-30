@@ -5,12 +5,16 @@
 #define MAX_WINDOWS 4
 #include <CSFML/Graphics/Types.h>
 
+#include "bbGUI.h"
+#include "bbWidgets.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbString.h"
 #include "engine/storage/tree/bbTree.h"
 
 typedef struct bbGUI_app bbGUI_app;
-typedef struct bbWindows
+
+
+typedef struct bbWindow
 {
     char name[KEY_LENGTH];
     sfRenderWindow *window;
@@ -18,9 +22,10 @@ typedef struct bbWindows
 } bbWindow;
 
 
-bbFlag bbWindow_init(bbGUI_app *gui, U32 index, U32 height, U32 width, char* name);
+bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name);
 
-
+bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
+bbFlag bbWindows_draw(bbGUI_app *gui_app);
 
 
 

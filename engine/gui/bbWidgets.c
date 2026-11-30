@@ -37,8 +37,6 @@ bbFlag bbWidgets_init(bbGUI_app* gui_app, bbWidgets* widgets) {
     NULL);
 
     bbFlag flag;
-    flag = bbTree_init(&gui_app->windows->widget_tree,widgets->pool, offsetof(bbWidget,node));
-    bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
     flag = bbDictionary_new(&widgets->dict,193,8);
     bbAssert(flag == bbSuccess, "bbDictionary_new() failed\n");
 
@@ -62,8 +60,8 @@ bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, const char* key)
     bbHandle new_handle;
     new_handle.ptr = new_widget;
     bbHandle dict_handle;
-    bbDictionary_add(gui_app->widgets.dict,key,new_handle,&dict_handle);
-
+    flag = bbDictionary_add(gui_app->widgets.dict,key,new_handle,&dict_handle);
+    bbAssert(flag == bbSuccess, "bbDictionary_add() failed\n");
     new_widget->dict_handle = dict_handle;
 
     *widget = new_widget;

@@ -5,7 +5,7 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbWidgets_draw.h"
-#include "engine/gui/bbWidgets_lua.h"
+#include "engine/gui/bbGUI_registerLua.h"
 #include "engine/common/bbTerminal.h"
 
 
@@ -16,14 +16,14 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
     bbAssert(bb_windows != NULL, "malloc failed\n");
     gui->windows = bb_windows;
 
-
+    //moved to lua script
     //bbWindow_init(gui, 0, 480, 720, "MAIN");
 
     bbFlag flag = bbWidgets_init(gui,&gui->widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
     flag = bbLuaGui_init(gui, &gui->lua);
     bbAssert(flag == bbSuccess, "bbLuaGui_init() failed\n");
-    flag = bbWidgetsLua_init(gui);
+    flag = bbGUI_registerLua(gui);
     return bbSuccess;
 }
 

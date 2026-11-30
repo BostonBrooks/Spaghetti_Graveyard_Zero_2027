@@ -5,11 +5,11 @@
 
 typedef struct bbGUI_app bbGUI_app;
 
-typedef struct bbWidgets_draw_fnArgs {
+typedef struct bbWidgets_draw_cl {
     bbGUI_app* gui_app;
     bbWidgets* widgets;
     sfRenderWindow* window;
-} bbWidgets_draw_fnArgs ;
+} bbWidgets_draw_cl ;
 
 
 bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target);
@@ -21,6 +21,6 @@ bbFlag bbWidgets_draw(
     bbGUI_app* gui_app,
     bbTree* tree,
     bbTreeFunction* draw_function,
-    bbWidgets_draw_fnArgs* render_target);
+    bbWidgets_draw_cl* render_target);
 
 #endif //BB_WIDGETS_DRAW_H

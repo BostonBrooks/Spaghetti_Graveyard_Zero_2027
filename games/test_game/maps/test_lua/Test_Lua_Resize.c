@@ -22,7 +22,7 @@ int main(void) {
 
     bbWidgets_list(&gui_app,NULL);
 
-    bbWidgets_draw_fnArgs args;
+    bbWidgets_draw_cl args;
     args.widgets = &gui_app.widgets;
     args.gui_app = &gui_app;
     args.window = gui_app.windows->window;
