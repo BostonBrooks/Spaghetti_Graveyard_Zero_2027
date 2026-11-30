@@ -2,8 +2,8 @@
 #define BB_WINDOW_H
 
 
-#define MAX_WINDOWS 4
-#include <CSFML/Graphics/Types.h>
+#define BB_MAX_WINDOWS 4
+#include "engine/dependencies/CSFML.h"
 
 #include "bbGUI.h"
 #include "bbWidgets.h"
@@ -24,9 +24,10 @@ typedef struct bbWindow
 
 bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name);
 
+bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key);
 bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
 bbFlag bbWindows_draw(bbGUI_app *gui_app);
-
+bbFlag bbWindows_display(bbGUI_app *gui_app);
 
 
 #endif //BB_WINDOW_H

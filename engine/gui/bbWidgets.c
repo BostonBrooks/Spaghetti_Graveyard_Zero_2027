@@ -76,7 +76,7 @@ bbFlag bbWidget_setRoot(bbGUI_app* gui_app, U32 window, const char* widget_key){
     bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
 
-    flag = bbTree_setRoot(&gui_app->windows->widget_tree,widget_handle.ptr);
+    flag = bbTree_setRoot(&gui_app->windows[window].widget_tree,widget_handle.ptr);
     bbAssert(flag == bbSuccess, "bbTreeNode_setRoot() failed\n");
 
     return bbSuccess;

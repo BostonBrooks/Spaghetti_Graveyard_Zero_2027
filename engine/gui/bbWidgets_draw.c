@@ -47,22 +47,27 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
 
-    bbWidgets_draw_cl args = {
-        .gui_app = gui_app,
-        .widgets = &gui_app->widgets,
-        .window = NULL,
-    };
+    for (int i = 0; i < BB_MAX_WINDOWS; i++) {
 
-    bbFlag flag = bbTree_preOrderMapVisible(
-         &gui_app->windows->widget_tree,
-        NULL,
-        bbWidgets_list_fn,
-        &args,
-        visibility_func,
-        NULL);
+        if (gui_app->windows[i].window == NULL) continue;
+        bbWidgets_draw_cl args = {
+            .gui_app = gui_app,
+            .widgets = &gui_app->widgets,
+            .window = NULL,
+        };
 
-    if (flag == bbFail) return bbFail;
+        printf("window: %s\n", gui_app->windows[i].name);
 
+        bbFlag flag = bbTree_preOrderMapVisible(
+             &gui_app->windows[i].widget_tree,
+            NULL,
+            bbWidgets_list_fn,
+            &args,
+            visibility_func,
+            NULL);
+
+        if (flag == bbFail) return bbFail;
+    }
     return bbSuccess;
 }
 bbFlag bbWidgets_draw(

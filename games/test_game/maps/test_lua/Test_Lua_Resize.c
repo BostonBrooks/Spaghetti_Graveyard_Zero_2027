@@ -41,9 +41,14 @@ int main(void) {
                 exit(0);
 
             if (event.type == sfEvtResized) {
+#ifdef BB_CSFML3
                 U32 new_width = event.size.size.x;
                 U32 new_height = event.size.size.y;
+#else
+                U32 new_width = event.size.width;
+                U32 new_height = event.size.height;
 
+#endif
                 sfFloatRect visibleArea = {
                     0.f, 0.f,
                     (float)new_width,

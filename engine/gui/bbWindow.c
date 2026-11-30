@@ -1,4 +1,7 @@
 #include "engine/gui/bbWindow.h"
+
+#include <string.h>
+
 #include "engine/gui/bbGUI.h"
 #include "bbGUI.h"
 #include "engine/dependencies/CSFML.h"
@@ -11,7 +14,7 @@
 
 bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name)
 {
-    bbAssert(index < MAX_WINDOWS, "I've only allocated spase for 4 windows!\n");
+    bbAssert(index < BB_MAX_WINDOWS, "I've only allocated spase for 4 windows!\n");
     bbAssert(gui_app->windows[index].window == NULL, "window at index %u already initialized!\n", index);
 
     sfVideoMode mode;
@@ -65,7 +68,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
 
 bbFlag bbWindows_draw(bbGUI_app *gui_app)
 {
-    for(U32 i = 0; i < MAX_WINDOWS; i++)
+    for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (gui_app->windows[i].window != NULL)
         {
@@ -74,4 +77,30 @@ bbFlag bbWindows_draw(bbGUI_app *gui_app)
     }
 
     return bbSuccess;
+}
+
+bbFlag bbWindows_display(bbGUI_app *gui_app)
+{
+    for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
+    {
+        if (gui_app->windows[i].window != NULL)
+        {
+            sfRenderWindow_display(gui_app->windows[i].window);
+        }
+    }
+
+    return bbSuccess;
+}
+
+
+bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
+
+    for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
+        if (strcmp(gui_app->windows[i].name, window_key) == 0) {
+            *index = i;
+            return bbSuccess;
+        }
+    }
+
+    return bbFail;
 }

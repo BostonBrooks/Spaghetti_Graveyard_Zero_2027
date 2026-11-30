@@ -42,6 +42,28 @@ static int bbLuaGui_setRoot(lua_State* L)
     return 0;
 }
 
+static int bbLuaGui_windowSetRoot(lua_State* L)
+{
+    bbLuaGui* luaGui =
+        lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app = luaGui->gui;
+
+    const char* window_key = luaL_checkstring(L, 1);
+    const char* widget_key = luaL_checkstring(L, 2);
+
+    U32 index;
+    bbFlag flag = bbWindow_lookup(gui_app, &index, window_key);
+    if (flag != bbSuccess)
+        return luaL_error(L, "Failed to lookup window '%s'", window_key);
+
+    flag = bbWidget_setRoot(gui_app,index,(char*)widget_key);
+
+    if (flag != bbSuccess)
+        return luaL_error(L, "Failed to set widget '%s' to root of window '&s'", widget_key, window_key);
+
+    return 0;
+}
+
 static int bbLuaGui_setParent(lua_State* L)
 {
     bbLuaGui* luaGui =
@@ -125,6 +147,7 @@ static const luaL_Reg guiFunctions[] =
     {"setRect", bbLuaGui_setRect},
     {"setColor", bbLuaGui_setColor},
     {"initWindow", bbLuaGui_initWindow},
+    {"windowSetRoot", bbLuaGui_windowSetRoot},
     {NULL, NULL}
 };
 

@@ -12,7 +12,7 @@
 bbFlag bbGUI_init(bbGUI_app* gui) {
 
 
-    bbWindow* bb_windows = calloc(sizeof(bbWindow), MAX_WINDOWS);
+    bbWindow* bb_windows = calloc(sizeof(bbWindow), BB_MAX_WINDOWS);
     bbAssert(bb_windows != NULL, "malloc failed\n");
     gui->windows = bb_windows;
 
