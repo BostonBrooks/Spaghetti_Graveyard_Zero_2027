@@ -11,7 +11,8 @@ int main(void)
     bbGUI_app gui_app;
     bbGUI_init(&gui_app);
 
-    bbLua_dostring(gui_app.lua.L, "gui.newEmpty('ROOT')\n"
+    bbLua_dostring(gui_app.lua.L, "gui.initWindow(0, 480, 720, 'Main')\n"
+                                  "gui.newEmpty('ROOT')\n"
                                  "gui.setRoot('ROOT')\n"
                                  "gui.setRect('ROOT',0,0,5760,3840)\n"
                                  "gui.setColor('ROOT',Color.White)");

@@ -1,4 +1,6 @@
 function load_widgets()
+
+    gui.initWindow(0, 480, 720, "Main")
     gui.newEmpty('ROOT')
     gui.setRoot('ROOT')
     gui.setColor('ROOT',Color.White)

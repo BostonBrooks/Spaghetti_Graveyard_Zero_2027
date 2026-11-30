@@ -1,3 +1,4 @@
+gui.initWindow(0, 480, 720, "Main")
 gui.newEmpty('ROOT')
 gui.setRoot('ROOT')
 gui.setRect('ROOT',0,0,5760,3840)

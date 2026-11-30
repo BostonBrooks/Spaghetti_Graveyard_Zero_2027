@@ -17,7 +17,7 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
     gui->windows = bb_windows;
 
 
-    bbWindow_init(gui, 0, 480, 720, "MAIN");
+    //bbWindow_init(gui, 0, 480, 720, "MAIN");
 
     bbFlag flag = bbWidgets_init(gui,&gui->widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");

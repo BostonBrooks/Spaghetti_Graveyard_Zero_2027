@@ -12,6 +12,9 @@
 
 bbFlag bbWindow_init(bbGUI_app *gui, U32 index, U32 height, U32 width, char* name)
 {
+    bbAssert(index < MAX_WINDOWS, "I've only allocated spase for 4 windows!\n");
+    bbAssert(gui->windows[index].window == NULL, "window at index %u already initialized!\n", index);
+
     sfVideoMode mode;
 #ifdef BB_CSFML3
     mode.size.x = width;
