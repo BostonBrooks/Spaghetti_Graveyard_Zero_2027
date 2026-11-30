@@ -3,6 +3,9 @@
 #include <stddef.h>
 
 #include "engine/common/bbFlag.h"
+
+#define KEY_LENGTH 32
+
 /// Copy a string into a bounded buffer.
 /// Returns bbFull if the string is truncated.
 /// Guarantees null termination when capacity > 0.
