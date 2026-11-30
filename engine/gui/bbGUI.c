@@ -31,7 +31,11 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
 #endif
     bbAssert(window != NULL, "sfRenderWindow_create() failed\n");
 
-    gui->window = window;
+    bbWindow* bb_window = malloc(sizeof(bbWindow));
+    bbAssert(bb_window != NULL, "malloc failed\n");
+
+    bb_window->window = window;
+    gui->window = bb_window;
 
     bbFlag flag = bbWidgets_init(gui,&gui->widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");

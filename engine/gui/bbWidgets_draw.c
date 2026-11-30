@@ -38,7 +38,7 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     sfRectangleShape_setSize(rectangle,size);
     sfRectangleShape_setFillColor(rectangle,widget->color);
 
-    sfRenderWindow_drawRectangleShape(args->gui_app->window,rectangle,NULL);
+    sfRenderWindow_drawRectangleShape(args->gui_app->window->window,rectangle,NULL);
 
     sfRectangleShape_destroy(rectangle);
 

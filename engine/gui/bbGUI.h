@@ -13,7 +13,7 @@ typedef struct bbWindow
 } bbWindow;
 
 typedef struct bbGUI_app {
-    sfRenderWindow* window;
+    bbWindow* window;
     bbWidgets widgets;
     bbLuaGui lua;
 } bbGUI_app;
