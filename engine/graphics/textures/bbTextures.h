@@ -11,6 +11,7 @@
 #include "engine/storage/dictionary/bbDictionary.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
+
 typedef struct bbTexture {
     bbHandle filename_dict_handle;
 
@@ -32,7 +33,9 @@ typedef struct bbTextures {
     pthread_mutex_t mutex;
 } bbTextures;
 
-bbFlag bbTextures_init(bbTextures *textures, char* directory);
+bbFlag bbTextures_init(bbTextures* textures,
+                       bbTextures* parent,
+                       char* directory);
 bbFlag bbTextures_destroy(bbTextures *textures);
 
 bbFlag bbTexture_register(bbTextures* textures,
@@ -45,4 +48,4 @@ bbFlag bbTexture_release(bbTextures *textures, const char* key);
 bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key);
 
 
-#endif BB_TEXTURES_H
+#endif // BB_TEXTURES_H

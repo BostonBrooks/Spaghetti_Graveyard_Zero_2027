@@ -4,7 +4,7 @@
 int main(void) {
     bbTextures textures;
 
-    bbTextures_init(&textures,"graphics");
+    bbTextures_init(&textures, NULL,"graphics");
 
     bbTexture_register(&textures,
                        "CHERRY_BLOSOM",

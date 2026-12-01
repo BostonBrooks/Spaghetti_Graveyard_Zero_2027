@@ -8,7 +8,7 @@
 #include "engine/common/bbMutex.h"
 #include "engine/common/bbTerminal.h"
 
-bbFlag bbTexturesPool_init_fn(bbSegmentedPool* pool, void* object, void* cl) {
+static bbFlag bbTexturesPool_init_fn(bbSegmentedPool* pool, void* object, void* cl) {
 
     bbTexture* bb_texture = (bbTexture*)object;
     *bb_texture = (bbTexture){0};
@@ -17,13 +17,15 @@ bbFlag bbTexturesPool_init_fn(bbSegmentedPool* pool, void* object, void* cl) {
 }
 
 
-bbFlag bbTextures_init(bbTextures *textures, char* directory) {
+bbFlag bbTextures_init(bbTextures* textures,
+                       bbTextures* parent,
+                       char* directory) {
     int flag_int = pthread_mutex_init(&textures->mutex,NULL);
     bbAssert(flag_int == 0, "pthread_mutex_init failed\n");
 
     bbStr_duplicate(&textures->directory,directory);
 
-    textures->parent = NULL;
+    textures->parent = parent;
     bbFlag flag;
     flag = bbSegmentedPool_new(
         &textures->pool,
@@ -44,6 +46,7 @@ bbFlag bbTextures_init(bbTextures *textures, char* directory) {
 }
 
 
+//TODO free bbTexture->key_dict_handles
 bbFlag bbTextures_destroy(bbTextures *textures) {
     free(textures->directory);
     bbSegmentedPool_delete(&textures->pool);
@@ -52,6 +55,49 @@ bbFlag bbTextures_destroy(bbTextures *textures) {
     pthread_mutex_destroy(&textures->mutex);
 
     return bbSuccess;
+}
+
+static bbFlag bbTexture_lookup(
+    bbTextures** textures,
+    const char* key,
+    bbTexture** texture)
+{
+    bbTextures* current = *textures;
+
+    while (current != NULL) {
+
+        bbMutexLock(&current->mutex);
+
+        bbHandle texture_handle;
+
+        bbFlag flag = bbDictionary_lookup(
+            current->key_dict,
+            key, &texture_handle, NULL);
+
+        if (flag == bbSuccess) {
+
+            flag = bbSegmentedPool_lookup(
+                current->pool,
+                texture_handle, (void**)texture);
+
+            bbAssert(flag == bbSuccess,
+                "Texture found in dict but not pool\n");
+
+            *textures = current;
+
+            // Deliberately leave the mutex locked.
+            return bbSuccess;
+        }
+
+        bbMutexUnlock(&current->mutex);
+
+        bbAssert(flag == bbEmpty,
+            "Dictionary lookup failed\n");
+
+        current = current->parent;
+    }
+
+    return bbEmpty;
 }
 ///The caller must hold textures->mutex to safely call this function
 static bbFlag bbTexture_addKey(bbTextures *textures, bbTexture* bb_texture, const char* key) {
@@ -149,16 +195,12 @@ bbFlag bbTexture_register(bbTextures* textures,
 
 
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
-    bbMutexLock(&textures->mutex);
 
-    bbHandle texture_handle;
+
     bbTexture* bb_texture;
+    bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);
 
-    bbDictionary_lookup(textures->key_dict,
-        key, &texture_handle,NULL);
-
-    bbSegmentedPool_lookup(textures->pool,
-        texture_handle,(void**)&bb_texture);
+    if (flag != bbSuccess) {return flag;}
 
     if (bb_texture->reference_count == 0) {
         char filename[1024];
@@ -168,7 +210,7 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
             bb_texture->filename_dict_handle);
 
         char file_path[1024];
-        sprintf(file_path,"%s/%s", textures->directory,filename);
+        snprintf(file_path,1024,"%s/%s", textures->directory,filename);
         sfTexture* sf_texture =
         sfTexture_createFromFile(file_path, NULL);
         bbAssert(sf_texture != NULL, "sfTexture_createFromFile failed\n");
@@ -179,6 +221,9 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
         }
         bb_texture->texture = sf_texture;
     }
+
+    bbAssert(bb_texture->reference_count < UINT32_MAX,
+         "Texture reference count overflow\n");
     bb_texture->reference_count++;
 
     bbMutexUnlock(&textures->mutex);
@@ -188,16 +233,14 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
 
 
 bbFlag bbTexture_release(bbTextures *textures, const char* key) {
-    bbMutexLock(&textures->mutex);
 
     bbTexture* bb_texture;
-    bbHandle texture_handle;
+    bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);
 
-    bbDictionary_lookup(textures->key_dict,
-        key, &texture_handle,NULL);
+    if (flag != bbSuccess) {return flag;}
 
-    bbSegmentedPool_lookup(textures->pool,texture_handle,(void**)&bb_texture);
-
+    bbAssert(bb_texture->reference_count > 0,
+        "Texture reference count underflow\n");
 
     bb_texture->reference_count--;
     if (bb_texture->reference_count == 0) {
@@ -211,16 +254,15 @@ bbFlag bbTexture_release(bbTextures *textures, const char* key) {
 
 bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key) {
 
-    bbMutexLock(&textures->mutex);
-
     bbTexture* bb_texture;
-    bbHandle texture_handle;
-    bbFlag flag = bbDictionary_lookup(textures->key_dict,key,&texture_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
-    flag = bbSegmentedPool_lookup(textures->pool,texture_handle,(void**)&bb_texture);
-    bbAssert(flag == bbSuccess, "bbSegmentedPool_lookup failed\n");
+    bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);
 
-    bbAssert(bb_texture->texture != NULL, "accessing an uninitialised texture\n");
+    if (flag != bbSuccess) {
+        *texture = NULL;
+        return flag;
+    }
+    bbAssert(bb_texture!=NULL,"texture lookup passed but returned NULL\n");
+    bbAssert(bb_texture->texture != NULL,"getting a texture not loaded\n");
     *texture = bb_texture->texture;
 
     bbMutexUnlock(&textures->mutex);
