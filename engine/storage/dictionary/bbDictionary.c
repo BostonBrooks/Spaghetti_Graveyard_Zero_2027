@@ -108,12 +108,13 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
     U32 old_bin_size = dict->bins[bin_number].size;
     bbDictionary_bin* bin = &dict->bins[bin_number];
 
-
+//Is the key already in use?
     for (U32 i=0; i<old_bin_size; i++) {
         if (bin->entries[i].hash == hash && 0 == strcmp(bin->entries[i].key, key)) {
 
                 bin->entries[i].value = value;
                 if (entry_handle == NULL) return bbFull;
+            //return handle of dictionary entry
                 bbHandle new_handle;
                 new_handle.vec2u.x = bin_number;
                 new_handle.vec2u.y = i;
@@ -123,6 +124,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
         }
     }
 
+    //find an empty slot
     for (U32 i = 0; i < old_bin_size; i++)
     {
         if (bin->entries[i].hash == 0) {
@@ -131,6 +133,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
             bbStr_duplicate(&bin->entries[i].key, key);
 
             if (entry_handle == NULL) return bbSuccess;
+            //return handle of dictionary entry
             bbHandle new_handle;
             new_handle.vec2u.x = bin_number;
             new_handle.vec2u.y = i;
@@ -138,7 +141,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
             return bbSuccess;
         }
     }
-
+//no slot found
     bbDictionary_increase_bin_size(dict, bin_number);
 
 
@@ -147,6 +150,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
     bbStr_duplicate(&bin->entries[old_bin_size].key, key);
 
     if (entry_handle == NULL) return bbSuccess;
+    //return handle of dictionary entry
     bbHandle new_handle;
     new_handle.vec2u.x = bin_number;
     new_handle.vec2u.y = old_bin_size;

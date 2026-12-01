@@ -90,6 +90,7 @@ add_library(bbEngine STATIC
         engine/gui/bbGUI_registerLua.c
         engine/gui/bbWindow.c
         engine/graphics/textures/bbTextures.c
+        engine/storage/set/bbSet.c
 )
 
 # Allow includes relative to the repository root
@@ -386,4 +387,13 @@ target_link_libraries(Test_Textures PRIVATE
 set_target_properties(Test_Textures PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_lua"
+)
+
+
+###################################################
+
+add_executable(Test_Set
+        games/test_game/maps/stand_alone_tests/Test_Set.c
+        engine/storage/set/bbSet.c
+        engine/common/bbTerminal.c
 )
