@@ -33,6 +33,12 @@ typedef struct bbTextures {
     pthread_mutex_t mutex;
 } bbTextures;
 
+
+typedef struct bbTexture_ref {
+    bbTextures* owner;
+    bbTexture* texture;
+} bbTexture_ref;
+
 bbFlag bbTextures_init(bbTextures* textures,
                        bbTextures* parent,
                        char* directory);
@@ -43,9 +49,9 @@ bbFlag bbTexture_register(bbTextures* textures,
                           const char* filename,
                           bool smooth);
 
-bbFlag bbTexture_acquire(bbTextures *textures, const char* key);
-bbFlag bbTexture_release(bbTextures *textures, const char* key);
-bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key);
+bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* ref);
+bbFlag bbTexture_release(bbTexture_ref* ref);
+bbFlag bbTexture_get(bbTexture_ref* ref, sfTexture** texture);
 
 
 #endif // BB_TEXTURES_H

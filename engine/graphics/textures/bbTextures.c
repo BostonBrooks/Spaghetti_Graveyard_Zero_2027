@@ -58,11 +58,11 @@ bbFlag bbTextures_destroy(bbTextures *textures) {
 }
 
 static bbFlag bbTexture_lookup(
-    bbTextures** textures,
-    const char* key,
-    bbTexture** texture)
+    bbTextures* textures,
+    bbTexture_ref* texture_ref,
+    const char* key)
 {
-    bbTextures* current = *textures;
+    bbTextures* current = textures;
 
     while (current != NULL) {
 
@@ -78,12 +78,12 @@ static bbFlag bbTexture_lookup(
 
             flag = bbSegmentedPool_lookup(
                 current->pool,
-                texture_handle, (void**)texture);
+                texture_handle, (void**)&texture_ref->texture);
 
             bbAssert(flag == bbSuccess,
                 "Texture found in dict but not pool\n");
 
-            *textures = current;
+            texture_ref->owner = current;
 
             // Deliberately leave the mutex locked.
             return bbSuccess;
@@ -97,6 +97,8 @@ static bbFlag bbTexture_lookup(
         current = current->parent;
     }
 
+    texture_ref->texture = NULL;
+    texture_ref->owner = NULL;
     return bbEmpty;
 }
 ///The caller must hold textures->mutex to safely call this function
@@ -198,6 +200,7 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
 
 
     bbTexture* bb_texture;
+    bbTexture_ref ref;
     bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);
 
     if (flag != bbSuccess) {return flag;}
