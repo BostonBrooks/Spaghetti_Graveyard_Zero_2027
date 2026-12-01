@@ -123,7 +123,9 @@ bbFlag bbSet_add(bbSet* set, const void* data) {
         bbFlag flag = bbSet_increase_bin_size(set, bin_number);
         bbAssert(flag == bbSuccess, "Failed to increase bin size\n");
     }
-    bbDebug("bin->size = %d\nhashes = %p\n", bin->size, bin->hashes); //prints correct value
+
+    //prints correct values:
+    //bbDebug("bin->size = %d\nhashes = %p\n", bin->size, bin->hashes);
     void* element = (char*)bin->entries + old_bin_size * set->entry_size;
     memcpy(element, data, set->entry_size);
     bin->hashes[old_bin_size] = hash;

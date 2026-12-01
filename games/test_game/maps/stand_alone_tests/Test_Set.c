@@ -19,8 +19,7 @@ bool test_struct_comp(const void* A, const void* B) {
 
 U32 test_struct_hash(const void* A) {
     test_struct *test = (test_struct*)A;
-    U64 key = ((U64)(U32)test->x << 32)
-        | (U32)test->y;
+    U64 key = test->x + test->y;
 
     U64 hash = bbRand_hash(key);
     return (U32)hash;
@@ -54,7 +53,12 @@ static void test_set(void) {
     bbAssert(flag == bbFound,
         "set_add returned bbNotFound when adding an existing element\n");
 
+    test.x = 2;
+    test.y = 6;
 
+    flag = bbSet_add(set, &test);
+    bbAssert(flag == bbNotFound,
+        "set_add returned bbFound when adding a new element\n");
 
     printf("test_set passed\n");
 }
