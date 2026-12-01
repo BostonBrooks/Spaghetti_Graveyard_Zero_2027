@@ -1,6 +1,7 @@
 #include "engine/graphics/textures/bbTextures.h"
 
 #include <pthread.h>
+#include <stdalign.h>
 #include <SFML/Graphics/Text.h>
 #include <SFML/Graphics/Texture.h>
 
@@ -29,6 +30,7 @@ bbFlag bbTextures_init(bbTextures *textures, char* directory) {
         sizeof(bbTexture),
         alignof(bbTexture),
         1024,
+        1990,
         bbTexturesPool_init_fn,
         NULL);
     bbAssert(flag == bbSuccess, "bbSegmentedPool_new failed\n");
@@ -140,14 +142,14 @@ bbFlag bbTexture_register(bbTextures* textures,
 
     }
 
-    bbMutexUnlock(textures->mutex);
+    bbMutexUnlock(&textures->mutex);
 
     return bbSuccess;
 }
 
 
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
-    bbMutexLock(textures->mutex);
+    bbMutexLock(&textures->mutex);
 
     bbHandle texture_handle;
     bbTexture* bb_texture;
@@ -166,7 +168,7 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
             bb_texture->filename_dict_handle);
 
         char file_path[1024];
-        sprintf(file_path,"%s%s", textures->directory,filename);
+        sprintf(file_path,"%s/%s", textures->directory,filename);
         sfTexture* sf_texture =
         sfTexture_createFromFile(file_path, NULL);
         bbAssert(sf_texture != NULL, "sfTexture_createFromFile failed\n");
@@ -179,14 +181,14 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key) {
     }
     bb_texture->reference_count++;
 
-    bbMutexUnlock(textures->mutex);
+    bbMutexUnlock(&textures->mutex);
 
     return bbSuccess;
 }
 
 
 bbFlag bbTexture_release(bbTextures *textures, const char* key) {
-    bbMutexLock(textures->mutex);
+    bbMutexLock(&textures->mutex);
 
     bbTexture* bb_texture;
     bbHandle texture_handle;
@@ -202,14 +204,14 @@ bbFlag bbTexture_release(bbTextures *textures, const char* key) {
         sfTexture_destroy(bb_texture->texture);
         bb_texture->texture = NULL;
     }
-    bbMutexUnlock(textures->mutex);
+    bbMutexUnlock(&textures->mutex);
 
     return bbSuccess;
 }
 
 bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key) {
 
-    bbMutexLock(textures->mutex);
+    bbMutexLock(&textures->mutex);
 
     bbTexture* bb_texture;
     bbHandle texture_handle;
@@ -221,7 +223,7 @@ bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key)
     bbAssert(bb_texture->texture != NULL, "accessing an uninitialised texture\n");
     *texture = bb_texture->texture;
 
-    bbMutexUnlock(textures->mutex);
+    bbMutexUnlock(&textures->mutex);
 
     return bbSuccess;
 }
