@@ -45,13 +45,43 @@ static void test_set(void) {
     test.x = 3;
     test.y = 5;
 
+
+    flag = bbSet_contains(set, &test);
+    bbAssert(flag == bbNotFound,
+        "set_add returned bbFound when acting on an empty set\n");
+
+
     flag = bbSet_add(set, &test);
     bbAssert(flag == bbNotFound,
         "set_add returned bbFound when acting on an empty set\n");
 
+
+    flag = bbSet_contains(set, &test);
+    bbAssert(flag == bbFound,"\n");
+
     flag = bbSet_add(set, &test);
     bbAssert(flag == bbFound,
         "set_add returned bbNotFound when adding an existing element\n");
+
+
+
+    flag = bbSet_remove(set, &test);
+    bbAssert(flag == bbFound, "\n");
+
+
+    flag = bbSet_contains(set, &test);
+    bbAssert(flag == bbNotFound, "\n");
+
+
+    flag = bbSet_remove(set, &test);
+    bbAssert(flag == bbNotFound,"\n");
+
+
+    flag = bbSet_add(set, &test);
+
+
+    bbAssert(flag == bbNotFound, "\n");
+
 
     test.x = 2;
     test.y = 6;
@@ -60,7 +90,11 @@ static void test_set(void) {
     bbAssert(flag == bbNotFound,
         "set_add returned bbFound when adding a new element\n");
 
+    flag = bbSet_delete(set, NULL, NULL);
+    bbAssert(flag == bbSuccess,
+        "bbSet_delete failed\n");
     printf("test_set passed\n");
+
 }
 
 

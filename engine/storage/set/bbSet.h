@@ -25,8 +25,8 @@ bbFlag bbSet_new(bbSet** set,
 bbFlag bbSet_add(bbSet* set, const void* data);
 bbFlag bbSet_remove(bbSet* set, const void* data);
 bbFlag bbSet_contains(bbSet* set, const void* data);
-bbFlag bbSet_delete(bbSet* set, bbSet_destroy_fn* data, void* cl);
-bbFlag bbSet_forEach(bbSet* set, bbSet_visit_fn* data, void* cl);
+bbFlag bbSet_delete(bbSet* set, bbSet_destroy_fn* fn, void* cl);
+bbFlag bbSet_forEach(bbSet* set, bbSet_visit_fn* fn, void* cl);
 
 
 #endif //BB_SET_H

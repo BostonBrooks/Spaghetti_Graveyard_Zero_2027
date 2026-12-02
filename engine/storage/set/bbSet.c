@@ -9,8 +9,8 @@
 
 typedef struct bbSet_bin {
     U32 size;
-    U32* hashes;
-    U8* entries;
+    U32 *hashes;
+    U8 *entries;
 } bbSet_bin;
 
 typedef struct bbSet {
@@ -18,20 +18,19 @@ typedef struct bbSet {
     U32 num_bins;
     U32 min_bin_size;
 
-    bbSet_compare* compare;
-    bbSet_hash* hash;
+    bbSet_compare *compare;
+    bbSet_hash *hash;
 
     bbSet_bin bins[];
-}bbSet;
+} bbSet;
 
 
-bbFlag bbSet_new(bbSet** set,
+bbFlag bbSet_new(bbSet **set,
                  size_t entry_size,
                  U32 num_bins,
                  U32 min_bin_size,
-                 bbSet_compare* compare,
-                 bbSet_hash* hash) {
-
+                 bbSet_compare *compare,
+                 bbSet_hash *hash) {
     bbAssert(num_bins > 0, "there needs to be at least 1 bin\n");
     bbAssert(entry_size > 0, "bin entries should be at least 1 byte\n");
 
@@ -39,7 +38,7 @@ bbFlag bbSet_new(bbSet** set,
     bbAssert(compare != NULL, "compare function is NULL\n");
     bbAssert(hash != NULL, "hash function is NULL\n");
 
-    bbSet* new_set = malloc(sizeof(bbSet)+ num_bins * sizeof(bbSet_bin));
+    bbSet *new_set = malloc(sizeof(bbSet) + num_bins * sizeof(bbSet_bin));
     bbAssert(new_set != NULL, "Malloc failed\n");
 
     new_set->entry_size = entry_size;
@@ -57,44 +56,42 @@ bbFlag bbSet_new(bbSet** set,
     return bbSuccess;
 }
 
-static bbFlag bbSet_increase_bin_size(bbSet* set, U32 bin_number) {
-
-    bbSet_bin* bin = &set->bins[bin_number];
+static bbFlag bbSet_increase_bin_size(bbSet *set, U32 bin_number) {
+    bbSet_bin *bin = &set->bins[bin_number];
     U32 old_size = bin->size;
 
     bbAssert(old_size <= UINT32_MAX / 2,
-         "Bin capacity overflow\n");
+             "Bin capacity overflow\n");
 
     U32 new_size = old_size == 0
-                 ? set->min_bin_size
-                 : old_size * 2;
+                       ? set->min_bin_size
+                       : old_size * 2;
 
     bbAssert(new_size <= SIZE_MAX / sizeof(U32),
-         "Hash array too large\n");
+             "Hash array too large\n");
 
     bbAssert(new_size <= SIZE_MAX / set->entry_size,
              "Entry array too large\n");
 
-    U32* new_hashes = realloc(bin->hashes, new_size * sizeof(U32));
+    U32 *new_hashes = realloc(bin->hashes, new_size * sizeof(U32));
     bbAssert(new_hashes != NULL, "realloc failed\n");
-    void* new_entries = realloc(bin->entries, new_size * set->entry_size);
+    void *new_entries = realloc(bin->entries, new_size * set->entry_size);
     bbAssert(new_entries != NULL, "realloc failed\n");
 
-    memset(&new_hashes[old_size], 0, (new_size-old_size) * sizeof(*new_hashes));
+    memset(&new_hashes[old_size], 0, (new_size - old_size) * sizeof(*new_hashes));
 
     bin->entries = new_entries;
     bin->hashes = new_hashes;
     bin->size = new_size;
     return bbSuccess;
-
 }
 
-bbFlag bbSet_add(bbSet* set, const void* data) {
+bbFlag bbSet_add(bbSet *set, const void *data) {
     U32 hash = set->hash(data);
     if (hash == 0) hash++;
     U32 bin_number = hash % set->num_bins;
     U32 old_bin_size = set->bins[bin_number].size;
-    bbSet_bin* bin = &set->bins[bin_number];
+    bbSet_bin *bin = &set->bins[bin_number];
 
     U32 empty_slot = old_bin_size;
 
@@ -110,44 +107,36 @@ bbFlag bbSet_add(bbSet* set, const void* data) {
 
         if (bin->hashes[i] == hash &&
             set->compare(
-                (char*)bin->entries + i * set->entry_size,
-                data)) {
-
-                    return bbFound;
-                }
+                (char *) bin->entries + i * set->entry_size, data)) {
+            return bbFound;
+        }
     }
-
     //no slot found
     if (empty_slot == old_bin_size) {
 
+
         bbFlag flag = bbSet_increase_bin_size(set, bin_number);
         bbAssert(flag == bbSuccess, "Failed to increase bin size\n");
+
     }
 
-    //prints correct values:
-    //bbDebug("bin->size = %d\nhashes = %p\n", bin->size, bin->hashes);
-    void* element = (char*)bin->entries + old_bin_size * set->entry_size;
+    void *element = (char *) bin->entries + empty_slot * set->entry_size;
     memcpy(element, data, set->entry_size);
-    bin->hashes[old_bin_size] = hash;
+    bin->hashes[empty_slot] = hash;
     return bbNotFound;
-
 }
 
 
-bbFlag bbSet_contains(bbSet* set, const void* data) {
-
+bbFlag bbSet_contains(bbSet *set, const void *data) {
     U32 hash = set->hash(data);
     if (hash == 0) hash++;
     U32 bin_number = hash % set->num_bins;
     U32 bin_size = set->bins[bin_number].size;
-    bbSet_bin* bin = &set->bins[bin_number];
+    bbSet_bin *bin = &set->bins[bin_number];
 
     for (U32 i = 0; i < bin_size; i++) {
-
-        if (bin->hashes[i] == hash &&set->compare(
-                (char*)bin->entries + i * set->entry_size,data))
-        {
-
+        if (bin->hashes[i] == hash && set->compare(
+                (char *) bin->entries + i * set->entry_size, data)) {
             return bbFound;
         }
     }
@@ -156,23 +145,55 @@ bbFlag bbSet_contains(bbSet* set, const void* data) {
 }
 
 
-bbFlag bbSet_remove(bbSet* set, const void* data) {
-
+bbFlag bbSet_remove(bbSet *set, const void *data) {
     U32 hash = set->hash(data);
     if (hash == 0) hash++;
     U32 bin_number = hash % set->num_bins;
     U32 bin_size = set->bins[bin_number].size;
-    bbSet_bin* bin = &set->bins[bin_number];
+    bbSet_bin *bin = &set->bins[bin_number];
 
     for (U32 i = 0; i < bin_size; i++) {
-
-        if (bin->hashes[i] == hash &&set->compare(
-                (char*)bin->entries + i * set->entry_size,data))
-        {
+        if (bin->hashes[i] == hash && set->compare(
+                (char *) bin->entries + i * set->entry_size, data)) {
             bin->hashes[i] = 0;
             return bbFound;
         }
     }
 
     return bbNotFound;
+}
+
+
+bbFlag bbSet_delete(bbSet *set, bbSet_destroy_fn *fn, void *cl) {
+    bbAssert(set!= NULL, "Passing a null set\n");
+    for (U32 i = 0; i < set->num_bins; i++) {
+        bbSet_bin *bin = &set->bins[i];
+        U32 bin_size = bin->size;
+        if (fn != NULL) {
+            for (U32 j = 0; j < bin_size; j++) {
+                if (bin->hashes[j] != 0) {
+                    fn(set, (char *) bin->entries + j * set->entry_size, cl);
+                }
+            }
+        }
+
+        free(bin->entries);
+        free(bin->hashes);
+    }
+    free(set);
+    return bbSuccess;
+}
+
+bbFlag bbSet_forEach(bbSet *set, bbSet_visit_fn *fn, void *cl) {
+    bbAssert(set != NULL && fn != NULL,"passing null arguments\n");
+    for (U32 i = 0; i < set->num_bins; i++) {
+        bbSet_bin *bin = &set->bins[i];
+        U32 bin_size = bin->size;
+        for (U32 j = 0; j < bin_size; j++) {
+            if (bin->hashes[j] != 0) {
+                fn(set, (char *) bin->entries + j * set->entry_size, cl);
+            }
+        }
+    }
+    return bbSuccess;
 }
