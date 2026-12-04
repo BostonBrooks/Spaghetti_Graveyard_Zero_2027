@@ -86,7 +86,13 @@ typedef struct bbActions
     bbAction_fn** action_functions;
     U32 num_action_functions;
     bbCore* core;
+    bbNetwork* network;
+    FILE* record_file;
+    FILE* replay_file;
 
+    //This is used when bbActions_read reads an action that isn't ready to be scheduled
+    bbAction replay_next;
+    bool replay_next_valid;
 } bbActions;
 
 ///Should be called after bbCore_init()
@@ -96,7 +102,9 @@ bbFlag bbActions_initFunctions(bbActions* actions);
 
 bbFlag bbActions_destroy(bbActions* actions);
 
-bbFlag bbActions_request(bbActions* actions, bbNetwork* network, bbAction* action);
+bbFlag bbActions_request(bbActions* actions, bbAction* action);
+
+bbFlag bbActions_read(bbActions* actions, bbTime read_until);
 
 I32 bbAction_comparator(
     void* object_A,

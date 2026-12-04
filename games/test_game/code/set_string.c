@@ -166,7 +166,7 @@ bbFlag bbAction_setString(void* Core,
     bbStr_setStr(action.data.string, string, 128);
 
 
-    bbActions_request(core->actions, NULL, &action);
+    bbActions_request(core->actions, &action);
 
     return bbSuccess;
 

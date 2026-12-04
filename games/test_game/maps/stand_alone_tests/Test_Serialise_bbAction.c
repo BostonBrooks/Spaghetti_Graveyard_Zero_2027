@@ -109,7 +109,7 @@ static void test_toCore (void) {
         bbAction action;
         bbFlag flag = bbAction_fromFile(file, &action);
         if (flag == bbEOF) break;
-        bbActions_request(&actions,NULL,&action);
+        bbActions_request(&actions,&action);
     }
 
     for (U32 i = 0; i < 70; i++) {

@@ -1,5 +1,6 @@
 #include "engine/actions/bbAction.h"
 
+#include "bbAction_serialise.h"
 #include "engine/common/bbString.h"
 #include "engine/storage/segmented/bbSegmentedList_sort.h"
 
@@ -82,6 +83,9 @@ bbFlag bbActions_init(bbCore* core, bbActions* actions) {
     actions->action_functions = NULL;
     actions->num_action_functions = 0;
     actions->core = core;
+    actions->record_file = NULL;
+    actions->replay_file = NULL;
+    actions->replay_next_valid = false;
     core->actions = actions;
 
     return bbSuccess;
@@ -90,9 +94,15 @@ bbFlag bbActions_init(bbCore* core, bbActions* actions) {
 
 bbFlag bbActions_request(
     bbActions* actions,
-    bbNetwork* network,
     bbAction* action)
 {
+    if (actions->record_file != NULL) {
+        if (action->header.source == bbActionSource_fromNetwork ||
+            action->header.source == bbActionSource_fromUser) {
+            bbAction_toFile(actions->record_file,action);
+        }
+
+    }
 
     BB_PROFILE_INC(actions_received);
     if (action->header.status == bbAction_Local) {
@@ -108,6 +118,7 @@ bbFlag bbActions_request(
         action_element->header.act_tick = action->header.act_tick;
         action_element->header.status = action->header.status;
         action_element->header.type = action->header.type;
+        action_element->data_type = action->data_type;
         bbStr_setStr(action_element->data.string, action->data.string, 128);
 
 
@@ -149,5 +160,39 @@ bbFlag bbActions_destroy(bbActions* actions) {
     actions->core->actions = NULL;
     *actions = (bbActions){0};
     return bbSuccess;
+
+}
+
+///Read actions from replay_file and put them in the action queue
+bbFlag bbActions_read(bbActions* actions, bbTime read_until) {
+    if (actions->replay_file == NULL) return bbSuccess;
+
+    if (actions->replay_next_valid == true) {
+        if (actions->replay_next.header.created_tick > read_until) {
+            return bbSuccess;
+        }
+        actions->replay_next.header.source = bbActionSource_fromFile;
+        bbFlag flag = bbActions_request(actions,&actions->replay_next);
+        bbAssert(flag == bbSuccess, "bbActions_request failed\n");
+        actions->replay_next_valid = false;
+    }
+
+    while (1) {
+        bbAction action;
+        bbFlag flag = bbAction_fromFile(actions->replay_file,&action);
+        if (flag == bbEOF) return bbEOF;
+        bbAssert(flag == bbSuccess, "bbAction_fromFile failed\n");
+
+        action.header.source = bbActionSource_fromFile;
+
+        if (action.header.created_tick > read_until) {
+            actions->replay_next = action;
+            actions->replay_next_valid = true;
+            return bbSuccess;
+        }
+
+        flag = bbActions_request(actions,&action);
+        bbAssert(flag == bbSuccess, "bbActions_request failed\n");
+    }
 
 }
