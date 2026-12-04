@@ -16,13 +16,23 @@ typedef enum
 
 typedef enum
 {
+    //spawned by a bbInstruction, can be unspawned by an undo instruction
+    bbAction_Internal,
+    //spawned deterministically, cannot be unspawned
     bbAction_Local,
+    //Send to server and then speculatively execute locally
     bbAction_Speculative,
+    //Send to server then wait for response
     bbAction_Wait,
+    //Received from server, action accepted
     bbAction_Accept,
+    //Received from server, accepted with modification
     bbAction_Modify,
+    //Receive from server, undo action and discard
     bbAction_Deny,
+    //How did we get here?
     bbAction_Unknown,
+    //Array index out of bounds:
     bbAction_numStatus,
 } bbAction_status;
 
