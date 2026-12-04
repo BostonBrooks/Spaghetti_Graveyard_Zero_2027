@@ -91,8 +91,10 @@ add_library(bbEngine STATIC
         engine/gui/bbLuaGui.c
         engine/gui/bbGUI_registerLua.c
         engine/gui/bbWindow.c
-        engine/graphics/textures/bbTextures.c
+        #engine/graphics/textures/bbTextures.c
         engine/storage/set/bbSet.c
+        engine/actions/bbAction_serialise.c
+        engine/serialisation/bbFile.c
 )
 
 # Allow includes relative to the repository root
@@ -408,3 +410,14 @@ add_executable(Test_OpenGL
 )
 
 target_link_libraries(Test_OpenGL PRIVATE OpenGL::GL)
+
+
+###################################################
+
+add_executable(Test_Serialise_bbAction
+        games/test_game/maps/stand_alone_tests/Test_Serialise_bbAction.c
+)
+target_link_libraries(Test_Serialise_bbAction PUBLIC
+        bbEngine
+        Test_Game
+)

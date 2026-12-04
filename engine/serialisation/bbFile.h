@@ -18,7 +18,7 @@ bbFlag bbI64_toFile(FILE* file, I64 value);
 bbFlag bbI64_fromFile(FILE* file, I64* value);
 
 bbFlag bbString_toFile(FILE* file , const char* str);
-bbFlag bbString_fromFile(FILE* file, const char* str);
+bbFlag bbString_fromFile(FILE* file, char* str);
 bbFlag bbStringN_fromFile(FILE* file, char* str, U32 N);
 
 #endif //BB_FILE_H

@@ -162,6 +162,7 @@ bbFlag bbAction_setString(void* Core,
     action.header.act_tick = act_tick;
     action.header.status = bbAction_Local;
     action.header.type = bbActionType_setString;
+    action.data_type = bbAction_data_string;
     bbStr_setStr(action.data.string, string, 128);
 
 

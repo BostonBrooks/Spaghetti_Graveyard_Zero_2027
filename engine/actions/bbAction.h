@@ -14,6 +14,15 @@ typedef enum
     bbActionType_num,
 } bbAction_type;
 
+typedef enum {
+    bbActionSource_fromUser,
+    bbActionSource_fromNetwork,
+    bbActionSource_fromCore,
+    bbActionSource_fromFile,
+    bbActionSource_num,
+} bbAction_source;
+
+
 typedef enum
 {
     //spawned by a bbInstruction, can be unspawned by an undo instruction
@@ -38,6 +47,7 @@ typedef enum
 
 typedef struct
 {
+    bbAction_source source;
     bbAction_type type;
     bbAction_status status;
     U32 sender;
@@ -54,9 +64,14 @@ typedef union
     char string[128];
 } bbAction_data;
 
+typedef enum {
+    bbAction_data_string,
+} bbAction_data_type;
+
 typedef struct
 {
     bbAction_header header;
+    bbAction_data_type data_type;
     bbAction_data data;
 } bbAction;
 

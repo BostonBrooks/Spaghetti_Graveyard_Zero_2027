@@ -22,7 +22,8 @@ typedef enum {
     bbSkipChildren,
     bbRepeat,
     bbFound,
-    bbNotFound
+    bbNotFound,
+    bbEOF
 
 } bbFlag;
 
