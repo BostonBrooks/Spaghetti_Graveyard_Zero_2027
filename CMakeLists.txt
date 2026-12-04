@@ -14,6 +14,8 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
 find_package(Lua 5.4 REQUIRED)
+find_package(OpenGL REQUIRED)
+
 #enable link time optimisation
 #set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 
@@ -397,3 +399,12 @@ add_executable(Test_Set
         engine/storage/set/bbSet.c
         engine/common/bbTerminal.c
 )
+
+
+###################################################
+
+add_executable(Test_OpenGL
+        games/test_game/maps/stand_alone_tests/Test_OpenGL.c
+)
+
+target_link_libraries(Test_OpenGL PRIVATE OpenGL::GL)
