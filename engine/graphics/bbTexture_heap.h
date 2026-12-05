@@ -1,0 +1,42 @@
+#ifndef BB_TEXTURE_HEAP_H
+#define BB_TEXTURE_HEAP_H
+
+typedef struct bbTextureHeap bbTextureHeap;
+
+typedef struct bbTextureRegion {
+    U32 atlas;
+    U32 x;
+    U32 y;
+    U32 width;
+    U32 height;
+} bbTextureRegion;
+
+bbFlag bbTextureHeap_new(
+    bbTextureHeap** heap,
+    U32 atlas_width,
+    U32 atlas_height);
+
+bbFlag bbTextureHeap_alloc(
+    bbTextureHeap* heap,
+    U32 width,
+    U32 height,
+    bbHandle* handle);
+
+bbFlag bbTextureHeap_free(
+    bbTextureHeap* heap,
+    bbHandle handle);
+
+bbFlag bbTextureHeap_lookup(
+    bbTextureHeap* heap,
+    bbHandle handle,
+    bbTextureRegion* region);
+
+bbFlag bbTextureHeap_delete(
+    bbTextureHeap* heap);
+
+bbFlag bbTextureHeap_upload(
+    bbTextureHeap* heap,
+    bbHandle handle,
+    const void* pixels);
+
+#endif //BB_TEXTURE_HEAP_H

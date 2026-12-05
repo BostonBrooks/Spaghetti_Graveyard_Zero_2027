@@ -1,4 +1,6 @@
-//might put this somewhere else
+#define GL_GLEXT_PROTOTYPES
+#include <GL/gl.h>
+#include <GL/glext.h>
 
 #ifdef BB_CSFML3
 #include <CSFML/System.h>

@@ -406,11 +406,14 @@ add_executable(Test_Set
 ###################################################
 
 add_executable(Test_OpenGL
-        games/test_game/maps/stand_alone_tests/Test_OpenGL.c
+        games/test_game/maps/test_OpenGL/Test_OpenGL.c
 )
 
 target_link_libraries(Test_OpenGL PRIVATE OpenGL::GL)
-
+set_target_properties(Test_OpenGL PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_OpenGL"
+)
 
 ###################################################
 
