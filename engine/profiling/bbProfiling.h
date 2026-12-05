@@ -24,7 +24,7 @@ typedef struct {
 bbFlag bbProfilingData_print(bbProfilingData * data);
 bbFlag bbProfilingData_init(bbProfilingData * data);
 
-#define BB_ENABLE_PROFILING
+//#define BB_ENABLE_PROFILING
 #ifdef BB_ENABLE_PROFILING
 
 extern bbProfilingData bbProfiling;

@@ -11,6 +11,7 @@ U32 collision = 0;
 
 static void test_replay(void) {
 
+    BB_PROFILE_INIT();
     bool warnings_were_fatal = bbWarningsAreFatal;
     bbWarningsAreFatal = 0;
     bbFlag flag;
@@ -78,6 +79,9 @@ static void test_replay(void) {
 
     actions.replay_file = file;
 
+    BB_PROFILE_PRINT();
+    BB_PROFILE_INIT();
+
     bbStr_setStr(test_set_string, "String at the beginning of replay",128);
 
     printf("Continue test: replay\n");
@@ -105,6 +109,7 @@ static void test_replay(void) {
     bbCore_destroy(&core);
     bbActions_destroy(&actions);
 
+    BB_PROFILE_PRINT();
     bbWarningsAreFatal = warnings_were_fatal;
     printf("End test\n");
 }

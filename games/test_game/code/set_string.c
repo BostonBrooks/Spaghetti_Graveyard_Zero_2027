@@ -4,7 +4,7 @@
 #include "engine/core/bbCore_integrity.h"
 #include "engine/storage/segmented/bbSegmentedList_sort.h"
 char test_set_string[128] = "initial value for set string";
-#define BB_PRINT_SETSTRING
+//#define BB_PRINT_SETSTRING
 bbFlag bbI_setString_fn(bbCore* core, bbInstruction* instruction) {
 
 
