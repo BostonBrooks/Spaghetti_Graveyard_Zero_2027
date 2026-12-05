@@ -17,7 +17,8 @@ typedef struct bbTextureRegion {
 bbFlag bbTextureHeap_new(
     bbTextureHeap** heap,
     U32 atlas_width,
-    U32 atlas_height);
+    U32 atlas_height,
+    U32 atlas_layers);
 
 bbFlag bbTextureHeap_alloc(
     bbTextureHeap* heap,
