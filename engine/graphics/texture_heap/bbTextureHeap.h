@@ -1,5 +1,6 @@
 #ifndef BB_TEXTURE_HEAP_H
 #define BB_TEXTURE_HEAP_H
+#include "engine/common/bbFlag.h"
 
 typedef struct bbTextureHeap bbTextureHeap;
 
@@ -11,6 +12,8 @@ typedef struct bbTextureRegion {
     U32 height;
 } bbTextureRegion;
 
+///If atlas_width == 0 && atlas_height == 0
+///use maximum sized atlas.
 bbFlag bbTextureHeap_new(
     bbTextureHeap** heap,
     U32 atlas_width,
