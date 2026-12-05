@@ -421,3 +421,15 @@ target_link_libraries(Test_Serialise_bbAction PUBLIC
         bbEngine
         Test_Game
 )
+
+
+###################################################
+
+add_executable(Test_Replay
+        games/test_game/maps/stand_alone_tests/Test_Replay.c
+)
+target_link_libraries(Test_Replay PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+)
