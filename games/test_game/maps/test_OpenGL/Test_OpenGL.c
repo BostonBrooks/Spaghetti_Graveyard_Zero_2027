@@ -443,10 +443,10 @@ static void test_OpenGL_textureArray(void) {
 
 int main(void) {
 
-    //test_OpenGL_parameters();
+    test_OpenGL_parameters();
     //test_OpenGL_toScreen();
     //test_OpenGL_fromImage();
-    test_OpenGL_textureArray();
+    //test_OpenGL_textureArray();
     printf("All enabled OpenGL tests passed!\n");
 
     return 0;

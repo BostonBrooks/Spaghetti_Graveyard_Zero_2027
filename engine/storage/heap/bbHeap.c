@@ -18,19 +18,21 @@ bbFlag bbHeap_init(bbHeap *heap, U32 capacity) {
     heap->elements = elements;
     heap->element_capacity = 8;
     heap->empty_elements = 1;
+    heap->largest = 0;
 
     bbHeap_element *element = &heap->elements[0];
     *element = (bbHeap_element){0};
     element->start = 0;
     element->end = capacity;
 
-    element->next_smaller = BB_END_OF_LIST;
-    element->prev_larger = BB_END_OF_LIST;
+    element->next_smaller = 0;
+    element->prev_larger = 0;
 
     element->next_address = BB_END_OF_LIST;
     element->prev_address = BB_END_OF_LIST;
 
     element->allocated = false;
+
 
     for (I32 i = 1; i < 8; i++) {
         element = &heap->elements[i];
@@ -160,24 +162,26 @@ static bbFlag bbHeap_split(bbHeap *heap, U32 element_index, U32 size, U32 *Right
         following_element->prev_address = right_element_index;
     }
 
+    right_element->next_smaller = BB_END_OF_LIST;
+    right_element->prev_larger = BB_END_OF_LIST;
+
     *Right_element_index = right_element_index;
     return bbSuccess;
 }
 
 static bbFlag bbHeap_freeList_add(bbHeap *heap, U32 element_index) {
-
     bbAssert(heap!=NULL, "passing null heap\n");
     bbAssert(element_index < heap->element_capacity,
-        "index out of bounds\n");
+             "index out of bounds\n");
 
     bbHeap_element *element = &heap->elements[element_index];
 
-    bbAssert(element->allocated == false,"in use element added to freeList\n");
+    bbAssert(element->allocated == false, "in use element added to freeList\n");
     bbAssert(element->end > element->start, "element does not have positive length\n");
 
     bbAssert(element->next_smaller == BB_END_OF_LIST &&
-        element->prev_larger == BB_END_OF_LIST,
-        "prev and next should be null before instertion\n");
+             element->prev_larger == BB_END_OF_LIST,
+             "prev and next should be null before insertion\n");
 
     U32 size = element->end - element->start;
     if (heap->largest == BB_END_OF_LIST) {
@@ -206,8 +210,8 @@ static bbFlag bbHeap_freeList_add(bbHeap *heap, U32 element_index) {
     bbHeap_element *prev_element = &heap->elements[prev_index];
 
     bbAssert(prev_element->next_smaller == list_element_index &&
-        list_element->prev_larger == prev_index,
-        "prev/next mismatch\n");
+             list_element->prev_larger == prev_index,
+             "prev/next mismatch\n");
 
     prev_element->next_smaller = element_index;
     list_element->prev_larger = element_index;
@@ -267,17 +271,16 @@ bbFlag bbHeap_alloc(
     bbHeap *heap,
     U32 size,
     U32 *element_index) {
-
     bbAssert(heap != NULL, "passing null heap\n");
-    bbAssert(element_index != NULL,"passing null return reference\n");
+    bbAssert(element_index != NULL, "passing null return reference\n");
     bbAssert(size > 0, "No zero sized elements\n");
 
-    if (heap->largest == BB_END_OF_LIST) {return bbFull;}
+    if (heap->largest == BB_END_OF_LIST) { return bbFull; }
 
     U32 list_element_index = heap->largest;
-    bbHeap_element* list_element = &heap->elements[list_element_index];
+    bbHeap_element *list_element = &heap->elements[list_element_index];
 
-    if (list_element->end - list_element->start < size) {return bbFull;}
+    if (list_element->end - list_element->start < size) { return bbFull; }
 
     while (list_element->end - list_element->start >= size) {
         list_element_index = list_element->next_smaller;
@@ -297,10 +300,10 @@ bbFlag bbHeap_alloc(
     }
 
     U32 new_empty_index;
-    flag = bbHeap_split(heap, selected_element_index,size,&new_empty_index);
+    flag = bbHeap_split(heap, selected_element_index, size, &new_empty_index);
     bbAssert(flag == bbSuccess, "bad flag from helper function\n");
-    bbHeap_element* new_empty = &heap->elements[new_empty_index];
-    bbAssert(new_empty->allocated == false,"new empty not initialised correctly\n");
+    bbHeap_element *new_empty = &heap->elements[new_empty_index];
+    bbAssert(new_empty->allocated == false, "new empty not initialised correctly\n");
 
 
     selected_element = &heap->elements[selected_element_index];
@@ -310,21 +313,19 @@ bbFlag bbHeap_alloc(
     *element_index = selected_element_index;
 
     return bbSuccess;
-
 }
 
 bbFlag bbHeap_free(
     bbHeap *heap,
     U32 element_index) {
-
     bbAssert(heap != NULL, "passing null heap\n");
     bbAssert(element_index < heap->element_capacity,
-        "index out of bounds\n");
+             "index out of bounds\n");
 
     bbHeap_element *element = &heap->elements[element_index];
 
     bbAssert(element->allocated == true,
-        "Freeing unallocated element\n");
+             "Freeing unallocated element\n");
 
     element->allocated = false;
 
@@ -350,7 +351,6 @@ bbFlag bbHeap_free(
 
 
     return bbSuccess;
-
 }
 
 bbFlag bbHeap_lookup(
@@ -369,5 +369,69 @@ bbFlag bbHeap_lookup(
     *start = element->start;
     *size = element->end - element->start;
 
+    return bbSuccess;
+}
+
+
+bbFlag bbHeap_integrity_check(bbHeap *heap) {
+    {
+        bbAssert(heap != NULL, "passing null heap\n");
+        bbAssert(heap->elements != NULL, "elements not initialised\n");
+
+        bbAssert(heap->first != BB_END_OF_LIST && heap->last != BB_END_OF_LIST,
+                 "address ordered list empty\n");
+
+        U32 element_index = heap->first;
+        bbHeap_element *element = &heap->elements[element_index];
+        bbAssert(element->start == 0, "first element should start at zero\n");
+
+        U32 next_index = element->next_address;
+        bbHeap_element *next_element = element;
+        if (next_index != BB_END_OF_LIST) {
+            next_element = &heap->elements[next_index];
+
+            while (1) {
+                bbAssert(element->next_address == next_index &&
+                         next_element->prev_address == element_index,
+                         "prev/next mismatch\n");
+
+                bbAssert(element->allocated || next_element->allocated,
+                         "No two adjacent elements unalocated\n");
+
+                bbAssert(element->end > element->start, "no nonzero elements\n");
+                bbAssert(element->end == next_element->start,
+                         "address ordered list not contiguous\n");
+
+                if (next_element->next_address == BB_END_OF_LIST) { break; }
+                U32 temp_index = next_element->next_address;
+                bbHeap_element *temp_element = &heap->elements[temp_index];
+
+                element_index = next_index;
+                element = next_element;
+
+                next_index = temp_index;
+                next_element = temp_element;
+            }
+        }
+
+        bbAssert(next_element->end > next_element->start, "no nonzero elements\n");
+        bbAssert(next_element->end == heap->capacity,
+                 "list doesn't fill capacity\n");
+    }
+
+    if (heap->largest != BB_END_OF_LIST){
+
+        U32 element_index = heap->largest;
+        bbHeap_element *element = &heap->elements[heap->largest];
+
+        while (element->next_smaller != heap->largest) {
+            bbHeap_element* next_element = &heap->elements[element->next_smaller];
+            U32 next_
+
+
+
+            element = next_element;
+        }
+    }
     return bbSuccess;
 }

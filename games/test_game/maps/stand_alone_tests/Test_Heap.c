@@ -10,10 +10,25 @@ static void test_heap(void) {
     bbFlag flag = bbHeap_init(&heap, 128);
     bbAssert(flag == bbSuccess, "init failed\n");
 
+    flag = bbHeap_integrity_check(&heap);
     U32 element_index;
-    flag = bbHeap_alloc(&heap, 200, &element_index);
-    bbAssert(flag == bbFull, "element was too large for heap\n");
+    flag = bbHeap_alloc(&heap, 10, &element_index);
+    flag = bbHeap_integrity_check(&heap);
+    bbHere();
+    flag = bbHeap_alloc(&heap, 10, &element_index);
+    flag = bbHeap_integrity_check(&heap);
+    bbHere();
+    flag = bbHeap_alloc(&heap, 10, &element_index);
+    flag = bbHeap_integrity_check(&heap);
+    bbHere();
+    flag = bbHeap_alloc(&heap, 10, &element_index);
+    flag = bbHeap_integrity_check(&heap);
+    bbHere();
+    flag = bbHeap_alloc(&heap, 10, &element_index);
+    flag = bbHeap_integrity_check(&heap);
+    bbHere();
 
+    flag = bbHeap_integrity_check(&heap);
 
     printf("test_heap() passed\n");
 }

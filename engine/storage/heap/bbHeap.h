@@ -49,4 +49,6 @@ bbFlag bbHeap_lookup(
     U32 *start,
     U32 *size);
 
+bbFlag bbHeap_integrity_check(bbHeap* heap);
+
 #endif //BB_HEAP_H
