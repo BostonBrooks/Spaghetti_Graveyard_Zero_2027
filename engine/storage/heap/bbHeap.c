@@ -426,11 +426,32 @@ bbFlag bbHeap_integrity_check(bbHeap *heap) {
 
         while (element->next_smaller != heap->largest) {
             bbHeap_element* next_element = &heap->elements[element->next_smaller];
-            U32 next_
+            U32 next_index = element->next_smaller;
 
+            bbAssert(element->allocated == false,
+                "free list element already allocated\n" );
+            bbAssert(next_element->prev_larger == element_index,
+                "prev/next mismatch\n");
 
+            bbAssert(element->end - element->start >= next_element->end - next_element->start,
+                "elements should be in descending size order\n");
 
+            element_index = next_index;
             element = next_element;
+        }
+    }
+
+    if (heap->empty_elements != BB_END_OF_LIST) {
+        bbHeap_element *element = &heap->elements[heap->empty_elements];
+            U32 next_index = element->next_address;
+        while (next_index != BB_END_OF_LIST) {
+
+            bbAssert(element->allocated == false,
+                "unused element already allocated\n");
+
+
+            element = &heap->elements[next_index];
+            next_index = element->next_address;
         }
     }
     return bbSuccess;
