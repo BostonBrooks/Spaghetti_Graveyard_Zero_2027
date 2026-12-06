@@ -436,3 +436,11 @@ target_link_libraries(Test_Replay PRIVATE
         Test_Game
         ${LUA_LIBRARIES}
 )
+
+###################################################
+
+add_executable(Test_Heap
+        games/test_game/maps/stand_alone_tests/Test_Heap.c
+        engine/storage/heap/bbHeap.c
+        engine/common/bbTerminal.c
+)
