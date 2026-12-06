@@ -7,7 +7,7 @@
 #include "engine/common/bbTerminal.h"
 #include "engine/storage/heap/bbHeap.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
-
+#include "engine/graphics/texture_heap/bbTextureHeap.h"
 
 typedef struct bbTextureHeap {
     bbSegmentedPool* texture_pool;
@@ -46,7 +46,7 @@ typedef struct bbTexture {
 } bbTexture;
 
 
-bbFlag bbTextureHeap_expandSegments(bbTextureHeap *heap) {
+static bbFlag bbTextureHeap_expandSegments(bbTextureHeap *heap) {
 
     U32 old_capacity = heap->segment_capacity;
     U32 new_capacity = old_capacity == 0? 8 : old_capacity * 2;
@@ -67,6 +67,11 @@ bbFlag bbTextureHeap_new(
     U32 atlas_width,
     U32 atlas_height,
     U32 layers_per_segment) {
+
+    bbAssert(heap->atlas_width > 0 &&
+         heap->atlas_height > 0 &&
+         num_layers > 0,
+         "Invalid texture array dimensions\n");
 
     bbTextureHeap *heap = malloc(sizeof(bbTextureHeap));
     bbAssert(heap != NULL, "malloc failed\n");
@@ -102,7 +107,7 @@ bbFlag bbTextureHeap_new(
     return flag;
 }
 
-bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
+static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
 
     bbFlag flag;
 
