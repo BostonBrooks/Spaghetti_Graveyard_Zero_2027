@@ -45,6 +45,14 @@ bbFlag bbHeap_init(bbHeap *heap, U32 capacity) {
     return bbSuccess;
 }
 
+bbFlag bbHeap_destroy(bbHeap* heap) {
+    bbAssert(heap != NULL, "passing null argument\n");
+    free(heap->elements);
+    *heap = (bbHeap){0};
+    return bbSuccess;
+
+}
+
 
 ///bbHeap_getEmpty calls realloc, pointers to elements will be invalidated
 static U32 bbHeap_getEmpty(bbHeap *heap) {

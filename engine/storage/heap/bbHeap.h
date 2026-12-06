@@ -33,11 +33,14 @@ typedef struct bbHeap {
 } bbHeap;
 
 bbFlag bbHeap_init(bbHeap *heap, U32 capacity);
+bbFlag bbHeap_destroy(bbHeap* heap) ;
 
 bbFlag bbHeap_alloc(
     bbHeap *heap,
     U32 size,
     U32 *element_index);
+
+
 
 bbFlag bbHeap_free(
     bbHeap *heap,
