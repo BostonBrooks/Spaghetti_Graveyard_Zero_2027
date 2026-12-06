@@ -1,46 +1,69 @@
 #ifndef BB_TEXTURE_HEAP_H
 #define BB_TEXTURE_HEAP_H
+
+#include  "engine/dependencies/CSFML.h"
+
 #include "engine/common/bbFlag.h"
+#include "engine/common/bbHandle.h"
+#include "engine/common/bbIntTypes.h"
+
 
 typedef struct bbTextureHeap bbTextureHeap;
 
-typedef struct bbTextureRegion {
-    U32 atlas;
-    U32 x;
-    U32 y;
-    U32 width;
-    U32 height;
-} bbTextureRegion;
+typedef struct bbTextureSegment bbTextureSegment;
 
-///If atlas_width == 0 && atlas_height == 0
-///use maximum sized atlas.
+typedef struct bbTexture bbTexture;
+
+typedef struct bbTextureRect {
+    U32 texture_segment;
+    GLuint texture_array;
+    U32 array_layer;
+
+    U32 texture_top;
+    U32 texture_bottom;
+    U32 texture_left;
+    U32 texture_right;
+
+    U32 atlas_width;
+    U32 atlas_height;
+} bbTextureRect;
+
+
+bbFlag bbTextureHeap_deleteTexture(
+    bbTextureHeap *heap,
+    bbHandle texture_handle
+);
+
+
+
 bbFlag bbTextureHeap_new(
-    bbTextureHeap** heap,
+    bbTextureHeap **heap,
     U32 atlas_width,
     U32 atlas_height,
-    U32 atlas_layers);
+    U32 layers_per_segment);
 
-bbFlag bbTextureHeap_alloc(
+bbFlag bbTextureHeap_destroy(bbTextureHeap *heap);
+
+bbFlag bbTextureHeap_newTexture(
     bbTextureHeap* heap,
-    U32 width,
+    bbHandle* handle,
     U32 height,
-    bbHandle* handle);
+    U32 width);
 
-bbFlag bbTextureHeap_free(
+bbFlag bbTextureHeap_deleteTexture(
+    bbTextureHeap *heap,
+    bbHandle texture_handle
+);
+
+bbFlag bbTextureHeap_getTextureRect(
+    bbTextureHeap *heap,
+    bbHandle texture_handle,
+    bbTextureRect *texture_rect);
+
+bbFlag bbTextureHeap_uploadImage(
     bbTextureHeap* heap,
-    bbHandle handle);
+    bbHandle texture_handle,
+    char* file_name);
 
-bbFlag bbTextureHeap_lookup(
-    bbTextureHeap* heap,
-    bbHandle handle,
-    bbTextureRegion* region);
-
-bbFlag bbTextureHeap_delete(
-    bbTextureHeap* heap);
-
-bbFlag bbTextureHeap_upload(
-    bbTextureHeap* heap,
-    bbHandle handle,
-    const void* pixels);
-
+bbFlag bbTextureHeap_integrityCheck(bbTextureHeap *heap);
 #endif //BB_TEXTURE_HEAP_H
