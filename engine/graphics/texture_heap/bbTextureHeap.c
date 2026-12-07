@@ -16,34 +16,34 @@ typedef struct bbTextureHeap {
     U32 atlas_height;
     U32 layers_per_segment;
 
-    struct bbTextureSegment* segments;
+    struct bbTextureHeap_segment* segments;
     U32 num_segments;
     U32 segment_capacity;
 } bbTextureHeap;
 
 
 
-typedef struct bbTextureSegment {
+typedef struct bbTextureHeap_segment {
 
     GLuint texture_array;
     U32 num_layers;
-    struct bbTextureSegmentLayer* layers;
+    struct bbTextureHeap_layer* layers;
 
-} bbTextureSegment;
+} bbTextureHeap_segment;
 
 
-typedef struct bbTextureSegmentLayer {
+typedef struct bbTextureHeap_layer {
     bbHeap heap;
 } bbTextureSegmentLayer;
 
-typedef struct bbTexture {
+typedef struct bbTextureHeap_element {
     U32 segment_index;
     U32 array_layer;
     U32 heap_element_index;
 
     U32 width;
     U32 height;
-} bbTexture;
+} bbTextureHeap_element;
 
 
 static bbFlag bbTextureHeap_expandSegments(bbTextureHeap *heap) {
@@ -51,7 +51,7 @@ static bbFlag bbTextureHeap_expandSegments(bbTextureHeap *heap) {
     U32 old_capacity = heap->segment_capacity;
     U32 new_capacity = old_capacity == 0? 8 : old_capacity * 2;
 
-    bbTextureSegment* segments = realloc(heap->segments, new_capacity * sizeof(bbTextureSegment));
+    bbTextureHeap_segment* segments = realloc(heap->segments, new_capacity * sizeof(bbTextureHeap_segment));
 
     bbAssert(segments != NULL, "realloc failed\n");
 
@@ -82,8 +82,8 @@ bbFlag bbTextureHeap_new(
 
     bbFlag flag = bbSegmentedPool_new(
         &pool,
-        sizeof(bbTexture),
-        alignof(bbTexture),
+        sizeof(bbTextureHeap_element),
+        alignof(bbTextureHeap_element),
         1024,
         1527,
         NULL,
@@ -115,9 +115,9 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
         flag = bbTextureHeap_expandSegments(heap);
         bbAssert(flag == bbSuccess, "bbTextureHeap_expandSegments failed\n");
     }
-    bbTextureSegment* segment = &heap->segments[heap->num_segments];
+    bbTextureHeap_segment* segment = &heap->segments[heap->num_segments];
 
-    *segment = (bbTextureSegment){0};
+    *segment = (bbTextureHeap_segment){0};
     //new opengl texture array
     GLint max_texture_size;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE,

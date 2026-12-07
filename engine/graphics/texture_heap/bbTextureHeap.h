@@ -10,9 +10,9 @@
 
 typedef struct bbTextureHeap bbTextureHeap;
 
-typedef struct bbTextureSegment bbTextureSegment;
+typedef struct bbTextureHeap_segment bbTextureHeap_segment;
 
-typedef struct bbTexture bbTexture;
+typedef struct bbTextureHeap_element bbTextureHeap_element;
 
 typedef struct bbTextureRect {
     U32 texture_segment;
@@ -63,7 +63,9 @@ bbFlag bbTextureHeap_getTextureRect(
 bbFlag bbTextureHeap_uploadImage(
     bbTextureHeap* heap,
     bbHandle texture_handle,
-    char* file_name);
+    U32 height,
+    U32 width,
+    U8* pixels);
 
 bbFlag bbTextureHeap_integrityCheck(bbTextureHeap *heap);
 #endif //BB_TEXTURE_HEAP_H
