@@ -29,12 +29,6 @@ typedef struct bbTextureRect {
 } bbTextureRect;
 
 
-bbFlag bbTextureHeap_deleteTexture(
-    bbTextureHeap *heap,
-    bbHandle texture_handle
-);
-
-
 
 bbFlag bbTextureHeap_new(
     bbTextureHeap **heap,
