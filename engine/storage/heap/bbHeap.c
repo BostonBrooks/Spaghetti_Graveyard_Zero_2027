@@ -42,6 +42,13 @@ bbFlag bbHeap_init(bbHeap *heap, U32 capacity) {
 
     element->next_address = BB_END_OF_LIST;
 
+    if (heap->largest_index == BB_END_OF_LIST) {
+        heap->largest = 0;
+    } else {
+        bbHeap_element *largest = &heap->elements[heap->largest_index];
+        heap->largest = largest->end - largest->start;
+    }
+
     return bbSuccess;
 }
 
