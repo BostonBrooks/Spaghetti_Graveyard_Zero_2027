@@ -57,9 +57,7 @@ bbFlag bbTextureHeap_getTextureRect(
 bbFlag bbTextureHeap_uploadImage(
     bbTextureHeap* heap,
     bbHandle texture_handle,
-    U32 height,
-    U32 width,
-    U8* pixels);
+    const U8* pixels);
 
 bbFlag bbTextureHeap_integrityCheck(bbTextureHeap *heap);
 #endif //BB_TEXTURE_HEAP_H

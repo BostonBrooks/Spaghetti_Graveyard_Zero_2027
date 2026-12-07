@@ -1,4 +1,3 @@
-
 #include <stdalign.h>
 #include <stdlib.h>
 #include "engine/dependencies/CSFML.h"
@@ -10,27 +9,23 @@
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
 typedef struct bbTextureHeap {
-    bbSegmentedPool* texture_pool;
+    bbSegmentedPool *texture_pool;
 
     U32 atlas_width;
     U32 atlas_height;
     U32 layers_per_segment;
 
-    struct bbTextureHeap_segment* segments;
+    struct bbTextureHeap_segment *segments;
     U32 num_segments;
     U32 segment_capacity;
-
 } bbTextureHeap;
 
 
-
 typedef struct bbTextureHeap_segment {
-
     GLuint texture_array;
     U32 largest_slot;
     U32 num_layers;
-    struct bbTextureHeap_layer* layers;
-
+    struct bbTextureHeap_layer *layers;
 } bbTextureHeap_segment;
 
 
@@ -49,11 +44,10 @@ typedef struct bbTextureHeap_element {
 
 
 static bbFlag bbTextureHeap_expandSegments(bbTextureHeap *heap) {
-
     U32 old_capacity = heap->segment_capacity;
-    U32 new_capacity = old_capacity == 0? 8 : old_capacity * 2;
+    U32 new_capacity = old_capacity == 0 ? 8 : old_capacity * 2;
 
-    bbTextureHeap_segment* segments = realloc(heap->segments, new_capacity * sizeof(bbTextureHeap_segment));
+    bbTextureHeap_segment *segments = realloc(heap->segments, new_capacity * sizeof(bbTextureHeap_segment));
 
     bbAssert(segments != NULL, "realloc failed\n");
 
@@ -69,18 +63,17 @@ bbFlag bbTextureHeap_new(
     U32 atlas_width,
     U32 atlas_height,
     U32 layers_per_segment) {
-
     bbAssert(atlas_width > 0 &&
-         atlas_height > 0 &&
-         layers_per_segment > 0,
-         "Invalid texture array dimensions\n");
+             atlas_height > 0 &&
+             layers_per_segment > 0,
+             "Invalid texture array dimensions\n");
 
     bbTextureHeap *heap = malloc(sizeof(bbTextureHeap));
     bbAssert(heap != NULL, "malloc failed\n");
     *heap = (bbTextureHeap){0};
 
 
-    bbSegmentedPool* pool;
+    bbSegmentedPool *pool;
 
     bbFlag flag = bbSegmentedPool_new(
         &pool,
@@ -89,10 +82,10 @@ bbFlag bbTextureHeap_new(
         1024,
         1527,
         NULL,
-        NULL );
+        NULL);
 
-    bbAssert (flag == bbSuccess && pool != NULL,
-        "bbSegmentedPool_new() failed");
+    bbAssert(flag == bbSuccess && pool != NULL,
+             "bbSegmentedPool_new() failed");
 
     heap->texture_pool = pool;
 
@@ -110,30 +103,29 @@ bbFlag bbTextureHeap_new(
 }
 
 static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
-
     bbFlag flag;
 
     if (heap->num_segments == heap->segment_capacity) {
         flag = bbTextureHeap_expandSegments(heap);
         bbAssert(flag == bbSuccess, "bbTextureHeap_expandSegments failed\n");
     }
-    bbTextureHeap_segment* segment = &heap->segments[heap->num_segments];
+    bbTextureHeap_segment *segment = &heap->segments[heap->num_segments];
 
     *segment = (bbTextureHeap_segment){0};
     //new opengl texture array
     GLint max_texture_size;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE,
-              &max_texture_size);
+                  &max_texture_size);
     bbAssert(heap->atlas_width <= max_texture_size &&
-        heap->atlas_height <= max_texture_size,
-        "Atlas size exceeds GL_MAX_TEXTURE_SIZE\n");
+             heap->atlas_height <= max_texture_size,
+             "Atlas size exceeds GL_MAX_TEXTURE_SIZE\n");
 
 
     GLint max_array_layers;
     glGetIntegerv(GL_MAX_ARRAY_TEXTURE_LAYERS,
                   &max_array_layers);
     bbAssert(num_layers <= max_array_layers,
-        "segment layers exceeds GL_MAX_ARRAY_TEXTURE_LAYERS\n");
+             "segment layers exceeds GL_MAX_ARRAY_TEXTURE_LAYERS\n");
 
 
     GLuint texture_array;
@@ -145,14 +137,13 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
              "glCreateTextures failed: 0x%X\n", (unsigned)error);
 
 
-
     glTextureStorage3D(
-    texture_array,
-    1,                       // Mipmap levels
-    GL_RGBA8,                // Internal format
-    heap->atlas_width,       // Width
-    heap->atlas_height,      // Height
-    num_layers               // Number of layers
+        texture_array,
+        1, // Mipmap levels
+        GL_RGBA8, // Internal format
+        heap->atlas_width, // Width
+        heap->atlas_height, // Height
+        num_layers // Number of layers
     );
 
     error = glGetError();
@@ -170,7 +161,6 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
              "glTextureParameteri failed: 0x%X\n", (unsigned)error);
 
 
-
     U8 colour[4] = {0, 0, 0, 0};
 
     glClearTexImage(
@@ -186,12 +176,12 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
              "glClearTexImage failed: 0x%X\n", (unsigned)error);
 
 
-    bbTextureHeap_layer* layers =
-        calloc(num_layers, sizeof(bbTextureHeap_layer));
+    bbTextureHeap_layer *layers =
+            calloc(num_layers, sizeof(bbTextureHeap_layer));
     bbAssert(layers != NULL, "calloc failed\n");
 
     for (U32 i = 0; i < num_layers; i++) {
-        flag = bbHeap_init(&layers[i].heap,heap->atlas_height);
+        flag = bbHeap_init(&layers[i].heap, heap->atlas_height);
         bbAssert(flag == bbSuccess, "bbHeap_init failed\n");
     }
 
@@ -204,11 +194,10 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
 }
 
 bbFlag bbTextureHeap_newTexture(
-    bbTextureHeap* heap,
-    bbHandle* handle,
+    bbTextureHeap *heap,
+    bbHandle *handle,
     U32 height,
     U32 width) {
-
     bbAssert(height > 0 && height <= heap->atlas_height,
              "Invalid texture height\n");
 
@@ -217,11 +206,11 @@ bbFlag bbTextureHeap_newTexture(
 
     bbFlag flag;
 
-    bbTextureHeap_segment* segment;
+    bbTextureHeap_segment *segment;
     U32 segment_index;
     for (segment_index = 0; segment_index < heap->num_segments; segment_index++) {
         segment = &heap->segments[segment_index];
-        if (segment->largest_slot>=height) break;
+        if (segment->largest_slot >= height) break;
     }
 
     if (segment_index == heap->num_segments) {
@@ -234,7 +223,7 @@ bbFlag bbTextureHeap_newTexture(
     U32 best_size = UINT32_MAX;
 
     for (U32 i = 0; i < segment->num_layers; i++) {
-        bbTextureHeap_layer* layer = &segment->layers[i];
+        bbTextureHeap_layer *layer = &segment->layers[i];
         U32 size = layer->heap.largest_size;
 
         if (size < height) continue;
@@ -250,11 +239,11 @@ bbFlag bbTextureHeap_newTexture(
     bbAssert(layer_index != UINT32_MAX,
              "No suitable texture layer\n");
 
-    bbTextureHeap_layer* layer = &segment->layers[layer_index];
+    bbTextureHeap_layer *layer = &segment->layers[layer_index];
 
 
     U32 heap_index;
-    flag = bbHeap_alloc(&layer->heap,height,&heap_index);
+    flag = bbHeap_alloc(&layer->heap, height, &heap_index);
     bbAssert(flag == bbSuccess, "bbHeap_alloc failed, flag = %d\n", flag);
 
     U32 largest_size = 0;
@@ -265,8 +254,8 @@ bbFlag bbTextureHeap_newTexture(
     segment->largest_slot = largest_size;
 
     bbHandle texture_handle;
-    bbTextureHeap_element* texture_element;
-    flag = bbSegmentedPool_alloc(heap->texture_pool,&texture_handle,(void**)&texture_element);
+    bbTextureHeap_element *texture_element;
+    flag = bbSegmentedPool_alloc(heap->texture_pool, &texture_handle, (void **) &texture_element);
     bbAssert(flag == bbSuccess, "bbSegmentedPool_alloc failed\n");
     texture_element->segment_index = segment_index;
     texture_element->array_layer = layer_index;
@@ -280,25 +269,24 @@ bbFlag bbTextureHeap_newTexture(
 }
 
 bbFlag bbTextureHeap_freeTexture(
-    bbTextureHeap* heap,
-    bbHandle texture_handle)
-{
-    bbTextureHeap_element* texture_element;
+    bbTextureHeap *heap,
+    bbHandle texture_handle) {
+    bbTextureHeap_element *texture_element;
 
     bbSegmentedPool_lookup(
         heap->texture_pool,
         texture_handle,
-        (void**)&texture_element);
+        (void **) &texture_element);
 
     U32 segment_index = texture_element->segment_index;
     U32 array_layer = texture_element->array_layer;
     U32 heap_element_index = texture_element->heap_element_index;
 
-    bbTextureHeap_segment* segment =
-        &heap->segments[segment_index];
+    bbTextureHeap_segment *segment =
+            &heap->segments[segment_index];
 
-    bbTextureHeap_layer* layer =
-        &segment->layers[array_layer];
+    bbTextureHeap_layer *layer =
+            &segment->layers[array_layer];
 
     bbHeap_free(&layer->heap, heap_element_index);
 
@@ -309,4 +297,76 @@ bbFlag bbTextureHeap_freeTexture(
     bbSegmentedPool_free(heap->texture_pool, texture_handle);
 
     return bbSuccess;
+}
+
+bbFlag bbTextureHeap_getTextureRect(
+    bbTextureHeap *heap,
+    bbHandle texture_handle,
+    bbTextureRect *texture_rect) {
+    bbTextureHeap_element *texture_element;
+
+    bbFlag flag = bbSegmentedPool_lookup(
+        heap->texture_pool,
+        texture_handle,
+        (void **) &texture_element);
+
+    bbAssert(flag == bbSuccess, "bbSegmentedPool_lookup failed\n");
+
+    bbTextureHeap_segment *segment = &heap->segments[texture_element->segment_index];
+    bbTextureHeap_layer *layer = &segment->layers[texture_element->array_layer];
+
+    U32 top;
+    U32 height;
+    flag = bbHeap_lookup(
+        &layer->heap,
+        texture_element->heap_element_index,
+        &top,
+        &height);
+    bbAssert(flag == bbSuccess, "bbHeap_lookup failed\n");
+
+    texture_rect->texture_segment = texture_element->segment_index;
+    texture_rect->texture_array = segment->texture_array;
+    texture_rect->array_layer = texture_element->array_layer;
+
+    texture_rect->texture_top = top;
+    texture_rect->texture_bottom = top + height;
+    texture_rect->texture_left = 0;
+    texture_rect->texture_right = texture_element->width;
+
+    texture_rect->atlas_width = heap->atlas_width;
+    texture_rect->atlas_height = heap->atlas_height;
+
+    return bbSuccess;
+}
+
+bbFlag bbTextureHeap_uploadImage(
+    bbTextureHeap* heap,
+    bbHandle texture_handle,
+    const U8* pixels) {
+    bbAssert(pixels != NULL, "NULL pixel data\n");
+
+    bbTextureRect texture_rect;
+
+    bbTextureHeap_getTextureRect(heap, texture_handle, &texture_rect);
+
+    glTextureSubImage3D(
+    texture_rect.texture_array,
+    0,                          // Mipmap level
+    texture_rect.texture_left,  // X offset
+    texture_rect.texture_top,   // Y offset
+    texture_rect.array_layer,   // Layer index
+    texture_rect.texture_right - texture_rect.texture_left,// Width
+    texture_rect.texture_bottom - texture_rect.texture_top,// Height
+    1,                          // Number of layers to upload
+    GL_RGBA,
+    GL_UNSIGNED_BYTE,
+    pixels);
+
+
+    GLenum error = glGetError();
+    bbAssert(error == GL_NO_ERROR,
+             "glTextureSubImage3D failed: 0x%X\n", (unsigned)error);
+
+    return bbSuccess;
+
 }
