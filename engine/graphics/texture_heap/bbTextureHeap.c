@@ -19,6 +19,8 @@ typedef struct bbTextureHeap {
     struct bbTextureHeap_segment* segments;
     U32 num_segments;
     U32 segment_capacity;
+
+    U32 largest_slot;
 } bbTextureHeap;
 
 
@@ -26,6 +28,7 @@ typedef struct bbTextureHeap {
 typedef struct bbTextureHeap_segment {
 
     GLuint texture_array;
+    U32 largest_slot;
     U32 num_layers;
     struct bbTextureHeap_layer* layers;
 
@@ -200,3 +203,4 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
     heap->num_segments++;
     return bbSuccess;
 }
+
