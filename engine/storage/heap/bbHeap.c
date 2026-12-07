@@ -18,7 +18,7 @@ bbFlag bbHeap_init(bbHeap *heap, U32 capacity) {
     heap->elements = elements;
     heap->element_capacity = 8;
     heap->empty_elements = 1;
-    heap->largest = 0;
+    heap->largest_index = 0;
 
     bbHeap_element *element = &heap->elements[0];
     *element = (bbHeap_element){0};
@@ -192,19 +192,19 @@ static bbFlag bbHeap_freeList_add(bbHeap *heap, U32 element_index) {
              "prev and next should be null before insertion\n");
 
     U32 size = element->end - element->start;
-    if (heap->largest == BB_END_OF_LIST) {
-        heap->largest = element_index;
+    if (heap->largest_index == BB_END_OF_LIST) {
+        heap->largest_index = element_index;
         element->next_smaller = element_index;
         element->prev_larger = element_index;
         return bbSuccess;
     }
 
-    U32 largest = heap->largest;
-    U32 list_element_index = heap->largest;
+    U32 largest = heap->largest_index;
+    U32 list_element_index = heap->largest_index;
     bbHeap_element *list_element = &heap->elements[list_element_index];
 
     if (size >= list_element->end - list_element->start) {
-        heap->largest = element_index;
+        heap->largest_index = element_index;
     }
 
     while (list_element->end - list_element->start > size) {
@@ -243,10 +243,10 @@ static bbFlag bbHeap_freeList_remove(bbHeap *heap, U32 element_index) {
              "index out of bounds\n");
 
     if (prev_index == element_index) {
-        bbAssert(heap->largest == element_index &&
+        bbAssert(heap->largest_index == element_index &&
                  next_index == element_index,
                  "list pointer mismatch\n");
-        heap->largest = BB_END_OF_LIST;
+        heap->largest_index = BB_END_OF_LIST;
         element->prev_larger = BB_END_OF_LIST;
         element->next_smaller = BB_END_OF_LIST;
 
@@ -263,8 +263,8 @@ static bbFlag bbHeap_freeList_remove(bbHeap *heap, U32 element_index) {
     prev->next_smaller = next_index;
     next->prev_larger = prev_index;
 
-    if (heap->largest == element_index) {
-        heap->largest = next_index;
+    if (heap->largest_index == element_index) {
+        heap->largest_index = next_index;
     }
 
 
@@ -283,9 +283,9 @@ bbFlag bbHeap_alloc(
     bbAssert(element_index != NULL, "passing null return reference\n");
     bbAssert(size > 0, "No zero sized elements\n");
 
-    if (heap->largest == BB_END_OF_LIST) { return bbFull; }
+    if (heap->largest_index == BB_END_OF_LIST) { return bbFull; }
 
-    U32 list_element_index = heap->largest;
+    U32 list_element_index = heap->largest_index;
     bbHeap_element *list_element = &heap->elements[list_element_index];
 
     if (list_element->end - list_element->start < size) { return bbFull; }
@@ -293,7 +293,7 @@ bbFlag bbHeap_alloc(
     while (list_element->end - list_element->start >= size) {
         list_element_index = list_element->next_smaller;
         list_element = &heap->elements[list_element_index];
-        if (list_element_index == heap->largest) break;
+        if (list_element_index == heap->largest_index) break;
     }
 
     U32 selected_element_index = list_element->prev_larger;
@@ -319,6 +319,14 @@ bbFlag bbHeap_alloc(
     flag = bbHeap_freeList_add(heap, new_empty_index);
     bbAssert(flag == bbSuccess, "bad flag from helper function\n");
     *element_index = selected_element_index;
+
+
+    if (heap->largest_index == BB_END_OF_LIST) {
+        heap->largest = 0;
+    } else {
+        bbHeap_element *largest = &heap->elements[heap->largest_index];
+        heap->largest = largest->end - largest->start;
+    }
 
     return bbSuccess;
 }
@@ -357,6 +365,12 @@ bbFlag bbHeap_free(
 
     bbHeap_freeList_add(heap, element_index);
 
+    if (heap->largest_index == BB_END_OF_LIST) {
+        heap->largest = 0;
+    } else {
+        bbHeap_element *largest = &heap->elements[heap->largest_index];
+        heap->largest = largest->end - largest->start;
+    }
 
     return bbSuccess;
 }
@@ -427,12 +441,12 @@ bbFlag bbHeap_integrity_check(bbHeap *heap) {
                  "list doesn't fill capacity\n");
     }
 
-    if (heap->largest != BB_END_OF_LIST){
+    if (heap->largest_index != BB_END_OF_LIST){
 
-        U32 element_index = heap->largest;
-        bbHeap_element *element = &heap->elements[heap->largest];
+        U32 element_index = heap->largest_index;
+        bbHeap_element *element = &heap->elements[heap->largest_index];
 
-        while (element->next_smaller != heap->largest) {
+        while (element->next_smaller != heap->largest_index) {
             bbHeap_element* next_element = &heap->elements[element->next_smaller];
             U32 next_index = element->next_smaller;
 
