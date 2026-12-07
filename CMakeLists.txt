@@ -444,3 +444,22 @@ add_executable(Test_Heap
         engine/storage/heap/bbHeap.c
         engine/common/bbTerminal.c
 )
+
+###################################################
+
+
+add_executable(Test_TextureHeap
+        games/test_game/maps/test_OpenGL/Test_TextureHeap.c
+        engine/graphics/texture_heap/bbTextureHeap.c
+        engine/storage/heap/bbHeap.c
+        engine/common/bbTerminal.c
+        engine/storage/segmented/bbSegmentedPool3.c
+)
+
+target_link_libraries(Test_TextureHeap PRIVATE OpenGL::GL)
+set_target_properties(Test_TextureHeap PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_OpenGL"
+)
+
+###################################################

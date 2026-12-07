@@ -43,10 +43,10 @@ bbFlag bbHeap_init(bbHeap *heap, U32 capacity) {
     element->next_address = BB_END_OF_LIST;
 
     if (heap->largest_index == BB_END_OF_LIST) {
-        heap->largest = 0;
+        heap->largest_size = 0;
     } else {
         bbHeap_element *largest = &heap->elements[heap->largest_index];
-        heap->largest = largest->end - largest->start;
+        heap->largest_size = largest->end - largest->start;
     }
 
     return bbSuccess;
@@ -290,12 +290,18 @@ bbFlag bbHeap_alloc(
     bbAssert(element_index != NULL, "passing null return reference\n");
     bbAssert(size > 0, "No zero sized elements\n");
 
-    if (heap->largest_index == BB_END_OF_LIST) { return bbFull; }
+    *element_index = UINT32_MAX;
+    //bbDebug("heap->largest_size = %u\n", heap->largest_size);
+    if (heap->largest_index == BB_END_OF_LIST) {
+        return bbFull;
+    }
 
     U32 list_element_index = heap->largest_index;
     bbHeap_element *list_element = &heap->elements[list_element_index];
 
-    if (list_element->end - list_element->start < size) { return bbFull; }
+    if (list_element->end - list_element->start < size) {
+        return bbFull;
+    }
 
     while (list_element->end - list_element->start >= size) {
         list_element_index = list_element->next_smaller;
@@ -311,6 +317,14 @@ bbFlag bbHeap_alloc(
     if (selected_element->end - selected_element->start == size) {
         selected_element->allocated = true;
         *element_index = selected_element_index;
+
+        if (heap->largest_index == BB_END_OF_LIST) {
+            heap->largest_size = 0;
+        } else {
+            bbHeap_element *largest = &heap->elements[heap->largest_index];
+            heap->largest_size = largest->end - largest->start;
+        }
+
         return bbSuccess;
     }
 
@@ -329,10 +343,12 @@ bbFlag bbHeap_alloc(
 
 
     if (heap->largest_index == BB_END_OF_LIST) {
-        heap->largest = 0;
+        heap->largest_size = 0;
+
     } else {
         bbHeap_element *largest = &heap->elements[heap->largest_index];
-        heap->largest = largest->end - largest->start;
+        heap->largest_size = largest->end - largest->start;
+
     }
 
     return bbSuccess;
@@ -373,10 +389,10 @@ bbFlag bbHeap_free(
     bbHeap_freeList_add(heap, element_index);
 
     if (heap->largest_index == BB_END_OF_LIST) {
-        heap->largest = 0;
+        heap->largest_size = 0;
     } else {
         bbHeap_element *largest = &heap->elements[heap->largest_index];
-        heap->largest = largest->end - largest->start;
+        heap->largest_size = largest->end - largest->start;
     }
 
     return bbSuccess;

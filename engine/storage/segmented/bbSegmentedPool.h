@@ -3,6 +3,7 @@
 #include <stdbool.h>
 
 #include "engine/common/bbFlag.h"
+#include "engine/common/bbHandle.h"
 
 
 typedef struct bbSegmentedPool bbSegmentedPool;

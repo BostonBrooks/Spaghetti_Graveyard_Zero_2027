@@ -27,7 +27,7 @@ typedef struct bbHeap {
     U32 empty_elements; //start of the list of elements with size = 0
 
     U32 largest_index; //index of largest empty slot
-    U32 largest; //size of largest empty slot
+    U32 largest_size; //size of largest empty slot
 
     U32 first; //any slot with smallest element.start
     U32 last; //any slot with largest element.start
