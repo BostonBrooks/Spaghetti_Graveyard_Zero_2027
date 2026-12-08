@@ -49,12 +49,13 @@ bbFlag bbTextures_destroy(bbTextures *textures);
 
 bbFlag bbTexture_register(bbTextures* textures,
                           const char* key,
-                          const char* filename,
-                          bool smooth);
+                          const char* filename);
 
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* ref);
 bbFlag bbTexture_release(bbTexture_ref* ref);
-bbFlag bbTexture_get(bbTexture_ref* ref, bbTextureRect* rect);
+
+bbFlag bbTexture_getRef(bbTextures *textures, bbTexture_ref* texture, const char* key);
+bbFlag bbTexture_getRect(bbTexture_ref *ref, bbTextureRect *rect);
 
 
 #endif // BB_TEXTURES_H

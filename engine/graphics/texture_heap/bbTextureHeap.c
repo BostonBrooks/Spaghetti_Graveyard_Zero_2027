@@ -370,3 +370,8 @@ bbFlag bbTextureHeap_uploadImage(
     return bbSuccess;
 
 }
+
+
+bbFlag bbTextureHeap_destroy(bbTextureHeap *heap) {
+    bbNotImplemented()
+}

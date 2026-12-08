@@ -472,6 +472,8 @@ add_executable(Test_TextureDatabase
         engine/storage/heap/bbHeap.c
         engine/common/bbTerminal.c
         engine/storage/segmented/bbSegmentedPool3.c
+        engine/storage/dictionary/bbDictionary.c
+        engine/graphics/texture_heap/bbTextureHeap_loadImage.c
 )
 
 target_link_libraries(Test_TextureDatabase PRIVATE OpenGL::GL)

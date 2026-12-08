@@ -1,5 +1,9 @@
 #include "engine/graphics/texture_heap/bbTextureHeap_loadImage.h"
 
+#include <stdlib.h>
+
+#include "engine/common/bbTerminal.h"
+
 
 bbFlag bbTextureHeap_loadImage(
     bbTextureHeap* heap,
