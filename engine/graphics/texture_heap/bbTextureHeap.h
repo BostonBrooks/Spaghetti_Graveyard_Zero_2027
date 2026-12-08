@@ -59,5 +59,6 @@ bbFlag bbTextureHeap_uploadImage(
     bbHandle texture_handle,
     const U8* pixels);
 
+
 bbFlag bbTextureHeap_integrityCheck(bbTextureHeap *heap);
 #endif //BB_TEXTURE_HEAP_H

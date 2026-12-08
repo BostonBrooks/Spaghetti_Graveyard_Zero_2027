@@ -2,9 +2,8 @@
 
 #include <pthread.h>
 #include <stdalign.h>
-#include <SFML/Graphics/Text.h>
-#include <SFML/Graphics/Texture.h>
 
+#include "engine/dependencies/CSFML.h"
 #include "engine/common/bbMutex.h"
 #include "engine/common/bbTerminal.h"
 
@@ -63,40 +62,27 @@ static bbFlag bbTexture_lookup(
     bbTexture** texture)
 {
     bbTextures* current = *textures;
-
     while (current != NULL) {
-
         bbMutexLock(&current->mutex);
-
         bbHandle texture_handle;
-
         bbFlag flag = bbDictionary_lookup(
             current->key_dict,
             key, &texture_handle, NULL);
-
         if (flag == bbSuccess) {
-
             flag = bbSegmentedPool_lookup(
                 current->pool,
                 texture_handle, (void**)texture);
-
             bbAssert(flag == bbSuccess,
                 "Texture found in dict but not pool\n");
-
             *textures = current;
-
             // Deliberately leave the mutex locked.
             return bbSuccess;
         }
-
         bbMutexUnlock(&current->mutex);
-
         bbAssert(flag == bbEmpty,
             "Dictionary lookup failed\n");
-
         current = current->parent;
     }
-
     return bbEmpty;
 }
 ///The caller must hold textures->mutex to safely call this function
@@ -252,7 +238,7 @@ bbFlag bbTexture_release(bbTextures *textures, const char* key) {
     return bbSuccess;
 }
 
-bbFlag bbTexture_get(bbTextures *textures, sfTexture** texture, const char* key) {
+bbFlag bbTexture_get(bbTextures *textures, bbTexture_ref* texture, const char* key) {
 
     bbTexture* bb_texture;
     bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);

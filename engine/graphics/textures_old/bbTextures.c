@@ -47,6 +47,7 @@ bbFlag bbTextures_init(bbTextures* textures,
 
 
 //TODO free bbTexture->key_dict_handles
+//TODO release all textures used by this bbTextures
 bbFlag bbTextures_destroy(bbTextures *textures) {
     free(textures->directory);
     bbSegmentedPool_delete(&textures->pool);

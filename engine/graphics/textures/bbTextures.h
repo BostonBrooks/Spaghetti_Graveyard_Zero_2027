@@ -22,7 +22,6 @@ typedef struct bbTexture {
 
     bbHandle texture_heap_handle;
     U32 reference_count;
-    bool smooth;
 } bbTexture;
 
 typedef struct bbTextures {
@@ -43,7 +42,9 @@ typedef struct bbTexture_ref {
 
 bbFlag bbTextures_init(bbTextures* textures,
                        bbTextures* parent,
+                       bbTextureHeap* texture_heap,
                        char* directory);
+
 bbFlag bbTextures_destroy(bbTextures *textures);
 
 bbFlag bbTexture_register(bbTextures* textures,
