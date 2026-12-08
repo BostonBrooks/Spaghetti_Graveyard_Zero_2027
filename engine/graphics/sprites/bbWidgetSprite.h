@@ -1,3 +1,5 @@
+#ifndef BB_WIDGET_SPRITE_H
+#define BB_WIDGET_SPRITE_H
 
 #include "engine/graphics/textures/bbTextures.h"
 
@@ -27,12 +29,31 @@ typedef struct {
     bbWidgetSprite* sprite;
 } bbWidgetSprite_ref;
 
-bbFlag bbWidgetSprites_init(bbWidgetSprites* sprites, bbTextures* textures);
+///Initialise pool and dictionary
+bbFlag bbWidgetSprites_init(
+    bbWidgetSprites* sprites,
+    bbWidgetSprites* parent,
+    bbTextures* textures);
 
-bbFlag bbWidgetSprite_register(...);
+///Resolve a borrowed texture reference and store sprite metadata
+bbFlag bbWidgetSprite_register(
+    bbWidgetSprites* sprites,
+    const char* sprite_name,
+    const char* texture_name,
+    U32 left,U32 top,U32 height,U32 width);
 
-bbFlag bbWidgetSprite_getRef(...);
+///Search the local dictionary, then recursively search parents
+bbFlag bbWidgetSprite_getRef(
+    bbWidgetSprites* sprites,
+    bbWidgetSprite_ref* ref,
+    const char* sprite_name);
 
-bbFlag bbWidgetSprite_getRect(...);
+///Resolve GPU atlas coordinates and apply sprite coordinates
+bbFlag bbWidgetSprite_getRect(
+    bbWidgetSprite_ref* ref,
+    bbTextureRect* rect);
 
-bbFlag bbWidgetSprites_destroy(...);
+///Destroy local sprite metadata, pool and dictionary
+bbFlag bbWidgetSprites_destroy(bbWidgetSprites* sprites);
+
+#endif //BB_WIDGET_SPRITE_H

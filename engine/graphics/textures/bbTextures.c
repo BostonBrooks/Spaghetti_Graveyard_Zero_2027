@@ -28,6 +28,7 @@ bbFlag bbTextures_init(bbTextures *textures,
     textures->parent = parent;
     textures->texture_heap = texture_heap;
 
+    //TODO should textures inherit pool from parent?
     bbFlag flag;
     flag = bbSegmentedPool_new(
         &textures->pool,
