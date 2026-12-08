@@ -3,6 +3,10 @@
 
 #include "engine/graphics/textures/bbTextures.h"
 
+// Root database owns the pool.
+// Child databases share their parent's pool.
+// Each database owns its dictionary and the sprite
+// elements registered within it.
 
 
 
