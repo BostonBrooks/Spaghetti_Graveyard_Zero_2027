@@ -12,10 +12,15 @@
 
 typedef struct {
     bbTexture_ref texture_ref;
-    U32 left;
-    U32 top;
-    U32 height;
-    U32 width;
+    U32 scale_left;
+    U32 scale_top;
+    U32 scale_height;
+    U32 scale_width;
+
+    U32 draw_left;
+    U32 draw_top;
+    U32 draw_height;
+    U32 draw_width;
 
     bbHandle sprite_name_dict_handle;
 } bbWidgetSprite;
@@ -44,7 +49,9 @@ bbFlag bbWidgetSprite_register(
     bbWidgetSprites* sprites,
     const char* sprite_name,
     const char* texture_name,
-    U32 left,U32 top,U32 height,U32 width);
+
+    U32 scale_left,U32 scale_top,U32 scale_height,U32 scale_width,
+    U32 draw_left,U32 draw_top,U32 draw_height,U32 draw_width);
 
 ///Search the local dictionary, then recursively search parents
 bbFlag bbWidgetSprite_getRef(
