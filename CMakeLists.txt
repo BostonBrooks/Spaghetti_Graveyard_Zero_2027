@@ -481,3 +481,24 @@ set_target_properties(Test_TextureDatabase PROPERTIES
 RUNTIME_OUTPUT_DIRECTORY
 "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_OpenGL"
 )
+
+###################################################
+
+
+add_executable(Test_WidgetSprites
+        games/test_game/maps/test_OpenGL/Test_WidgetSprites.c
+        engine/graphics/textures/bbTextures.c
+        engine/graphics/texture_heap/bbTextureHeap.c
+        engine/storage/heap/bbHeap.c
+        engine/common/bbTerminal.c
+        engine/storage/segmented/bbSegmentedPool3.c
+        engine/storage/dictionary/bbDictionary.c
+        engine/graphics/texture_heap/bbTextureHeap_loadImage.c
+        engine/graphics/sprites/bbWidgetSprite.c
+)
+
+target_link_libraries(Test_WidgetSprites PRIVATE OpenGL::GL)
+set_target_properties(Test_WidgetSprites PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_OpenGL"
+)

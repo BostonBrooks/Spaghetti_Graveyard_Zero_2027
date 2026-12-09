@@ -1,5 +1,7 @@
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 
+#include <stdalign.h>
+
 #include "engine/common/bbTerminal.h"
 
 
@@ -34,8 +36,9 @@ bbFlag bbWidgetSprite_register(
     U32 scale_left,U32 scale_top,U32 scale_height,U32 scale_width,
     U32 draw_left,U32 draw_top,U32 draw_height,U32 draw_width) {
 
-    bbAssert(width > 0 && height > 0,
-        "invalid sprite dimaensions\n");
+    bbAssert(scale_width > 0 && scale_height > 0 &&
+        draw_width > 0 && draw_height > 0,
+        "invalid sprite dimensions\n");
 
     bbHandle dict_handle, existing_sprite_handle;
 
@@ -45,8 +48,8 @@ bbFlag bbWidgetSprite_register(
         &existing_sprite_handle,
         &dict_handle);
 
-    bbAssert(flag != bbSuccess,
-        "sprite name collision, not implemented\n");
+    bbAssert(flag == bbEmpty,
+        "Sprite name collision or dictionary lookup failed\n");
 
     bbTexture_ref texture_ref;
     flag = bbTexture_getRef(sprites->textures,&texture_ref,texture_name);
@@ -85,11 +88,7 @@ bbFlag bbWidgetSprite_getRect(
     bbWidgetSprite_ref* ref,
     bbTextureRect* rect) {
 
-    bbWidgetSprites* sprites = ref->owner;
     bbWidgetSprite* sprite = ref->sprite;
-
-    bbTextures* textures = sprite->texture_ref.owner;
-    bbTexture* texture =  sprite->texture_ref.texture;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbTexture_getRect(&sprite->texture_ref, &texture_rect);
@@ -103,9 +102,9 @@ bbFlag bbWidgetSprite_getRect(
                - texture_rect.texture_top;
 
     bbAssert(sprite->draw_left <= width &&
-             sprite->draw_width <= width - sprite->left &&
+             sprite->draw_width <= width - sprite->draw_left &&
              sprite->draw_top <= height &&
-             sprite->draw_height <= height - sprite->top,
+             sprite->draw_height <= height - sprite->draw_top,
              "Sprite exceeds texture bounds\n");
 
     texture_rect.texture_top += sprite->draw_top;
@@ -132,7 +131,7 @@ static bbFlag bbWidgetSprite_lookup(
             flag = bbSegmentedPool_lookup(
                 current->pool,
                 sprite_handle,
-                (void**)&sprite);
+                (void**)sprite);
             bbAssert(flag == bbSuccess,
                 "Sprite found in dict but not in pool\n");
             *sprites = current;
