@@ -393,12 +393,12 @@ static void test_OpenGL_textureArray(void) {
     );
 
     glVertexArrayVertexBuffer(
-    vao,
-    0,                       // Binding index
-    vbo,
-    0,                       // Offset
-    4 * sizeof(GLfloat)      // Stride
-);
+         vao,
+        0,                       // Binding index
+        vbo,
+        0,                       // Offset
+        4 * sizeof(GLfloat)      // Stride
+    );
 
     glEnableVertexArrayAttrib(vao, 0);
 

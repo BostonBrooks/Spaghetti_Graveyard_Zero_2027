@@ -18,6 +18,8 @@ typedef struct bbWindow
 {
     char name[KEY_LENGTH];
     sfRenderWindow *window;
+    U32 height;
+    U32 width;
     bbTree widget_tree;
 } bbWindow;
 

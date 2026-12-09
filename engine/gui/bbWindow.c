@@ -43,6 +43,8 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
     gui_app->windows[index].window = window;
+    gui_app->windows[index].width = width;
+    gui_app->windows[index].height = height;
 
     return bbSuccess;
 }
@@ -51,11 +53,13 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
 {
     bbWindow* window = &gui_app->windows[index];
 
-    bbWidgets_draw_cl draw_cl;
+    bbDrawFunction_cl draw_cl;
 
     draw_cl.window = window->window;
     draw_cl.widgets = &gui_app->widgets;
     draw_cl.gui_app = gui_app;
+    draw_cl.window_height = window->height;
+    draw_cl.window_width = window->width;
 
     return bbWidgets_draw(
         gui_app,

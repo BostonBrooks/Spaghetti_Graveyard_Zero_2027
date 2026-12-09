@@ -91,11 +91,16 @@ add_library(bbEngine STATIC
         engine/gui/bbLuaGui.c
         engine/gui/bbGUI_registerLua.c
         engine/gui/bbWindow.c
-        #engine/graphics/textures/bbTextures.c
         engine/storage/set/bbSet.c
         engine/actions/bbAction_serialise.c
         engine/serialisation/bbFile.c
         engine/gui/bbDrawFunctions.c
+        engine/gui/bbDrawFunction_sprite.c
+        engine/graphics/sprites/bbWidgetSprite.c
+        engine/graphics/textures/bbTextures.c
+        engine/graphics/texture_heap/bbTextureHeap.c
+        engine/storage/heap/bbHeap.c
+        engine/graphics/texture_heap/bbTextureHeap_loadImage.c
 )
 
 # Allow includes relative to the repository root
@@ -373,6 +378,7 @@ target_link_libraries(Test_Lua_MultiWindow PRIVATE
         bbEngine
         Test_Game
         ${LUA_LIBRARIES}
+        OpenGL::GL
 )
 set_target_properties(Test_Lua_MultiWindow PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
@@ -503,3 +509,21 @@ set_target_properties(Test_WidgetSprites PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/test_OpenGL"
 )
+
+###########################################################
+
+add_executable(Test_Lua_OpenGL
+        games/test_game/maps/combined_tests/Test_Lua_OpenGL.c
+)
+target_link_libraries(Test_Lua_OpenGL PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_Lua_OpenGL PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)
+
+###################################################

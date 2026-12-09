@@ -16,7 +16,7 @@ bbTreeVisibility visibility_func (bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
-    bbWidgets_draw_cl* args = (bbWidgets_draw_cl*) cl;
+    bbDrawFunction_cl* args = (bbDrawFunction_cl*) cl;
     char key[32];
     bbFlag flag = bbDictionary_getKey(args->widgets->dict, key, widget->dict_handle);
     if (flag != bbSuccess) {return bbBreak;}
@@ -27,20 +27,7 @@ bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
-    bbWidgets_draw_cl* args = (bbWidgets_draw_cl*) cl;
-
-    sfRectangleShape* rectangle = sfRectangleShape_create();
-
-    sfVector2f size = bbScreenPoints_getV2F(widget->rect.size);
-    sfVector2f position = bbScreenPoints_getV2F(widget->rect.position);
-
-    sfRectangleShape_setPosition(rectangle,position);
-    sfRectangleShape_setSize(rectangle,size);
-    sfRectangleShape_setFillColor(rectangle,widget->color);
-
-    sfRenderWindow_drawRectangleShape(args->window,rectangle,NULL);
-
-    sfRectangleShape_destroy(rectangle);
+    bbDrawFunction_cl* args = (bbDrawFunction_cl*) cl;
 
     for(U32 i = 0; i < widget->used_frames; i++) {
 
@@ -60,7 +47,7 @@ bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
     for (int i = 0; i < BB_MAX_WINDOWS; i++) {
 
         if (gui_app->windows[i].window == NULL) continue;
-        bbWidgets_draw_cl args = {
+        bbDrawFunction_cl args = {
             .gui_app = gui_app,
             .widgets = &gui_app->widgets,
             .window = NULL,
@@ -84,7 +71,16 @@ bbFlag bbWidgets_draw(
     bbGUI_app* gui_app,
     bbTree* tree,
     bbTreeFunction* draw_function,
-    bbWidgets_draw_cl* render_target) {
+    bbDrawFunction_cl* render_target) {
+
+    sfRenderWindow_setActive(render_target->window, sfTrue);
+
+    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 
     bbFlag flag = bbTree_preOrderMapVisible(
          tree,
@@ -94,7 +90,11 @@ bbFlag bbWidgets_draw(
         visibility_func,
         NULL);
 
+
     if (flag == bbFail) return bbFail;
+
+    sfRenderWindow_display(render_target->window);
+
 
     return bbSuccess;
 }

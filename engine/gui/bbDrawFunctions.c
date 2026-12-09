@@ -1,11 +1,24 @@
 #include "engine/gui/bbDrawFunctions.h"
-
+#include "engine/gui/bbDrawFunction_sprite.h"
 #include <stdlib.h>
 
 #include "engine/common/bbTerminal.h"
+#include "engine/graphics/sprites/bbWidgetSprite.h"
 
-bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbWidgets_draw_cl* target) {
-    bbDebug("DrawFunction stack works\n");
+bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
+
+    sfRectangleShape* rectangle = sfRectangleShape_create();
+
+    sfVector2f size = bbScreenPoints_getV2F(widget->rect.size);
+    sfVector2f position = bbScreenPoints_getV2F(widget->rect.position);
+
+    sfRectangleShape_setPosition(rectangle,position);
+    sfRectangleShape_setSize(rectangle,size);
+    sfRectangleShape_setFillColor(rectangle,widget->color);
+
+    sfRenderWindow_drawRectangleShape(target->window,rectangle,NULL);
+
+    sfRectangleShape_destroy(rectangle);
     return bbSuccess;
 }
 
@@ -23,7 +36,8 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     draw_functions->function_capacity = 8;
 
     draw_functions->functions[0] = bbDrawFunction_test;
-    draw_functions->used_functions = 1;
+    draw_functions->functions[1] = bbDrawFunction_sprite;
+    draw_functions->used_functions = 2;
     bbHandle drawfunction_handle = {.u64 = 0};
 
 

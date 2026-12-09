@@ -7,15 +7,17 @@
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
+#include "engine/graphics/sprites/bbWidgetSprite.h"
 
 typedef struct bbDrawTarget bbDrawTarget;
 
 typedef struct bbFrame {
-    bbHandle asset_handle;
     U32 draw_function;
+    bbHandle asset_handle;
+    bbWidgetSprite_ref widget_sprite;
 } bbFrame;
 
-typedef bbFlag bbDrawFunction(bbWidget* widget, bbFrame* frame, bbWidgets_draw_cl* cl);
+typedef bbFlag bbDrawFunction(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* cl);
 
 typedef struct bbDrawFunctions {
         bbDictionary* dictionary;

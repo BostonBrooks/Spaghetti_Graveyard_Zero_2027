@@ -43,11 +43,14 @@ int main(void) {
                     U32 new_height = event.size.height;
 
 #endif
+
                     sfFloatRect visibleArea = {
                         0.f, 0.f,
                         (float)new_width,
                         (float)new_height
                     };
+                    gui_app.windows[i].width = new_width;
+                    gui_app.windows[i].height = new_height;
 
                     sfView* view = sfView_createFromRect(visibleArea);
                     sfRenderWindow_setView(gui_app.windows[i].window, view);
@@ -60,7 +63,7 @@ int main(void) {
 
 
         bbWindows_draw(&gui_app);
-        bbWindows_display(&gui_app);
+        //bbWindows_display(&gui_app);
 
     }
 

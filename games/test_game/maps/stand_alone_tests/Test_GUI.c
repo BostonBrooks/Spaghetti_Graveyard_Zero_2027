@@ -21,10 +21,10 @@ static void test_draw_GUI(void) {
     bbFlag flag;
 
     bbScreenPointsRect rect;
-    rect.position.x = 0 * SCREEN_POINTS_PER_PIXEL;
-    rect.position.y = 0 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.x = 720 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.y = 480 * SCREEN_POINTS_PER_PIXEL;
+    rect.position.x = 0 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.position.y = 0 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.x = 720 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.y = 480 * BB_SCREEN_POINTS_PER_PIXEL;
 
     bbWidget* widget;
     flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "ROOT");
@@ -38,10 +38,10 @@ static void test_draw_GUI(void) {
     bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
 
 
-    rect.position.x = 0 * SCREEN_POINTS_PER_PIXEL;
-    rect.position.y = 0 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.x = 150 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.y = 100 * SCREEN_POINTS_PER_PIXEL;
+    rect.position.x = 0 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.position.y = 0 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.x = 150 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.y = 100 * BB_SCREEN_POINTS_PER_PIXEL;
 
     flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
@@ -62,10 +62,10 @@ static void test_draw_GUI(void) {
     bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
 
 
-    rect.position.x = 75 * SCREEN_POINTS_PER_PIXEL;
-    rect.position.y = 50 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.x = 150 * SCREEN_POINTS_PER_PIXEL;
-    rect.size.y = 100 * SCREEN_POINTS_PER_PIXEL;
+    rect.position.x = 75 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.position.y = 50 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.x = 150 * BB_SCREEN_POINTS_PER_PIXEL;
+    rect.size.y = 100 * BB_SCREEN_POINTS_PER_PIXEL;
 
 
     flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "GRANDCHILD");
@@ -79,7 +79,7 @@ static void test_draw_GUI(void) {
 
     bbWidgets_list(&gui_app.widgets,NULL);
 
-    bbWidgets_draw_cl args;
+    bbDrawFunction_cl args;
     args.widgets = &gui_app.widgets;
     args.gui_app = &gui_app;
 
