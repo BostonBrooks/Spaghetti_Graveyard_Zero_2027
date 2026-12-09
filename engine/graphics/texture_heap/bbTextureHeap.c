@@ -193,6 +193,7 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
     return bbSuccess;
 }
 
+//TODO Prioritise allocating to segments that are more full
 bbFlag bbTextureHeap_newTexture(
     bbTextureHeap *heap,
     bbHandle *handle,

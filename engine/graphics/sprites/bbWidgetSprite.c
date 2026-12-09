@@ -115,8 +115,10 @@ static bbFlag bbWidgetSprite_lookup(
     bbWidgetSprites** sprites,
     const char* sprite_name,
     bbWidgetSprite** sprite) {
-    bbSprites* sprites = *sprites;
+    bbWidgetSprites* current = *sprites;
+    while (current != NULL) {
 
+    }
 }
 
 ///Search the local dictionary, then recursively search parents
