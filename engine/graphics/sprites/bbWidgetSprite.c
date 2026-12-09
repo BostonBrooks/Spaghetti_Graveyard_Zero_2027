@@ -117,12 +117,40 @@ static bbFlag bbWidgetSprite_lookup(
     bbWidgetSprite** sprite) {
     bbWidgetSprites* current = *sprites;
     while (current != NULL) {
-
+        bbHandle sprite_handle;
+        bbFlag flag = bbDictionary_lookup(
+            current->sprite_name_dict,
+            sprite_name,&sprite_handle,NULL);
+        if (flag == bbSuccess) {
+            flag = bbSegmentedPool_lookup(
+                current->pool,
+                sprite_handle,
+                (void**)&sprite);
+            bbAssert(flag == bbSuccess,
+                "Sprite found in dict but not in pool\n");
+            *sprites = current;
+            return bbSuccess;
+        }
+        bbAssert(flag == bbEmpty,
+            "Dictionary lookup failed\n");
+        current = current->parent;
     }
+    return bbEmpty;
 }
 
 ///Search the local dictionary, then recursively search parents
 bbFlag bbWidgetSprite_getRef(
     bbWidgetSprites* sprites,
     bbWidgetSprite_ref* ref,
-    const char* sprite_name);
+    const char* sprite_name) {
+
+    bbWidgetSprite_ref sprite_ref;
+    sprite_ref.owner = sprites;
+
+    bbFlag flag = bbWidgetSprite_lookup(&sprite_ref.owner, sprite_name, &sprite_ref.sprite);
+
+    if (flag != bbSuccess) {return flag;}
+
+    *ref = sprite_ref;
+    return bbSuccess;
+}
