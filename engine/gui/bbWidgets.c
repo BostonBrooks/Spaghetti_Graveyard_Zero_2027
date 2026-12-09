@@ -64,6 +64,12 @@ bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, const char* key)
     bbAssert(flag == bbSuccess, "bbDictionary_add() failed\n");
     new_widget->dict_handle = dict_handle;
 
+
+    new_widget->frames = calloc(8, sizeof(bbFrame));
+    new_widget->frame_capacity = 8;
+    new_widget->frames[0].draw_function = 0;
+    new_widget->used_frames = 1;
+
     *widget = new_widget;
     return bbSuccess;
 }

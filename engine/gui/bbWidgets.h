@@ -7,13 +7,8 @@
 #include "bbScreenCoords.h"
 #include "engine/storage/dictionary/bbDictionary.h"
 
-#define FRAMES_PER_WIDGET 8
 typedef struct bbGUI_app bbGUI_app;
-
-typedef struct {
-    bbHandle assert_handle;
-    U32 draw_function;
-} bbFrame;
+typedef struct bbFrame bbFrame;
 
 typedef struct bbWidget {
     bbTreeNode node;
@@ -22,7 +17,9 @@ typedef struct bbWidget {
     bbHandle dict_handle;
     bbTreeVisibility visibility;
 
-    bbFrame frames[FRAMES_PER_WIDGET];
+    bbFrame* frames;
+    U32 frame_capacity;
+    U32 used_frames;
 } bbWidget;
 
 typedef struct bbWidgets {

@@ -16,6 +16,7 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
     bbAssert(bb_windows != NULL, "malloc failed\n");
     gui->windows = bb_windows;
 
+    bbDrawFunctions_init(&gui->draw_functions);
     //moved to lua script
     //bbWindow_init(gui, 0, 480, 720, "MAIN");
 
