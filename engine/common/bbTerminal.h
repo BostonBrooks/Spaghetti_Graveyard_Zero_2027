@@ -80,6 +80,15 @@ fflush(stdout);\
 }\
 } while(0)
 
+#define bbHack()\
+do {\
+if(!debug_off){\
+fprintf (stdout, "In FILE: %s, FUNCTION: %s, LINE: %d, THREAD: %s, TIME: %lu\n"\
+"This is a hack, clean up later\n", __FILE_NAME__, __func__, __LINE__, thread, test_time);\
+fflush(stdout);\
+}\
+} while(0)
+
 #define bbDebug(...)\
 do {\
 if(!debug_off){\

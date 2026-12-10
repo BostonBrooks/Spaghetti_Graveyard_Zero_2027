@@ -7,6 +7,10 @@
 #include "engine/dependencies/CSFML.h"
 
 int main(void) {
+
+    /////////////////////////////////////////////
+    printf("Initialising Lua\n");
+
     bbGUI_app gui_app;
     bbGUI_init(&gui_app);
 
@@ -17,10 +21,57 @@ int main(void) {
     set_global_integer(gui_app.lua.L, "window_width", 720);
     set_global_integer(gui_app.lua.L, "points_per_pixel", 8);
 
+
+    /////////////////////////////////////////////
+    printf("Initialising widgets\n");
+
     bbLua_dostring(gui_app.lua.L, "load_widgets()");
     bbLua_dostring(gui_app.lua.L, "resize_widgets()");
 
     bbWidgets_list(&gui_app,NULL);
+
+
+    /////////////////////////////////////////////
+    printf("Initialising textures\n");
+
+    bbTextureHeap* heap;
+    bbTextureHeap_new(&heap, 1024, 4096, 2);
+
+    bbTextures textures;
+    bbTextures_init(&textures, NULL, heap, "graphics");
+
+    bbTexture_register(&textures, "CHERRY", "CherryBlossom.png");
+
+    bbTexture_ref cherry;
+    bbTexture_acquire(&textures, "CHERRY", &cherry);
+
+    /////////////////////////////////////////////
+    printf("Initialising sprites\n");
+
+    bbWidgetSprites sprites;
+
+    bbWidgetSprites_init(&sprites, NULL, &textures);
+
+    bbWidgetSprite_register(
+        &sprites, "CHERRY_SPRITE", "CHERRY",
+        0, 0, 400, 320,
+        0, 0, 400, 320);
+
+    /////////////////////////////////////////////
+    printf("setting drawfunction\n");
+
+    bbWidget* widget;
+    bbHandle widget_handle;
+    bbFlag flag = bbDictionary_lookup(gui_app.widgets.dict, "CHILD",&widget_handle,NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
+
+    widget = widget_handle.ptr;
+    widget->frames[0].draw_function = 1;
+
+    bbWidgetSprite_ref sprite_ref;
+    flag = bbWidgetSprite_getRef(&sprites,&sprite_ref,"CHERRY_SPRITE");
+    bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
+    widget->frames->widget_sprite = sprite_ref;
 
     bbWindows_draw(&gui_app);
     while (1) {

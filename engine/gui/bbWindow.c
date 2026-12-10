@@ -34,7 +34,19 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     window = sfRenderWindow_create(mode, name, sfResize | sfClose,sfWindowed, NULL);
 #endif
 #ifndef BB_CSFML3
-    window = sfRenderWindow_create(mode, name, sfResize | sfClose, NULL);
+
+    bbHack();
+
+    sfContextSettings settings = {0};
+
+    settings.depthBits = 24;
+    settings.stencilBits = 8;
+    settings.majorVersion = 4;
+    settings.minorVersion = 6;
+    settings.attributeFlags = sfContextDefault;
+
+
+    window = sfRenderWindow_create(mode, name, sfResize | sfClose, &settings);
 #endif
     bbAssert(window != NULL, "sfRenderWindow_create() failed\n");
 
