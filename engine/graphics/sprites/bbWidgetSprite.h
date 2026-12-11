@@ -1,3 +1,6 @@
+// Not thread-safe.
+// See engine/graphics/README.md for thread ownership rules.
+
 #ifndef BB_WIDGET_SPRITE_H
 #define BB_WIDGET_SPRITE_H
 

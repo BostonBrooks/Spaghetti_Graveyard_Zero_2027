@@ -1,3 +1,6 @@
+// Not thread-safe.
+// See engine/graphics/README.md for thread ownership rules.
+
 #ifndef BB_TEXTURES_H
 #define BB_TEXTURES_H
 #include <SFML/Config.h>

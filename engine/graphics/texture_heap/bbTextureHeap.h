@@ -1,3 +1,6 @@
+// Not thread-safe.
+// See engine/graphics/README.md for thread ownership rules.
+
 #ifndef BB_TEXTURE_HEAP_H
 #define BB_TEXTURE_HEAP_H
 

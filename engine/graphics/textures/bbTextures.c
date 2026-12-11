@@ -20,8 +20,11 @@ bbFlag bbTextures_init(bbTextures *textures,
                        bbTextures *parent,
                        bbTextureHeap *texture_heap,
                        char *directory) {
+
+#ifdef BB_TEXTURES_THREADSAFE
     int flag_int = pthread_mutex_init(&textures->mutex,NULL);
     bbAssert(flag_int == 0, "pthread_mutex_init failed\n");
+#endif
 
     bbStr_duplicate(&textures->directory, directory);
 
@@ -54,8 +57,10 @@ bbFlag bbTextures_destroy(bbTextures *textures) {
     bbSegmentedPool_delete(&textures->pool);
     bbDictionary_delete(textures->filename_dict);
     bbDictionary_delete(textures->key_dict);
-    pthread_mutex_destroy(&textures->mutex);
 
+#ifdef BB_TEXTURES_THREADSAFE
+    pthread_mutex_destroy(&textures->mutex);
+#endif
     return bbSuccess;
 }
 
@@ -67,7 +72,10 @@ static bbFlag bbTexture_lookup(
 {
     bbTextures* current = *textures;
     while (current != NULL) {
+
+#ifdef BB_TEXTURES_THREADSAFE
         bbMutexLock(&current->mutex);
+#endif
         bbHandle texture_handle;
         bbFlag flag = bbDictionary_lookup(
             current->key_dict,
@@ -82,7 +90,10 @@ static bbFlag bbTexture_lookup(
             // Deliberately leave the mutex locked.
             return bbSuccess;
         }
+
+#ifdef BB_TEXTURES_THREADSAFE
         bbMutexUnlock(&current->mutex);
+#endif
         bbAssert(flag == bbEmpty,
             "Dictionary lookup failed\n");
         current = current->parent;
@@ -151,7 +162,10 @@ static bbFlag bbTexture_addKey(bbTextures *textures, bbTexture* bb_texture, cons
 bbFlag bbTexture_register(bbTextures* textures,
                           const char* key,
                           const char* filename) {
+
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexLock(&textures->mutex);
+#endif
 
     bbHandle existing_handle;
     bbHandle filename_dict_handle;
@@ -177,8 +191,9 @@ bbFlag bbTexture_register(bbTextures* textures,
         bb_texture->filename_dict_handle = filename_dict_handle;
     }
 
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexUnlock(&textures->mutex);
-
+#endif
     return bbSuccess;
 }
 
@@ -232,8 +247,9 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* r
         *ref = texture_ref;
     }
 
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexUnlock(&textures->mutex);
-
+#endif
 
 
     return bbSuccess;
@@ -244,7 +260,9 @@ bbFlag bbTexture_release(bbTexture_ref *ref) {
     bbTexture* texture = ref->texture;
 
 
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexLock(&textures->mutex);
+#endif
     bbAssert(texture->reference_count > 0,
     "Texture reference count underflow\n");
 
@@ -258,7 +276,9 @@ bbFlag bbTexture_release(bbTexture_ref *ref) {
         texture->texture_heap_handle = (bbHandle){0};
     }
 
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexUnlock(&textures->mutex);
+#endif
 
     *ref = (bbTexture_ref){0};
 
@@ -278,7 +298,9 @@ bbFlag bbTexture_getRef(bbTextures *textures, bbTexture_ref* texture, const char
     texture->texture = bb_texture;
     texture->owner = textures;
 
+#ifdef BB_TEXTURES_THREADSAFE
     bbMutexUnlock(&textures->mutex);
+#endif
 
     return bbSuccess;
 
