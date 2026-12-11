@@ -21,15 +21,7 @@ int main(void) {
     set_global_integer(gui_app.lua.L, "window_width", 720);
     set_global_integer(gui_app.lua.L, "points_per_pixel", 8);
 
-
-    /////////////////////////////////////////////
-    printf("Initialising widgets\n");
-
-    bbLua_dostring(gui_app.lua.L, "load_widgets()");
-    bbLua_dostring(gui_app.lua.L, "resize_widgets()");
-
-    bbWidgets_list(&gui_app,NULL);
-
+    bbLua_dostring(gui_app.lua.L, "init_windows()");
 
     /////////////////////////////////////////////
     printf("Initialising textures\n");
@@ -56,6 +48,15 @@ int main(void) {
         &sprites, "CHERRY_SPRITE", "CHERRY",
         0, 0, 400, 320,
         0, 0, 400, 320);
+
+    /////////////////////////////////////////////
+    printf("Initialising widgets\n");
+
+    bbLua_dostring(gui_app.lua.L, "load_widgets()");
+    bbLua_dostring(gui_app.lua.L, "resize_widgets()");
+
+    bbWidgets_list(&gui_app,NULL);
+
 
     /////////////////////////////////////////////
     printf("setting drawfunction\n");

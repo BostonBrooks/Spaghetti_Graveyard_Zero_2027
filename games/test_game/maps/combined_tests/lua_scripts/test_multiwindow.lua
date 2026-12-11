@@ -1,7 +1,12 @@
-function load_widgets()
+function init_windows()
 
     gui.initWindow(0, 480, 720, 'Main' )
     gui.initWindow(1, 480, 720, 'Secondary' )
+
+end
+
+function load_widgets()
+
     gui.newEmpty('ROOT')
     gui.windowSetRoot("Main", "ROOT")
     gui.setColor('ROOT',Color.White)

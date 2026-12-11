@@ -58,6 +58,9 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     gui_app->windows[index].width = width;
     gui_app->windows[index].height = height;
 
+    sfRenderWindow_clear(window,sfBlue);
+    sfRenderWindow_display(window);
+
     return bbSuccess;
 }
 
