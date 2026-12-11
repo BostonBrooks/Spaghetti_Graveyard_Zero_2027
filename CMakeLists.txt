@@ -71,8 +71,8 @@ add_library(bbEngine STATIC
         engine/common/bbTerminal.c
         engine/storage/deque/bbSegmentedDeque.c
         engine/storage/deque/bbSegmentedDeque_iterator.c
-        engine/storage/segmented/bbSegmentedPool3.c
-        engine/storage/segmented/bbSegmentedList2.c
+        engine/storage/segmented/bbSegmentedPool.c
+        engine/storage/segmented/bbSegmentedList.c
         engine/storage/segmented/bbSegmentedList_sort.c
         engine/core/bbCore.c
         engine/core/bbInstruction.c
@@ -460,7 +460,7 @@ add_executable(Test_TextureHeap
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
         engine/common/bbTerminal.c
-        engine/storage/segmented/bbSegmentedPool3.c
+        engine/storage/segmented/bbSegmentedPool.c
 )
 
 target_link_libraries(Test_TextureHeap PRIVATE OpenGL::GL)
@@ -478,7 +478,7 @@ add_executable(Test_TextureDatabase
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
         engine/common/bbTerminal.c
-        engine/storage/segmented/bbSegmentedPool3.c
+        engine/storage/segmented/bbSegmentedPool.c
         engine/storage/dictionary/bbDictionary.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
 )
@@ -498,7 +498,7 @@ add_executable(Test_WidgetSprites
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
         engine/common/bbTerminal.c
-        engine/storage/segmented/bbSegmentedPool3.c
+        engine/storage/segmented/bbSegmentedPool.c
         engine/storage/dictionary/bbDictionary.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/sprites/bbWidgetSprite.c
