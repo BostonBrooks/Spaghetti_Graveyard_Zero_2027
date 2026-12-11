@@ -99,7 +99,7 @@ static bbFlag bbDictionary_increase_bin_size(bbDictionary* dict, I32 bin_number)
 }
 
 ///Add a key value pair to the dictionary
-///if the key exists replace its value, return a handle if asked, return bbNone
+///if the key exists replace its value, return a handle if asked, return bbFull
 ///return bbSuccess
 bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHandle* entry_handle) {
     U32 hash = hash_function(key);

@@ -39,10 +39,28 @@ bbFlag bbGraphics_init(bbGraphics_app* app,
 bbFlag bbGraphics_destroy(bbGraphics_app* app);
 
 ///allow parent == "NULL" but not parent == NULL
-bbFlag bbGraphics_newTextures(bbGraphics_app* app, bbTextures** textures, const char* parent,const char* name);
-bbFlag bbGraphics_getTextures(bbGraphics_app* app, bbTextures** textures,const char* name);
-bbFlag bbGraphics_newWidgetSprites(bbGraphics_app* app, bbWidgetSprites** sprites, const char* textures, const char* parent,const char* name);
-bbFlag bbGraphics_getWidgetSprites(bbGraphics_app* app, bbWidgetSprites** sprites,const char* name);
+bbFlag bbGraphics_newTextures(
+    bbGraphics_app* app,
+    bbTextures** textures,
+    const char* parent,
+    const char* name);
+
+bbFlag bbGraphics_getTextures(
+    bbGraphics_app* app,
+    bbTextures** textures,
+    const char* name);
+
+bbFlag bbGraphics_newWidgetSprites(
+    bbGraphics_app* app,
+    bbWidgetSprites** sprites,
+    const char* textures,
+    const char* parent,
+    const char* name);
+
+bbFlag bbGraphics_getWidgetSprites(
+    bbGraphics_app* app,
+    bbWidgetSprites** sprites,
+    const char* name);
 
 
 

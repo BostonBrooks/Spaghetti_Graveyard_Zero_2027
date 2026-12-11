@@ -66,3 +66,147 @@ static U32 bbGraphics_getEmptyWidgetSpritesSlot(bbGraphics_app* app) {
     return i;
 
 }
+
+
+bbFlag bbGraphics_getTextures(
+    bbGraphics_app* app,
+    bbTextures** textures,
+    const char* name)
+{
+    bbAssert(app != NULL && textures != NULL && name != NULL,
+        "Passing null arguments to bbGraphics_getTextures");
+
+    if (strcmp(name,"NULL") == 0) {
+        *textures = NULL;
+        return bbNull;
+    }
+    bbHandle handle;
+
+    bbFlag flag = bbDictionary_lookup(
+        app->textures_names,
+        name,
+        &handle,
+        NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
+    bbAssert(handle.u64 < app->textures_capacity,
+        "returned index out of bounds\n");
+
+    bbTextures* found_textures = app->textures[handle.u64];
+    bbAssert(found_textures != NULL,
+        "name points to null textures lookup table\n");
+    *textures = found_textures;
+    return bbSuccess;
+
+}
+
+bbFlag bbGraphics_newTextures(
+    bbGraphics_app* app,
+    bbTextures** textures,
+    const char* parent,
+    const char* name,
+    const char* directory)
+{
+
+    bbAssert(app != NULL &&
+        textures != NULL &&
+        parent != NULL &&
+        name != NULL &&
+        directory != NULL,
+        "Passing null arguments to bbGraphics_newTextures");
+
+    bbAssert(strcmp(name,"NULL") != 0,
+        "textures lookup table name cannot be 'NULL'");
+
+    bbFlag flag;
+    bbTextures* parent_textures;
+    bbGraphics_getTextures(app,&parent_textures,parent);
+
+    U32 slot = bbGraphics_getEmptyTexturesSlot(app);
+
+
+    bbTextures* new_textures = malloc(sizeof(bbTextures));
+    bbAssert(new_textures != NULL, "malloc failed\n");
+    flag = bbTextures_init(new_textures,parent_textures,app->heap,directory);
+    bbAssert(flag == bbSuccess, "bbTextures_init failed\n");
+
+
+    bbHandle slot_handle = {.u64 = slot};
+    flag = bbDictionary_add(app->textures_names,name,slot_handle,NULL);
+    bbAssert(flag == bbSuccess,
+        "bbDictionary_add failed, probable name collision\n");
+
+    app->textures[slot] = new_textures;
+    *textures = new_textures;
+
+    return bbSuccess;
+}
+
+
+bbFlag bbGraphics_getWidgetSprites(
+    bbGraphics_app* app,
+    bbWidgetSprites** sprites,
+    const char* name) {
+    bbAssert(app != NULL && sprites != NULL && name != NULL,
+    "Passing null arguments to bbGraphics_getWidgetSprites");
+
+    if (strcmp(name,"NULL") == 0) {
+        *sprites = NULL;
+        return bbNull;
+    }
+    bbHandle handle;
+
+    bbFlag flag = bbDictionary_lookup(
+        app->widget_sprites_names,
+        name,
+        &handle,
+        NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
+    bbAssert(handle.u64 < app->widget_sprites_capacity,
+        "returned index out of bounds\n");
+
+    bbWidgetSprites* found_sprites = app->widget_sprites[handle.u64];
+    bbAssert(found_sprites != NULL,
+        "name points to null widget sprites lookup table\n");
+    *sprites = found_sprites;
+    return bbSuccess;
+
+}
+
+
+bbFlag bbGraphics_newWidgetSprites(
+    bbGraphics_app* app,
+    bbWidgetSprites** sprites,
+    const char* textures,
+    const char* parent,
+    const char* name) {
+
+    bbAssert(app != NULL &&
+        sprites != NULL &&
+        textures != NULL &&
+        parent != NULL &&
+        name != NULL,
+        "Passing null arguments to bbGraphics_newWidgetSprites\n");
+
+    bbTextures* textures_ptr;
+    bbFlag flag = bbGraphics_getTextures(app,&textures_ptr,textures);
+
+    bbAssert(flag == bbSuccess,
+        "bbGraphics_getTextures failed\n");
+
+    bbWidgetSprites* parent_ptr;
+    flag = bbGraphics_getWidgetSprites(app,&parent_ptr,parent);
+    bbAssert(flag == bbSuccess || flag == bbNull,
+        "unexpected flag from bbGraphics_getWidgetSprites\n");
+
+
+    U32 slot = bbGraphics_getEmptyWidgetSpritesSlot(app);
+
+    bbWidgetSprites* new_sprites = malloc(sizeof(bbWidgetSprites));
+    bbAssert(new_sprites != NULL, "malloc failed\n");
+
+    flag = bbWidgetSprites_init(new_sprites,parent_ptr,textures_ptr);
+    bbAssert(flag == bbSuccess, " bbWidgetSprites_init failed\n");
+
+
+
+}
