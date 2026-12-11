@@ -121,7 +121,6 @@ bbFlag bbGraphics_newTextures(
     bbTextures* parent_textures;
     bbGraphics_getTextures(app,&parent_textures,parent);
 
-    U32 slot = bbGraphics_getEmptyTexturesSlot(app);
 
 
     bbTextures* new_textures = malloc(sizeof(bbTextures));
@@ -130,6 +129,7 @@ bbFlag bbGraphics_newTextures(
     bbAssert(flag == bbSuccess, "bbTextures_init failed\n");
 
 
+    U32 slot = bbGraphics_getEmptyTexturesSlot(app);
     bbHandle slot_handle = {.u64 = slot};
     flag = bbDictionary_add(app->textures_names,name,slot_handle,NULL);
     bbAssert(flag == bbSuccess,
@@ -187,6 +187,9 @@ bbFlag bbGraphics_newWidgetSprites(
         name != NULL,
         "Passing null arguments to bbGraphics_newWidgetSprites\n");
 
+    bbAssert(strcmp(name,"NULL") != 0,
+        "sprites lookup table name cannot be 'NULL'");
+
     bbTextures* textures_ptr;
     bbFlag flag = bbGraphics_getTextures(app,&textures_ptr,textures);
 
@@ -199,7 +202,6 @@ bbFlag bbGraphics_newWidgetSprites(
         "unexpected flag from bbGraphics_getWidgetSprites\n");
 
 
-    U32 slot = bbGraphics_getEmptyWidgetSpritesSlot(app);
 
     bbWidgetSprites* new_sprites = malloc(sizeof(bbWidgetSprites));
     bbAssert(new_sprites != NULL, "malloc failed\n");
@@ -208,5 +210,14 @@ bbFlag bbGraphics_newWidgetSprites(
     bbAssert(flag == bbSuccess, " bbWidgetSprites_init failed\n");
 
 
+    U32 slot = bbGraphics_getEmptyWidgetSpritesSlot(app);
+    bbHandle slot_handle = {.u64 = slot};
+    flag = bbDictionary_add(app->widget_sprites_names,name,slot_handle,NULL);
+    bbAssert(flag == bbSuccess,
+        "bbDictionary_add failed, probable name collision\n");
 
+    app->widget_sprites[slot] = new_sprites;
+    *sprites = new_sprites;
+
+    return bbSuccess;
 }
