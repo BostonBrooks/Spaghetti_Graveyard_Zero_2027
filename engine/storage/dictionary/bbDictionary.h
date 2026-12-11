@@ -20,16 +20,19 @@ bbFlag bbDictionary_delete(bbDictionary* dict);
 bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value, bbHandle* entry_handle);
 
 /// remove a key from dictionary
-bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key);
+bbFlag bbDictionary_removeKey(bbDictionary* dict, const char* key);
 
 /// remove a key from dictionary
 bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle);
 
 /// get value from key
-bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHandle* entry_handle);
+bbFlag bbDictionary_lookup(bbDictionary* dict, const char* key, bbHandle* value, bbHandle* entry_handle);
 
-/// get key from entry_handle
-bbFlag bbDictionary_getKey(bbDictionary* dict, char* key, bbHandle entry_handle);
+/// get key from entry_handle with max length
+bbFlag bbDictionary_getKeyN(bbDictionary* dict, bbHandle entry_handle, char* key, U32 buffer_capacity);
 
+/// get key from entry_handle by allocating a new string
+/// caller is responsible for freeing key
+bbFlag bbDictionary_duplicateKey(bbDictionary* dict, bbHandle entry_handle, char** key);
 
 #endif //BB_DICTIONARY_H

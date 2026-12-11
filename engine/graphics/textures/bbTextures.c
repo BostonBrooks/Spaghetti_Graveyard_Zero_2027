@@ -194,15 +194,18 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* r
     if (flag != bbSuccess) {return flag;}
 
     if (bb_texture->reference_count == 0) {
-        char filename[1024];
-        bbDictionary_getKey(
+        char* filename;
+        flag = bbDictionary_duplicateKey(
             textures->filename_dict,
-            filename,
-            bb_texture->filename_dict_handle);
+            bb_texture->filename_dict_handle,
+            &filename);
+
+        bbAssert(flag != bbFull,"file name truncated by bbDictionary_getKeyN\n");
 
         char file_path[1024];
         int length = snprintf(file_path,1024,"%s/%s", textures->directory,filename);
 
+        free(filename);
         bbAssert(length >= 0, "snprintf failed\n");
 
         bbAssert((size_t)length < sizeof(file_path),

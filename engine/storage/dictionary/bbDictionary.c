@@ -9,7 +9,6 @@
 #include "engine/common/bbString.h"
 #include "engine/common/bbTerminal.h"
 
-#define KEY_LENGTH 32
 
 typedef struct {
     char* key;
@@ -159,7 +158,7 @@ bbFlag bbDictionary_add(bbDictionary* dict, const char* key, bbHandle value,bbHa
 
 }
 
-bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHandle* entry_handle) {
+bbFlag bbDictionary_lookup(bbDictionary* dict, const char* key, bbHandle* value, bbHandle* entry_handle) {
     U32 hash = hash_function(key);
     U32 bin_number = hash % dict->num_bins;
     U32 old_bin_size = dict->bins[bin_number].size;
@@ -183,7 +182,7 @@ bbFlag bbDictionary_lookup(bbDictionary* dict, char* key, bbHandle* value, bbHan
     return bbEmpty;
 }
 
-bbFlag bbDictionary_removeKey(bbDictionary* dict, char* key) {
+bbFlag bbDictionary_removeKey(bbDictionary* dict, const char* key) {
     U32 hash = hash_function(key);
     U32 bin_number = hash % dict->num_bins;
     U32 old_bin_size = dict->bins[bin_number].size;
@@ -220,7 +219,8 @@ bbFlag bbDictionary_removeHandle(bbDictionary* dict, bbHandle entry_handle) {
 }
 
 
-bbFlag bbDictionary_getKey(bbDictionary* dict, char* key, bbHandle entry_handle) {
+bbFlag bbDictionary_getKeyN(bbDictionary* dict, bbHandle entry_handle, char* key, U32 buffer_capacity) {
+    bbAssert(dict != NULL && key != NULL,"Passing null argument\n");
     U32 bin_number = entry_handle.vec2u.x;
     U32 bin_index = entry_handle.vec2u.y;
 
@@ -231,7 +231,26 @@ bbFlag bbDictionary_getKey(bbDictionary* dict, char* key, bbHandle entry_handle)
 
     bbDictionary_entry * entry = &bin->entries[bin_index];
 
-    bbStr_setStr(key, entry->key, KEY_LENGTH);
+    return bbStr_setStr(key, entry->key, buffer_capacity);
+
+}
+
+/// get key from entry_handle by allocating a new string
+/// caller is responsible for freeing key
+bbFlag bbDictionary_duplicateKey(bbDictionary* dict, bbHandle entry_handle, char** key) {
+    bbAssert(dict != NULL && key != NULL,"Passing null argument\n");
+    U32 bin_number = entry_handle.vec2u.x;
+    U32 bin_index = entry_handle.vec2u.y;
+
+    bbAssert(bin_number < dict->num_bins, "index out of bounds\n");
+
+    bbDictionary_bin* bin = &dict->bins[bin_number];
+    bbAssert(bin_index < bin->size, "index out of bounds\n");
+
+    bbDictionary_entry * entry = &bin->entries[bin_index];
+
+    bbFlag flag = bbStr_duplicate(key, entry->key);
+    bbAssert(flag == bbSuccess, "bbStr_duplicate() malloc failed\n");
 
     return bbSuccess;
 }
