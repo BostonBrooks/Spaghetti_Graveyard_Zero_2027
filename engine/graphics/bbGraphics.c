@@ -169,11 +169,13 @@ bbFlag bbGraphics_newTextures(
 
 
     U32 slot = bbGraphics_getEmptyTexturesSlot(app);
-    bbHandle slot_handle = {.u64 = slot};
-    flag = bbDictionary_add(app->textures_names,name,slot_handle,NULL);
-    bbAssert(flag == bbSuccess,
-        "bbDictionary_add failed, probable name collision\n");
 
+    if (strcmp(name,"ANON") != 0) {
+        bbHandle slot_handle = {.u64 = slot};
+        flag = bbDictionary_add(app->textures_names,name,slot_handle,NULL);
+        bbAssert(flag == bbSuccess,
+            "bbDictionary_add failed, probable name collision\n");
+    }
     app->textures[slot] = new_textures;
     if (textures!=NULL) *textures = new_textures;
     if (index != NULL) *index = slot;
@@ -247,11 +249,13 @@ bbFlag bbGraphics_newWidgetSprites(
 
 
     U32 slot = bbGraphics_getEmptyWidgetSpritesSlot(app);
-    bbHandle slot_handle = {.u64 = slot};
-    flag = bbDictionary_add(app->widget_sprites_names,name,slot_handle,NULL);
-    bbAssert(flag == bbSuccess,
-        "bbDictionary_add failed, probable name collision\n");
 
+    if (strcmp(name, "ANON") != 0) {
+        bbHandle slot_handle = {.u64 = slot};
+        flag = bbDictionary_add(app->widget_sprites_names,name,slot_handle,NULL);
+        bbAssert(flag == bbSuccess,
+            "bbDictionary_add failed, probable name collision\n");
+    }
     app->widget_sprites[slot] = new_sprites;
     if (sprites != NULL) *sprites = new_sprites;
     if (index != NULL) *index = slot;
