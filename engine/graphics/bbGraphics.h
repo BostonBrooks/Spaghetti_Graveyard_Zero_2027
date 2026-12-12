@@ -5,6 +5,7 @@
 #ifndef BB_GRAPHICS_H
 #define BB_GRAPHICS_H
 
+#define NO_INDEX UINT32_MAX
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
 
@@ -38,29 +39,45 @@ bbFlag bbGraphics_init(bbGraphics_app* app,
 
 bbFlag bbGraphics_destroy(bbGraphics_app* app);
 
+bbFlag bbGraphics_getTexturesByIndex(
+    bbGraphics_app* app,
+    bbTextures** textures,
+    U32 index);
+
+bbFlag bbGraphics_getWidgetSpritesByIndex(
+    bbGraphics_app* app,
+    bbWidgetSprites** sprites,
+    U32 index);
+
+
 ///allow parent == "NULL" but not parent == NULL
 bbFlag bbGraphics_newTextures(
     bbGraphics_app* app,
     bbTextures** textures,
-    const char* parent,
-    const char* name);
+    U32* index,
+    U32 parent,
+    const char* name,
+    const char* directory);
 
 bbFlag bbGraphics_getTextures(
     bbGraphics_app* app,
     bbTextures** textures,
+    U32* index,
     const char* name);
 
 bbFlag bbGraphics_newWidgetSprites(
     bbGraphics_app* app,
     bbWidgetSprites** sprites,
-    const char* textures,
-    const char* parent,
+    U32* index,
+    U32 textures,
+    U32 parent,
     const char* name);
 
 bbFlag bbGraphics_getWidgetSprites(
     bbGraphics_app* app,
     bbWidgetSprites** sprites,
-    const char* name);
+    U32* index,
+    const char* name) ;
 
 
 

@@ -1,13 +1,16 @@
+#include <stdlib.h>
+#include <string.h>
 #include "engine/graphics/bbGraphics.h"
-
 #include "engine/common/bbTerminal.h"
 
-#define BB_HEAP_WIDTH 1024
 
 bbFlag bbGraphics_init(bbGraphics_app* app,
     U32 atlas_width,
     U32 atlas_height,
     U32 layers_per_segment) {
+
+    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+
     *app = (bbGraphics_app){0};
     bbFlag flag;
     flag = bbTextureHeap_new(&app->heap,atlas_width,atlas_height,layers_per_segment);
@@ -48,7 +51,7 @@ static U32 bbGraphics_getEmptyWidgetSpritesSlot(bbGraphics_app* app) {
     U32 i = 0;
     U32 old_capacity = app->widget_sprites_capacity;
     for (; i < old_capacity; i++) {
-        if (app->textures[i] == NULL) { return i;}
+        if (app->widget_sprites[i] == NULL) { return i;}
     }
 
     U32 new_capacity = old_capacity == 0 ?
@@ -62,22 +65,59 @@ static U32 bbGraphics_getEmptyWidgetSpritesSlot(bbGraphics_app* app) {
     }
 
     app->widget_sprites = new_widget_sprites;
-    app->app->widget_sprites_capacity = new_capacity;
+    app->widget_sprites_capacity = new_capacity;
     return i;
 
 }
 
+bbFlag bbGraphics_getTexturesByIndex(bbGraphics_app* app, bbTextures** textures, U32 index) {
+    bbAssert(textures != NULL, "Passing null return reference\n");
+    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+    if (index == NO_INDEX) {
+        *textures = NULL;
+        return bbNull;
+    }
+    bbAssert(index < app->textures_capacity,
+        "Array index out of bounds\n");
+    bbTextures* found_textures = app->textures[index];
+    bbAssert(found_textures != NULL,
+        "index points to null element\n");
+
+    *textures = found_textures;
+    return bbSuccess;
+}
+
+
+bbFlag bbGraphics_getWidgetSpritesByIndex(bbGraphics_app* app, bbWidgetSprites** sprites, U32 index) {
+
+    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+    bbAssert(sprites != NULL, "Passing null return reference\n");
+    if (index == NO_INDEX) {
+        *sprites = NULL;
+        return bbNull;
+    }
+    bbAssert(index < app->widget_sprites_capacity,
+        "Array index out of bounds\n");
+    bbWidgetSprites* found_sprites = app->widget_sprites[index];
+    bbAssert(found_sprites != NULL,
+        "index points to null element\n");
+
+    *sprites = found_sprites;
+    return bbSuccess;
+}
 
 bbFlag bbGraphics_getTextures(
     bbGraphics_app* app,
     bbTextures** textures,
+    U32* index,
     const char* name)
 {
-    bbAssert(app != NULL && textures != NULL && name != NULL,
+    bbAssert(app != NULL && name != NULL,
         "Passing null arguments to bbGraphics_getTextures");
 
     if (strcmp(name,"NULL") == 0) {
-        *textures = NULL;
+        if (textures != NULL) *textures = NULL;
+        if (index != NULL) *index = NO_INDEX;
         return bbNull;
     }
     bbHandle handle;
@@ -88,13 +128,13 @@ bbFlag bbGraphics_getTextures(
         &handle,
         NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
-    bbAssert(handle.u64 < app->textures_capacity,
-        "returned index out of bounds\n");
 
-    bbTextures* found_textures = app->textures[handle.u64];
-    bbAssert(found_textures != NULL,
-        "name points to null textures lookup table\n");
-    *textures = found_textures;
+    bbAssert(handle.u64 <= UINT32_MAX, "Dictionary handle way out of bounds\n");
+    bbTextures* found_textures;
+    bbGraphics_getTexturesByIndex( app, &found_textures, handle.u64);
+
+    if (index != NULL) *index = handle.u64;
+    if (textures != NULL) *textures = found_textures;
     return bbSuccess;
 
 }
@@ -102,14 +142,13 @@ bbFlag bbGraphics_getTextures(
 bbFlag bbGraphics_newTextures(
     bbGraphics_app* app,
     bbTextures** textures,
-    const char* parent,
+    U32* index,
+    U32 parent,
     const char* name,
     const char* directory)
 {
 
     bbAssert(app != NULL &&
-        textures != NULL &&
-        parent != NULL &&
         name != NULL &&
         directory != NULL,
         "Passing null arguments to bbGraphics_newTextures");
@@ -119,8 +158,8 @@ bbFlag bbGraphics_newTextures(
 
     bbFlag flag;
     bbTextures* parent_textures;
-    bbGraphics_getTextures(app,&parent_textures,parent);
 
+    bbGraphics_getTexturesByIndex( app, &parent_textures, parent);
 
 
     bbTextures* new_textures = malloc(sizeof(bbTextures));
@@ -136,8 +175,8 @@ bbFlag bbGraphics_newTextures(
         "bbDictionary_add failed, probable name collision\n");
 
     app->textures[slot] = new_textures;
-    *textures = new_textures;
-
+    if (textures!=NULL) *textures = new_textures;
+    if (index != NULL) *index = slot;
     return bbSuccess;
 }
 
@@ -145,12 +184,14 @@ bbFlag bbGraphics_newTextures(
 bbFlag bbGraphics_getWidgetSprites(
     bbGraphics_app* app,
     bbWidgetSprites** sprites,
+    U32* index,
     const char* name) {
-    bbAssert(app != NULL && sprites != NULL && name != NULL,
+    bbAssert(app != NULL && name != NULL,
     "Passing null arguments to bbGraphics_getWidgetSprites");
 
     if (strcmp(name,"NULL") == 0) {
-        *sprites = NULL;
+        if (sprites != NULL) *sprites = NULL;
+        if (index != NULL) *index = NO_INDEX;
         return bbNull;
     }
     bbHandle handle;
@@ -161,13 +202,14 @@ bbFlag bbGraphics_getWidgetSprites(
         &handle,
         NULL);
     bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
-    bbAssert(handle.u64 < app->widget_sprites_capacity,
-        "returned index out of bounds\n");
+    bbAssert(handle.u64 <= UINT32_MAX, "Dictionary handle way out of bounds\n");
 
-    bbWidgetSprites* found_sprites = app->widget_sprites[handle.u64];
-    bbAssert(found_sprites != NULL,
-        "name points to null widget sprites lookup table\n");
-    *sprites = found_sprites;
+    bbWidgetSprites* found_sprites;
+    bbGraphics_getWidgetSpritesByIndex(app, &found_sprites, handle.u64);
+
+
+    if (sprites != NULL) *sprites = found_sprites;
+    if (index != NULL) *index = handle.u64;
     return bbSuccess;
 
 }
@@ -176,14 +218,12 @@ bbFlag bbGraphics_getWidgetSprites(
 bbFlag bbGraphics_newWidgetSprites(
     bbGraphics_app* app,
     bbWidgetSprites** sprites,
-    const char* textures,
-    const char* parent,
+    U32* index,
+    U32 textures,
+    U32 parent,
     const char* name) {
 
     bbAssert(app != NULL &&
-        sprites != NULL &&
-        textures != NULL &&
-        parent != NULL &&
         name != NULL,
         "Passing null arguments to bbGraphics_newWidgetSprites\n");
 
@@ -191,15 +231,11 @@ bbFlag bbGraphics_newWidgetSprites(
         "sprites lookup table name cannot be 'NULL'");
 
     bbTextures* textures_ptr;
-    bbFlag flag = bbGraphics_getTextures(app,&textures_ptr,textures);
-
-    bbAssert(flag == bbSuccess,
-        "bbGraphics_getTextures failed\n");
+    bbFlag flag = bbGraphics_getTexturesByIndex(app, &textures_ptr, textures);
+    bbAssert(flag == bbSuccess, "bbGraphics_getTexturesByIndex failed\n");
 
     bbWidgetSprites* parent_ptr;
-    flag = bbGraphics_getWidgetSprites(app,&parent_ptr,parent);
-    bbAssert(flag == bbSuccess || flag == bbNull,
-        "unexpected flag from bbGraphics_getWidgetSprites\n");
+    bbGraphics_getWidgetSpritesByIndex(app, &parent_ptr, parent);
 
 
 
@@ -217,7 +253,8 @@ bbFlag bbGraphics_newWidgetSprites(
         "bbDictionary_add failed, probable name collision\n");
 
     app->widget_sprites[slot] = new_sprites;
-    *sprites = new_sprites;
-
+    if (sprites != NULL) *sprites = new_sprites;
+    if (index != NULL) *index = slot;
     return bbSuccess;
 }
+
