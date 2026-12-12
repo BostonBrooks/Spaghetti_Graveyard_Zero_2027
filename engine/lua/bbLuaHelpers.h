@@ -1,10 +1,9 @@
 #ifndef BB_LUA_HELPERS_H
 #define BB_LUA_HELPERS_H
 
-#include <lua.h>
-#include <lauxlib.h>
-#include <lualib.h>
-#include <stdlib.h>
+#include "engine/common/bbTerminal.h"
+#include "engine/dependencies/Lua.h"
+
 
 static void set_global_integer(
     lua_State* L,
@@ -56,6 +55,17 @@ static void bbLuaGui_registerColors(lua_State* L)
     BB_LUA_COLOR(L, Transparent);
 
     lua_setglobal(L, "Color");
+}
+
+static U32 bbLua_checkU32(lua_State* L, U32 i) {
+
+
+    bbAssert(lua_type(L, i) == LUA_TNUMBER, "Lua error: expected number\n");
+    lua_Integer u = lua_tointeger(L, i);
+    bbAssert(u >= 0 && u <= UINT32_MAX,
+        "lua_Integer does not fit in a U32\n");
+
+    return u;
 }
 
 #endif

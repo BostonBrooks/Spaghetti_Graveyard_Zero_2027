@@ -6,6 +6,7 @@
 #include "engine/gui/bbWidgets_draw.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/bbGraphics.h"
+#include "engine/graphics/lua/bbLuaGraphics.h"
 
 int main(void) {
 
@@ -28,6 +29,10 @@ int main(void) {
     printf("Initialising textures\n");
 
     bbGraphics_app graphics_app;
+
+    bbLuaGraphics_register(&graphics_app, gui_app.lua.L);
+
+
     bbGraphics_init(&graphics_app,1024,4096,2);
 
     U32 default_textures_int;

@@ -24,7 +24,7 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
     flag = bbLuaGui_init(gui, &gui->lua);
     bbAssert(flag == bbSuccess, "bbLuaGui_init() failed\n");
-    flag = bbGUI_registerLua(gui);
+    flag = bbLuaGUI_register(gui);
     return bbSuccess;
 }
 

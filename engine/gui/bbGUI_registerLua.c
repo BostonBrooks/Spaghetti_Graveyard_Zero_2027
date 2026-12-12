@@ -1,6 +1,7 @@
 #include "engine/gui/bbGUI_registerLua.h"
 #include "engine/gui/bbLuaGui.h"
 
+#include "engine/dependencies/Lua.h"
 #include "engine/gui/bbGUI.h"
 #include "engine/common/bbTerminal.h"
 
@@ -153,7 +154,7 @@ static const luaL_Reg guiFunctions[] =
 
 
 
-bbFlag bbGUI_registerLua(bbGUI_app* gui_app)
+bbFlag bbLuaGUI_register(bbGUI_app* gui_app)
 {
     lua_State* L = gui_app->lua.L;
 

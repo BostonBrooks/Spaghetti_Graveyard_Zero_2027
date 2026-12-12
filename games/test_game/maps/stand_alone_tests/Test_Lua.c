@@ -1,8 +1,7 @@
     #include <stdio.h>
 #include <string.h>
-#include <lua.h>
-#include <lauxlib.h>
-#include <lualib.h>
+
+#include "engine/dependencies/Lua.h"
 #include <stdlib.h>
 
 #include "engine/common/bbTerminal.h"

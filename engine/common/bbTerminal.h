@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <threads.h>
+#include <stdlib.h>
 
 #include "engine/timekeeping/bbTime.h"
 
