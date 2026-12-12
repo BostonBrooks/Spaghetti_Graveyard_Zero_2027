@@ -101,6 +101,7 @@ add_library(bbEngine STATIC
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
+        engine/graphics/bbGraphics.c
 )
 
 # Allow includes relative to the repository root
@@ -522,6 +523,22 @@ target_link_libraries(Test_Lua_OpenGL PRIVATE
         OpenGL::GL
 )
 set_target_properties(Test_Lua_OpenGL PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)
+
+###################################################
+
+add_executable(Test_Lua_bbGraphics
+        games/test_game/maps/combined_tests/Test_Lua_bbGraphics.c
+)
+target_link_libraries(Test_Lua_bbGraphics PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_Lua_bbGraphics PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
 )
