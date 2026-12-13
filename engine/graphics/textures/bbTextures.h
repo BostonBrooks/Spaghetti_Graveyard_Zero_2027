@@ -34,7 +34,6 @@ typedef struct bbTextures {
     bbSegmentedPool* pool;
     bbDictionary* filename_dict;
     bbDictionary* key_dict;
-    pthread_mutex_t mutex;
 } bbTextures;
 
 
@@ -55,6 +54,9 @@ bbFlag bbTexture_register(bbTextures* textures,
                           const char* filename);
 
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* ref);
+
+
+bbFlag bbTexture_acquireRef(bbTexture_ref* ref);
 bbFlag bbTexture_release(bbTexture_ref* ref);
 
 bbFlag bbTexture_getRef(bbTextures *textures, bbTexture_ref* texture, const char* key);

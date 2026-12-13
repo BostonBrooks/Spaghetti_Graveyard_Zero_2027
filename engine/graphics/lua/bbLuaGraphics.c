@@ -1,6 +1,8 @@
 
 
 
+#include "bbLuaGraphics.h"
+
 #include "engine/dependencies/Lua.h"
 #include "engine/common/bbTerminal.h"
 #include "engine/graphics/bbGraphics.h"
@@ -178,12 +180,137 @@ static int bbLuaGraphics_registerTexture(lua_State* L) {
     return 0;
 }
 
+bbLuaTexture_ref bbTexture_ref_to_bbLuaTexture_ref(bbGraphics_app* app,bbTexture_ref texture_ref) {
+
+    bbTextures* owner = texture_ref.owner;
+    bbTexture* texture = texture_ref.texture;
+
+    bbAssert(owner != NULL && texture != NULL,
+        "Passing invalid bbTexture_ref\n");
+
+    bbHandle texture_handle;
+    bbTextures* search;
+
+    U32 i = 0;
+    for (; i < app->textures_capacity; i++) {
+        search = app->textures[i];
+
+        if (search == owner) {break;}
+    }
+    bbAssert(i < app->textures_capacity,
+        "bbTextures not found in bbGraphics_app\n");
+
+    bbFlag flag =
+        bbSegmentedPool_reverseLookup(owner->pool,texture,&texture_handle);
+    bbAssert(flag == bbSuccess,
+        "bbSegmentedPool_reverseLookup failed\n");
+    bbLuaTexture_ref lua_ref;
+    lua_ref.owner = i;
+    lua_ref.texture_handle = texture_handle;
+
+    return lua_ref;
+
+}
+
+bbTexture_ref bbLuaTexture_ref_to_bbTexture_ref(bbGraphics_app* app,bbLuaTexture_ref lua_texture_ref) {
+    bbAssert(lua_texture_ref.owner < app->textures_capacity,
+        "Index out of bounds\n");
+
+    bbTextures* textures = app->textures[lua_texture_ref.owner];
+    bbTexture* texture;
+    bbFlag flag = bbSegmentedPool_lookup(
+        textures->pool,lua_texture_ref.texture_handle,(void**)&texture);
+
+    bbAssert(flag == bbSuccess,"bbSegmentedPool_lookup failed\n");
+
+    return (bbTexture_ref){.owner = textures,.texture = texture};
+}
+
+static int bbLuaGraphics_lookupTexture(lua_State* L) {
+
+
+    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    const char* key = luaL_checkstring(L, 2);
+
+    bbTextures* textures;
+    U32 textures_index;
+
+    switch (lua_type(L, 1)) {
+        case LUA_TSTRING: {
+
+            const char* textures_name = luaL_checkstring(L, 1);
+            bbFlag flag = bbGraphics_getTextures(graphics_app,&textures,&textures_index,textures_name);
+            bbAssert(flag == bbSuccess,
+                "must supply a valid textures name or index\n");
+        }
+        break;
+        case LUA_TNUMBER:
+            textures_index = bbLua_checkU32(L, 1);            bbAssert(textures_index != NO_INDEX,
+                "textures_index must point to a real bbTextures\n");
+            bbFlag flag = bbGraphics_getTexturesByIndex(graphics_app,&textures,textures_index);
+            bbAssert(flag == bbSuccess,"bbGraphics_getTexturesByIndex failed\n");
+            break;
+        default:
+            return luaL_argerror(L, 1, "expected number or string");
+    }
+
+    bbTexture_ref texture_ref;
+    bbTexture_getRef(textures, &texture_ref, key);
+
+
+
+
+    bbLuaTexture_ref lua_texture_ref =
+        bbTexture_ref_to_bbLuaTexture_ref(graphics_app, texture_ref);
+
+
+ //return return lua_texture_ref to Lua
+    bbLuaTexture_ref* userdata =
+        lua_newuserdatauv(L, sizeof(bbLuaTexture_ref), 0);
+
+    *userdata = lua_texture_ref;
+
+    luaL_setmetatable(L, "bbTexture_ref");
+
+    return 1;
+
+
+}
+
+static int bbLuaGraphics_acquireTexture(lua_State* L) {
+    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbLuaTexture_ref lua_texture_ref =
+        *(bbLuaTexture_ref*)luaL_checkudata(L, 1, "bbTexture_ref");
+
+    bbTexture_ref texture_ref =
+        bbLuaTexture_ref_to_bbTexture_ref(graphics_app, lua_texture_ref);
+
+    bbTexture_acquireRef( &texture_ref);
+    return 0;
+}
+
+static int bbLuaGraphics_releaseTexture(lua_State* L) {
+    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbLuaTexture_ref lua_texture_ref =
+        *(bbLuaTexture_ref*)luaL_checkudata(L, 1, "bbTexture_ref");
+
+    bbTexture_ref texture_ref =
+        bbLuaTexture_ref_to_bbTexture_ref(graphics_app, lua_texture_ref);
+
+    bbTexture_release( &texture_ref);
+    return 0;
+}
+
 static const luaL_Reg graphicsFunctions[] =
 {
     {"init", bbLuaGraphics_init},
     {"newTextures", bbLuaGraphics_newTextures},
     {"newWidgetSprites", bbLuaGraphics_newWidgetSprites},
     {"registerTexture", bbLuaGraphics_registerTexture},
+    {"lookupTexture", bbLuaGraphics_lookupTexture},
+    {"acquireTexture", bbLuaGraphics_acquireTexture},
+    {"releaseTexture", bbLuaGraphics_releaseTexture},
     {NULL, NULL}
 };
 
