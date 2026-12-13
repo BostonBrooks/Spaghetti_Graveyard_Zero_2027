@@ -144,11 +144,46 @@ static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
 
 }
 
+static int bbLuaGraphics_registerTexture(lua_State* L) {
+
+    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    U32 textures_index;
+    const char* key = luaL_checkstring(L, 2);
+    const char* filename = luaL_checkstring(L, 3);
+    bbTextures* textures;
+
+    switch (lua_type(L, 1)) {
+        case LUA_TSTRING: {
+
+            const char* textures_name = luaL_checkstring(L, 1);
+            bbFlag flag = bbGraphics_getTextures(graphics_app,&textures,&textures_index,textures_name);
+            bbAssert(flag == bbSuccess,
+                "must supply a valid textures name or index\n");
+        }
+        break;
+        case LUA_TNUMBER:
+            textures_index = bbLua_checkU32(L, 1);            bbAssert(textures_index != NO_INDEX,
+                "textures_index must point to a real bbTextures\n");
+            bbFlag flag = bbGraphics_getTexturesByIndex(graphics_app,&textures,textures_index);
+            bbAssert(flag == bbSuccess,"bbGraphics_getTexturesByIndex failed\n");
+            break;
+        default:
+            return luaL_argerror(L, 1, "expected number or string");
+    }
+
+    bbFlag flag = bbTexture_register(textures, key, filename);
+    bbAssert(flag == bbSuccess, "bbTexture_register failed\n");
+
+    return 0;
+}
+
 static const luaL_Reg graphicsFunctions[] =
 {
     {"init", bbLuaGraphics_init},
     {"newTextures", bbLuaGraphics_newTextures},
     {"newWidgetSprites", bbLuaGraphics_newWidgetSprites},
+    {"registerTexture", bbLuaGraphics_registerTexture},
     {NULL, NULL}
 };
 
