@@ -63,18 +63,11 @@ int main(void) {
 
     bbWidgetSprites* sprites = graphics_app.widget_sprites[0];
 
-    bbWidgetSprite_register(
-        sprites, "CHERRY_SPRITE", "CHERRY",
-
-        (bbPixelRect){
-            .position = {.x = 0, .y = 0},
-            .size = {.x = 400, .y = 320}
-        },
-        (bbPixelRect){
-            .position = {.x = 0, .y = 0},
-            .size = {.x = 400, .y = 320}
-        });
-
+    bbLua_dostring(gui_app.lua.L,
+        "graphics.registerWidgetSprite("
+        "'default', 'CHERRY_SPRITE', 'CHERRY',"
+        "{x=0, y=0, width=400, height=320},"
+        "{x=0, y=0, width=400, height=320})");
     /////////////////////////////////////////////
     printf("Initialising widgets\n");
 

@@ -327,7 +327,52 @@ static bbPixelRect bbLua_checkPixelRect(lua_State* L, int index) {
     return rect;
 }
 
+static int bbLuaGraphics_registerWidgetSprite(lua_State* L) {
 
+    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+    // arg 1 bbWidgetSprites
+
+    U32 sprites_index;
+    switch (lua_type(L, 1)) {
+        case LUA_TSTRING: {
+
+            const char* parent_name = luaL_checkstring(L, 1);
+            bbFlag flag = bbGraphics_getWidgetSprites(graphics_app,NULL,&sprites_index,parent_name);
+            bbAssert(flag == bbSuccess,
+                "Must declare valid bbWidgetSprites\n");
+        }
+        break;
+        case LUA_TNUMBER:
+            sprites_index = bbLua_checkU32(L, 1);
+            break;
+
+        default:
+            return luaL_argerror(L, 1, "expected number or string");
+    }
+    bbWidgetSprites* sprites;
+    bbFlag flag = bbGraphics_getWidgetSpritesByIndex(graphics_app,&sprites,sprites_index);
+    bbAssert(flag == bbSuccess, "Could not find valid bbWigdetSprites");
+    // arg 2 sprite name
+    const char* sprite_name = luaL_checkstring(L, 2);
+    // arg 3 texture name
+    const char* texture_name = luaL_checkstring(L, 3);
+    // arg 4 draw by
+    bbPixelRect draw_by = bbLua_checkPixelRect(L, 4);
+    // arg 5 scale by
+    bbPixelRect scale_by = lua_isnoneornil(L, 5)
+        ? draw_by
+        : bbLua_checkPixelRect(L, 5);
+
+    flag = bbWidgetSprite_register(
+        sprites,
+        sprite_name,
+        texture_name,
+        draw_by,
+        scale_by);
+
+    bbAssert(flag == bbSuccess,"bbWidgetSprite_register failed");
+    return 0;
+}
 
 static const luaL_Reg graphicsFunctions[] =
 {
@@ -338,6 +383,7 @@ static const luaL_Reg graphicsFunctions[] =
     {"lookupTexture", bbLuaGraphics_lookupTexture},
     {"acquireTexture", bbLuaGraphics_acquireTexture},
     {"releaseTexture", bbLuaGraphics_releaseTexture},
+    {"registerWidgetSprite", bbLuaGraphics_registerWidgetSprite},
     {NULL, NULL}
 };
 
