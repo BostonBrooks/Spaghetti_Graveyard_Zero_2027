@@ -302,6 +302,33 @@ static int bbLuaGraphics_releaseTexture(lua_State* L) {
     return 0;
 }
 
+static bbPixelRect bbLua_checkPixelRect(lua_State* L, int index) {
+    index = lua_absindex(L, index);
+    luaL_checktype(L, index, LUA_TTABLE);
+
+    bbPixelRect rect;
+
+    lua_getfield(L, index, "x");
+    rect.position.x = bbLua_checkU32(L, -1);
+    lua_pop(L, 1);
+
+    lua_getfield(L, index, "y");
+    rect.position.y = bbLua_checkU32(L, -1);
+    lua_pop(L, 1);
+
+    lua_getfield(L, index, "width");
+    rect.size.x = bbLua_checkU32(L, -1);
+    lua_pop(L, 1);
+
+    lua_getfield(L, index, "height");
+    rect.size.y = bbLua_checkU32(L, -1);
+    lua_pop(L, 1);
+
+    return rect;
+}
+
+
+
 static const luaL_Reg graphicsFunctions[] =
 {
     {"init", bbLuaGraphics_init},
