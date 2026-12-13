@@ -36,12 +36,16 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     draw_functions->function_capacity = 8;
 
     draw_functions->functions[0] = bbDrawFunction_test;
-    draw_functions->functions[1] = bbDrawFunction_sprite;
-    draw_functions->used_functions = 2;
     bbHandle drawfunction_handle = {.u64 = 0};
-
-
     flag = bbDictionary_add(dict,"TEST",drawfunction_handle,NULL);
+
+
+    draw_functions->functions[1] = bbDrawFunction_sprite;
+    drawfunction_handle = (bbHandle){.u64 = 1};
+    flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
+
+    draw_functions->used_functions = 2;
+
     bbAssert(flag == bbSuccess, "bbDictionary_add failed\n");
     return bbSuccess;
 }
