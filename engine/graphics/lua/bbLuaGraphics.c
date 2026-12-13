@@ -325,5 +325,8 @@ bbFlag bbLuaGraphics_register(bbGraphics_app* graphics_app, lua_State* L)
     luaL_setfuncs(L,graphicsFunctions,1);
     lua_setglobal(L, "graphics");
 
+    luaL_newmetatable(L, "bbTexture_ref");
+    lua_pop(L, 1);
+
     return bbSuccess;
 }
