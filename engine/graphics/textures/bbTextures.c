@@ -43,8 +43,14 @@ bbFlag bbTextures_init(bbTextures *textures,
     flag = bbDictionary_new(&textures->key_dict, 2000, 8);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
 
-    return
-            bbSuccess;
+    bbSegmentedList_init(
+        &textures->cleanup_list,
+        textures->pool,
+        offsetof(bbTexture,cleanup_list),
+        458,
+        NULL);
+
+    return bbSuccess;
 }
 //TODO free bbTexture->key_dict_handles
 bbFlag bbTextures_destroy(bbTextures *textures) {
@@ -184,34 +190,43 @@ bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* r
     bbTexture* bb_texture;
     bbFlag flag =  bbTexture_lookup(&textures,key,&bb_texture);
 
+
+
     if (flag != bbSuccess) {return flag;}
 
     if (bb_texture->reference_count == 0) {
-        char* filename;
-        flag = bbDictionary_duplicateKey(
-            textures->filename_dict,
-            bb_texture->filename_dict_handle,
-            &filename);
 
-        bbAssert(flag != bbFull,"file name truncated by bbDictionary_getKeyN\n");
+        if (bb_texture->cleanup_list.list_id == textures->cleanup_list.list.list_id) {
 
-        char file_path[1024];
-        int length = snprintf(file_path,1024,"%s/%s", textures->directory,filename);
+            bbSegmentedList_remove(&textures->cleanup_list,bb_texture);
 
-        free(filename);
-        bbAssert(length >= 0, "snprintf failed\n");
+        } else {
+            char* filename;
+            flag = bbDictionary_duplicateKey(
+                textures->filename_dict,
+                bb_texture->filename_dict_handle,
+                &filename);
 
-        bbAssert((size_t)length < sizeof(file_path),
-                 "File path truncated\n");
+            bbAssert(flag != bbFull,"file name truncated by bbDictionary_getKeyN\n");
 
-        bbHandle heap_handle;
-        flag = bbTextureHeap_loadImage(
-            textures->texture_heap,
-            &heap_handle,
-            file_path);
-        bbAssert(flag == bbSuccess, "bbTextureHeap_loadImage failed\n");
+            char file_path[1024];
+            int length = snprintf(file_path,1024,"%s/%s", textures->directory,filename);
 
-        bb_texture->texture_heap_handle = heap_handle;
+            free(filename);
+            bbAssert(length >= 0, "snprintf failed\n");
+
+            bbAssert((size_t)length < sizeof(file_path),
+                     "File path truncated\n");
+
+            bbHandle heap_handle;
+            flag = bbTextureHeap_loadImage(
+                textures->texture_heap,
+                &heap_handle,
+                file_path);
+            bbAssert(flag == bbSuccess, "bbTextureHeap_loadImage failed\n");
+
+            bb_texture->texture_heap_handle = heap_handle;
+        }
     }
 
     bbAssert(bb_texture->reference_count < UINT32_MAX,
@@ -240,31 +255,39 @@ bbFlag bbTexture_acquireRef( bbTexture_ref* ref)
     bbFlag flag;
 
     if (bb_texture->reference_count == 0) {
-        char* filename;
-        flag = bbDictionary_duplicateKey(
-            textures->filename_dict,
-            bb_texture->filename_dict_handle,
-            &filename);
 
-        bbAssert(flag != bbFull,"file name truncated by bbDictionary_getKeyN\n");
+        if (bb_texture->cleanup_list.list_id == textures->cleanup_list.list.list_id) {
 
-        char file_path[1024];
-        int length = snprintf(file_path,1024,"%s/%s", textures->directory,filename);
+            bbSegmentedList_remove(&textures->cleanup_list,bb_texture);
 
-        free(filename);
-        bbAssert(length >= 0, "snprintf failed\n");
 
-        bbAssert((size_t)length < sizeof(file_path),
-                 "File path truncated\n");
+        } else {
+            char* filename;
+            flag = bbDictionary_duplicateKey(
+                textures->filename_dict,
+                bb_texture->filename_dict_handle,
+                &filename);
 
-        bbHandle heap_handle;
-        flag = bbTextureHeap_loadImage(
-            textures->texture_heap,
-            &heap_handle,
-            file_path);
-        bbAssert(flag == bbSuccess, "bbTextureHeap_loadImage failed\n");
+            bbAssert(flag != bbFull,"file name truncated by bbDictionary_getKeyN\n");
 
-        bb_texture->texture_heap_handle = heap_handle;
+            char file_path[1024];
+            int length = snprintf(file_path,1024,"%s/%s", textures->directory,filename);
+
+            free(filename);
+            bbAssert(length >= 0, "snprintf failed\n");
+
+            bbAssert((size_t)length < sizeof(file_path),
+                     "File path truncated\n");
+
+            bbHandle heap_handle;
+            flag = bbTextureHeap_loadImage(
+                textures->texture_heap,
+                &heap_handle,
+                file_path);
+            bbAssert(flag == bbSuccess, "bbTextureHeap_loadImage failed\n");
+
+            bb_texture->texture_heap_handle = heap_handle;
+        }
     }
 
     bbAssert(bb_texture->reference_count < UINT32_MAX,
@@ -285,17 +308,35 @@ bbFlag bbTexture_release(bbTexture_ref *ref) {
 
     texture->reference_count--;
     if (texture->reference_count == 0) {
-        bbTextureHeap_freeTexture(
-            textures->texture_heap,
-            texture->texture_heap_handle);
-
-
-        texture->texture_heap_handle = (bbHandle){0};
+        bbSegmentedList_pushR(&textures->cleanup_list,texture);
     }
 
     *ref = (bbTexture_ref){0};
 
     return bbSuccess;
+}
+
+bbFlag bbTextures_cleanup(bbTextures* textures) {
+
+    bbTexture* texture;
+    bbFlag flag = bbSegmentedList_popL(&textures->cleanup_list,(void**)&texture);
+    while (flag == bbSuccess) {
+
+        bbAssert(texture->reference_count == 0,
+            "Removing texture with non zero reference count\n");
+
+        bbFlag flag2 = bbTextureHeap_freeTexture(
+            textures->texture_heap,
+            texture->texture_heap_handle);
+        bbAssert(flag2 == bbSuccess, "bbTextureHeap_freeTexture failed\n");
+
+        texture->texture_heap_handle = (bbHandle){0};
+
+        flag = bbSegmentedList_popL(&textures->cleanup_list,(void**)&texture);
+    }
+
+    if (flag == bbEmpty) return bbSuccess;
+    return flag;
 }
 
 bbFlag bbTexture_getRef(bbTextures *textures, bbTexture_ref* texture, const char* key) {

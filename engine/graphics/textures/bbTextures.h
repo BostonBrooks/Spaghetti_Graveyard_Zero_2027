@@ -13,6 +13,7 @@
 #include "engine/common/bbString.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 #include "engine/storage/dictionary/bbDictionary.h"
+#include "engine/storage/segmented/bbSegmentedList.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
 
@@ -25,6 +26,8 @@ typedef struct bbTexture {
 
     bbHandle texture_heap_handle;
     U32 reference_count;
+
+    bbList_element cleanup_list;
 } bbTexture;
 
 typedef struct bbTextures {
@@ -34,6 +37,8 @@ typedef struct bbTextures {
     bbSegmentedPool* pool;
     bbDictionary* filename_dict;
     bbDictionary* key_dict;
+
+    bbSegmentedList cleanup_list;
 } bbTextures;
 
 
@@ -53,9 +58,11 @@ bbFlag bbTexture_register(bbTextures* textures,
                           const char* key,
                           const char* filename);
 
+
+///TODO _release decrements reference count, adds to cleanup list if reference count becomes 0
+///TODO _acquire increments reference count, removes from cleanup list if reference count was 0
+///TODO _cleanup destroys textures in cleanup list.
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* ref);
-
-
 bbFlag bbTexture_acquireRef(bbTexture_ref* ref);
 bbFlag bbTexture_release(bbTexture_ref* ref);
 
