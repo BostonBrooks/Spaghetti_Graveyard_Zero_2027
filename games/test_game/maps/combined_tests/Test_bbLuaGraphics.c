@@ -35,34 +35,33 @@ int main(void) {
 
     bbLua_dostring(gui_app.lua.L, "graphics.init(1024,4096,2)");
 
-    U32 default_textures_int;
 
-    bbTextures* textures;
-    bbGraphics_newTextures(
-        &graphics_app,
-        &textures,
-        &default_textures_int,
-        NO_INDEX,
-        "default",
-        "graphics");
+    bbLua_dostring(gui_app.lua.L, "graphics.newTextures('NULL','default','graphics')");
 
-    bbTexture_register(textures, "CHERRY", "CherryBlossom.png");
 
-    bbTexture_ref cherry;
-    bbTexture_acquire(textures, "CHERRY", &cherry);
+
+
+    bbLua_dostring(gui_app.lua.L, "graphics.registerTexture('default','CHERRY','CherryBlossom.png')");
+
+    bbLua_dostring(gui_app.lua.L,"cherry = graphics.lookupTexture('default','CHERRY')\n"
+                                 "graphics.acquireTexture(cherry)");
+
+    bbLua_dostring(gui_app.lua.L,"graphics.acquireTexture(cherry)");
+    bbLua_dostring(gui_app.lua.L,"graphics.releaseTexture(cherry)");
+    bbLua_dostring(gui_app.lua.L,"graphics.releaseTexture(cherry)");
+    bbLua_dostring(gui_app.lua.L,"graphics.acquireTexture(cherry)");
+
+
 
     /////////////////////////////////////////////
     printf("Initialising sprites\n");
 
-    bbWidgetSprites* sprites;
+    bbLua_dostring(gui_app.lua.L,
+        "graphics.newWidgetSprites('default','NULL','default')");
 
-    bbGraphics_newWidgetSprites(
-    &graphics_app,
-    &sprites,
-    NULL,
-    default_textures_int,
-    NO_INDEX,
-    "default");
+
+
+    bbWidgetSprites* sprites = graphics_app.widget_sprites[0];
 
     bbWidgetSprite_register(
         sprites, "CHERRY_SPRITE", "CHERRY",

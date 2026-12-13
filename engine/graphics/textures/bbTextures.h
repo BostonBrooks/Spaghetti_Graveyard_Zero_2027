@@ -45,7 +45,7 @@ typedef struct bbTexture_ref {
 bbFlag bbTextures_init(bbTextures* textures,
                        bbTextures* parent,
                        bbTextureHeap* texture_heap,
-                       char* directory);
+                       const char* directory);
 
 bbFlag bbTextures_destroy(bbTextures *textures);
 

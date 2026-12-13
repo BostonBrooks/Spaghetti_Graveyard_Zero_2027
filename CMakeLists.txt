@@ -545,3 +545,20 @@ set_target_properties(Test_Lua_bbGraphics PROPERTIES
 )
 
 ###################################################
+
+
+add_executable(Test_bbLuaGraphics
+        games/test_game/maps/combined_tests/Test_bbLuaGraphics.c
+)
+target_link_libraries(Test_bbLuaGraphics PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_bbLuaGraphics PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)
+
+###################################################
