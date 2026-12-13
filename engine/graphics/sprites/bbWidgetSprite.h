@@ -5,6 +5,7 @@
 #define BB_WIDGET_SPRITE_H
 
 #include "engine/graphics/textures/bbTextures.h"
+#include "engine/graphics/bbPixelCoords.h"
 
 // Root database owns the pool.
 // Child databases share their parent's pool.
@@ -15,15 +16,8 @@
 
 typedef struct {
     bbTexture_ref texture_ref;
-    U32 scale_left;
-    U32 scale_top;
-    U32 scale_height;
-    U32 scale_width;
-
-    U32 draw_left;
-    U32 draw_top;
-    U32 draw_height;
-    U32 draw_width;
+    bbPixelRect draw_by;
+    bbPixelRect scale_by;
 
     bbHandle sprite_name_dict_handle;
 } bbWidgetSprite;
@@ -53,8 +47,9 @@ bbFlag bbWidgetSprite_register(
     const char* sprite_name,
     const char* texture_name,
 
-    U32 scale_left,U32 scale_top,U32 scale_height,U32 scale_width,
-    U32 draw_left,U32 draw_top,U32 draw_height,U32 draw_width);
+    bbPixelRect draw_by,
+    bbPixelRect scale_by);
+
 
 ///Search the local dictionary, then recursively search parents
 bbFlag bbWidgetSprite_getRef(

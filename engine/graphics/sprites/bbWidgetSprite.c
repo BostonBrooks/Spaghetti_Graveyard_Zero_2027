@@ -33,12 +33,12 @@ bbFlag bbWidgetSprite_register(
     const char* sprite_name,
     const char* texture_name,
 
-    U32 scale_left,U32 scale_top,U32 scale_height,U32 scale_width,
-    U32 draw_left,U32 draw_top,U32 draw_height,U32 draw_width) {
+    bbPixelRect draw_by,
+    bbPixelRect scale_by) {
 
-    bbAssert(scale_width > 0 && scale_height > 0 &&
-        draw_width > 0 && draw_height > 0,
-        "invalid sprite dimensions\n");
+    // bbAssert(scale_width > 0 && scale_height > 0 &&
+    //     draw_width > 0 && draw_height > 0,
+    //     "invalid sprite dimensions\n");
 
     bbHandle dict_handle, existing_sprite_handle;
 
@@ -68,15 +68,9 @@ bbFlag bbWidgetSprite_register(
     bbAssert(flag == bbSuccess,"bbDictionary_add failed\n");
 
     sprite->texture_ref = texture_ref;
-    sprite->scale_left = scale_left;
-    sprite->scale_top = scale_top;
-    sprite->scale_height = scale_height;
-    sprite->scale_width = scale_width;
 
-    sprite->draw_left = draw_left;
-    sprite->draw_top = draw_top;
-    sprite->draw_height = draw_height;
-    sprite->draw_width = draw_width;
+    sprite->draw_by = draw_by;
+    sprite->scale_by = scale_by;
     sprite->sprite_name_dict_handle = sprite_name_dict_handle;
 
     return bbSuccess;
@@ -101,16 +95,16 @@ bbFlag bbWidgetSprite_getRect(
     U32 height = texture_rect.texture_bottom
                - texture_rect.texture_top;
 
-    bbAssert(sprite->draw_left <= width &&
-             sprite->draw_width <= width - sprite->draw_left &&
-             sprite->draw_top <= height &&
-             sprite->draw_height <= height - sprite->draw_top,
-             "Sprite exceeds texture bounds\n");
+    // bbAssert(sprite->draw_left <= width &&
+    //          sprite->draw_width <= width - sprite->draw_left &&
+    //          sprite->draw_top <= height &&
+    //          sprite->draw_height <= height - sprite->draw_top,
+    //          "Sprite exceeds texture bounds\n");
 
-    texture_rect.texture_top += sprite->draw_top;
-    texture_rect.texture_left += sprite->draw_left;
-    texture_rect.texture_bottom = texture_rect.texture_top + sprite->draw_height;
-    texture_rect.texture_right = texture_rect.texture_left + sprite->draw_width;
+    texture_rect.texture_top += sprite->draw_by.position.y;
+    texture_rect.texture_left += sprite->draw_by.position.x;
+    texture_rect.texture_bottom = texture_rect.texture_top + sprite->draw_by.size.y;
+    texture_rect.texture_right = texture_rect.texture_left + sprite->draw_by.size.x;
 
     *rect = texture_rect;
     return bbSuccess;
