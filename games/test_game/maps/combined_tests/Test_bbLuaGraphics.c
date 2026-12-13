@@ -66,8 +66,8 @@ int main(void) {
     bbLua_dostring(gui_app.lua.L,
         "graphics.registerWidgetSprite("
         "'default', 'CHERRY_SPRITE', 'CHERRY',"
-        "{x=0, y=0, width=400, height=320},"
-        "{x=0, y=0, width=400, height=320})");
+        "{x=0, y=0, width=320, height=400},"
+        "{x=0, y=0, width=320, height=400})");
     /////////////////////////////////////////////
     printf("Initialising widgets\n");
 
@@ -91,7 +91,7 @@ int main(void) {
     bbWidgetSprite_ref sprite_ref;
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,"CHERRY_SPRITE");
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
-    widget->frames->widget_sprite = sprite_ref;
+    widget->frames[0].widget_sprite = sprite_ref;
 
     bbWindows_draw(&gui_app);
     while (1) {
