@@ -75,7 +75,7 @@ typedef struct {
 const bbFlagInfo *bbFlag_getInfo(bbFlag flag);
 const char* bbFlag_getName(bbFlag flag) ;
 const char* bbFlag_getDescription(bbFlag flag);
-const bbFlagType bbFlag_getType(bbFlag flag);
+bbFlagType bbFlag_getType(bbFlag flag);
 
 #endif // BB_FLAG_H
 

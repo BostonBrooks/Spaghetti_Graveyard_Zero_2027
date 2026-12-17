@@ -35,7 +35,8 @@ bbLockStderr();\
 fprintf (stderr, "In FILE: %s, FUNCTION: %s, LINE: %d, THREAD: %s"\
 "\nASSERTION: %s, ", __FILE_NAME__, __func__, __LINE__, thread,\
 #expression );\
-fprintf(stderr, __VA_ARGS__);\
+fprintf(stderr, "" __VA_ARGS__);\
+fputc('\n', stderr);\
 fflush(stderr);\
 bbUnlockStderr();\
 \
@@ -50,7 +51,8 @@ bbLockStderr();\
 fprintf (stderr, "In FILE: %s, FUNCTION: %s, LINE: %d, THREAD: %s"\
 "\nWARNING: %s, ", __FILE_NAME__, __func__, __LINE__, thread,\
 #expression );\
-fprintf(stderr, __VA_ARGS__);\
+fprintf(stderr, ""__VA_ARGS__);\
+fputc('\n', stderr);\
 fflush(stderr);\
 bbUnlockStderr();\
 if (bbWarningsAreFatal) {\

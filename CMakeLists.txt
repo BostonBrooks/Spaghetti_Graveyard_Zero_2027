@@ -11,7 +11,7 @@ endif (CSFML3)
 # Use C17
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_EXTENSIONS ON)
 
 find_package(Lua 5.4 REQUIRED)
 find_package(OpenGL REQUIRED)
@@ -563,3 +563,14 @@ set_target_properties(Test_bbLuaGraphics PROPERTIES
 )
 
 ###################################################
+
+
+add_executable(Test_VAR_ARGS
+        games/test_game/maps/stand_alone_tests/Test_VAR_ARGS.c
+)
+target_link_libraries(Test_VAR_ARGS PRIVATE
+        bbEngine
+)
+
+###################################################
+
