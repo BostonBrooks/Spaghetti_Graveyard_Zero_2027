@@ -5,7 +5,7 @@
 
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 //#include "engine/storage/segmented/bbSegmentedPool_internal.h"
 

@@ -4,7 +4,7 @@
 #include <string.h>
 
 #include "engine/common/bbHandle.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 typedef struct bbSet_bin {

@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 #include "engine/common/bbMutex.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 DECLARE_DEQUE_SOURCE(bbThreaded,bbDummyMessage,1024)

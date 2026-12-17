@@ -6,7 +6,7 @@
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbWidgets_draw.h"
 #include "engine/gui/bbGUI_registerLua.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 bbFlag bbGUI_init(bbGUI_app* gui) {

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/storage/segmented/bbSegmentedList.h"
 #include "engine/storage/segmented/bbSegmentedPool_internal.h"
 

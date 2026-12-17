@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 bbFlag bbSegmentedDeque_init(bbSegmentedDeque* deque) {

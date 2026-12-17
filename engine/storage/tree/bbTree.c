@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/storage/segmented/bbSegmentedPool_internal.h"
 
 bbFlag bbTree_init(bbTree* tree,

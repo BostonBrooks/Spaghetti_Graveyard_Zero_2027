@@ -1,7 +1,7 @@
 
 #include <stdio.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 #include "engine/graphics/textures/bbTextures.h"
 

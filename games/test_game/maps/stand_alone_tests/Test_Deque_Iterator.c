@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/storage/deque/bbSegmentedDeque.h"
 #include "engine/storage/deque/bbSegmentedDeque_iterator.h"
 #include "engine/storage/deque/bbSegmentedDeque_macros.h"

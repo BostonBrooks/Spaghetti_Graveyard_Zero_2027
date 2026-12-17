@@ -1,4 +1,4 @@
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include <stdbool.h>
 #include <stdint.h>
 

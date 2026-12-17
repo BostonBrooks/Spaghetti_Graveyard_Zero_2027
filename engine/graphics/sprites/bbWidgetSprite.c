@@ -2,7 +2,7 @@
 
 #include <stdalign.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 ///Initialise pool and dictionary

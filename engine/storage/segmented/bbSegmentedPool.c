@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 #include "engine/common/bbIntTypes.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbHandle.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 #include "bbSegmentedPool_internal.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 ///insert element into appropriate position in the list, searching from the left
 bbFlag bbSegmentedList_sortL(

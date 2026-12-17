@@ -4,7 +4,7 @@
 #include "engine/dependencies/Lua.h"
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/lua/bbLuaHelpers.h"
 static void lua_hello_world(void)
 {

@@ -1,13 +1,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include "engine/graphics/bbGraphics.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 bbFlag bbGraphics_init(bbGraphics_app* app,
-    U32 atlas_width,
-    U32 atlas_height,
-    U32 layers_per_segment) {
+                       U32 atlas_width,
+                       U32 atlas_height,
+                       U32 layers_per_segment) {
 
     bbAssert(app!=NULL, "passing null bbGraphics_app\n");
 

@@ -2,7 +2,7 @@
 
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/storage/heap/bbHeap.h"
 
 #define BB_END_OF_LIST UINT32_MAX

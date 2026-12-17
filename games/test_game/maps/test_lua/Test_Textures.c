@@ -1,4 +1,4 @@
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/textures/bbTextures.h"
 
 int main(void) {

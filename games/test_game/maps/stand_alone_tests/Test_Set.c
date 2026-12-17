@@ -2,7 +2,7 @@
 
 #include "engine/storage/set/bbSet.h"
 #include "engine/common/bbRand.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 typedef struct {
     U32 x;

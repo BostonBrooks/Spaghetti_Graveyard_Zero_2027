@@ -7,7 +7,7 @@
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
 #include "engine/common/bbString.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 
 typedef struct {

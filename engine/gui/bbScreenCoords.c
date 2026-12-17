@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 sfVector2f bbScreenPoints_getV2F(bbScreenPoints SP) {
     sfVector2f v2f;

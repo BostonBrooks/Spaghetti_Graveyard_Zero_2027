@@ -2,7 +2,7 @@
 #include "engine/gui/bbDrawFunction_sprite.h"
 #include <stdlib.h>
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 
 bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {

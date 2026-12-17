@@ -3,7 +3,7 @@
 
 #include "engine/dependencies/Lua.h"
 #include "engine/gui/bbGUI.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 #include "engine/gui/bbWindows_lua.inc"
 

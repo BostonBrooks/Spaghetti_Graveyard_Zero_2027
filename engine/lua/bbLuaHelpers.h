@@ -1,7 +1,7 @@
 #ifndef BB_LUA_HELPERS_H
 #define BB_LUA_HELPERS_H
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/dependencies/Lua.h"
 
 

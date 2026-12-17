@@ -6,7 +6,7 @@
 #include "bbGUI.h"
 #include "engine/dependencies/CSFML.h"
 
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 bbFlag bbWidget_initFn(
     bbSegmentedPool *pool,

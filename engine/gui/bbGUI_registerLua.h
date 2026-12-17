@@ -3,7 +3,7 @@
 #include "engine/gui/bbGUI_registerLua.h"
 #include "engine/gui/bbLuaGui.h"
 #include "engine/gui/bbGUI.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 bbFlag bbLuaGUI_register(bbGUI_app* gui);
 

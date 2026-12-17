@@ -1,7 +1,7 @@
 #include "engine/storage/segmented/bbSegmentedList.h"
 #include <stdlib.h>
 #include "bbSegmentedPool_internal.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 #define isNULL(A) ((A).system.generation == BB_POOL_NULL_GENERATION)
 

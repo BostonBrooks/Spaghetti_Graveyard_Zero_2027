@@ -4,7 +4,7 @@
 
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 
 typedef struct {
 

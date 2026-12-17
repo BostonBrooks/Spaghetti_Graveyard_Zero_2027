@@ -4,7 +4,7 @@
 #include "bbLuaGraphics.h"
 
 #include "engine/dependencies/Lua.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/bbGraphics.h"
 #include "engine/lua/bbLuaHelpers.h"
 

@@ -1,7 +1,7 @@
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbScreenCoords.h"
 #include "engine/common/bbFlag.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 

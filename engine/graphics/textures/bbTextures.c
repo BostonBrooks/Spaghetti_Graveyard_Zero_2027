@@ -4,7 +4,7 @@
 
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbMutex.h"
-#include "engine/common/bbTerminal.h"
+#include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/texture_heap/bbTextureHeap_loadImage.h"
 
 
