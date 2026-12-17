@@ -31,7 +31,8 @@
 typedef enum {
     bbFlagType_success,
     bbFlagType_controlFlow,
-    bbFlagType_error
+    bbFlagType_error,
+    bbFlagType_count,
 } bbFlagType;
 
 #define BB_FLAG_LIST(X)\
@@ -69,45 +70,12 @@ typedef struct {
     const char *description;
 } bbFlagInfo;
 
-#define X(name, value, type, description) \
-    [name] = {#name, type, description},
-
-static const bbFlagInfo bbFlagTable[bbFlagCount] = {
-    BB_FLAG_LIST(X)
-};
-
-#undef X
-
-static const bbFlagInfo *bbFlag_getInfo(bbFlag flag)
-{
-    if ((unsigned)flag >= bbFlagCount)
-        return NULL;
-
-    return &bbFlagTable[flag];
-}
-
-static const char* bbFlag_getName(bbFlag flag) {
-
-    if ((unsigned)flag >= bbFlagCount)
-        return NULL;
-    return bbFlagTable[flag].name;
-}
 
 
-static const char* bbFlag_getDescription(bbFlag flag) {
-
-    if ((unsigned)flag >= bbFlagCount)
-        return NULL;
-    return bbFlagTable[flag].description;
-}
-
-
-static const bbFlagType bbFlag_getType(bbFlag flag) {
-
-    if ((unsigned)flag >= bbFlagCount)
-        return NULL;
-    return bbFlagTable[flag].type;
-}
+const bbFlagInfo *bbFlag_getInfo(bbFlag flag);
+const char* bbFlag_getName(bbFlag flag) ;
+const char* bbFlag_getDescription(bbFlag flag);
+const bbFlagType bbFlag_getType(bbFlag flag);
 
 #endif // BB_FLAG_H
 

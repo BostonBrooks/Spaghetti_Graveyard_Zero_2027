@@ -103,6 +103,7 @@ add_library(bbEngine STATIC
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/bbGraphics.c
         engine/graphics/lua/bbLuaGraphics.c
+        engine/common/bbFlag.c
 )
 
 # Allow includes relative to the repository root
