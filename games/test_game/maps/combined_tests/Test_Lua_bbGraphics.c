@@ -66,8 +66,8 @@ int main(void) {
 
     bbWidgetSprite_register(
         sprites, "CHERRY_SPRITE", "CHERRY",
-        0, 0, 400, 320,
-        0, 0, 400, 320);
+        (bbPixelRect){0, 0, 320, 400},
+        (bbPixelRect){0, 0, 320, 400});
 
     /////////////////////////////////////////////
     printf("Initialising widgets\n");
