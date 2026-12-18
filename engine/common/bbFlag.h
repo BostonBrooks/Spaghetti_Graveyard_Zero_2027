@@ -56,7 +56,9 @@ bbFlagType bbFlag_getType(bbFlag flag);
 
 #endif // BB_FLAG_H
 
-#ifdef BB_FLAG_IMPLEMENTATION
+#if defined(BB_FLAG_IMPLEMENTATION) && \
+!defined(BB_FLAG_IMPLEMENTED)
+#define BB_FLAG_IMPLEMENTED
 
 #define X(name, value, type, description) \
     [name] = {#name, type, description},
