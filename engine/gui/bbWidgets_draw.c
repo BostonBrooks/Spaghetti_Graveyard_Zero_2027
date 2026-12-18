@@ -74,6 +74,7 @@ bbFlag bbWidgets_draw(
     bbTreeFunction* draw_function,
     bbDrawFunction_cl* render_target) {
 
+
     sfRenderWindow_setActive(render_target->window, sfTrue);
 
     glClearColor(0.2f, 0.2f, 0.2f, 1.f);

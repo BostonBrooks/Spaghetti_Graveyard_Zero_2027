@@ -3,9 +3,7 @@
 
 #ifndef BB_TEXTURES_H
 #define BB_TEXTURES_H
-#include <SFML/Config.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Types.h>
+#include "engine/dependencies/CSFML.h"
 
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbHandle.h"

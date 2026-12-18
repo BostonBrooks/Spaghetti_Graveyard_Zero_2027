@@ -75,7 +75,7 @@ bbFlag bbGraphics_getTexturesByIndex(bbGraphics_app* app, bbTextures** textures,
     bbAssert(app!=NULL, "passing null bbGraphics_app\n");
     if (index == NO_INDEX) {
         *textures = NULL;
-        return bbNull;
+        return bbNullHandle;
     }
     bbAssert(index < app->textures_capacity,
         "Array index out of bounds\n");
@@ -94,7 +94,7 @@ bbFlag bbGraphics_getWidgetSpritesByIndex(bbGraphics_app* app, bbWidgetSprites**
     bbAssert(sprites != NULL, "Passing null return reference\n");
     if (index == NO_INDEX) {
         *sprites = NULL;
-        return bbNull;
+        return bbNullHandle;
     }
     bbAssert(index < app->widget_sprites_capacity,
         "Array index out of bounds\n");
@@ -118,7 +118,7 @@ bbFlag bbGraphics_getTextures(
     if (strcmp(name,"NULL") == 0) {
         if (textures != NULL) *textures = NULL;
         if (index != NULL) *index = NO_INDEX;
-        return bbNull;
+        return bbNullHandle;
     }
     bbHandle handle;
 
@@ -194,7 +194,7 @@ bbFlag bbGraphics_getWidgetSprites(
     if (strcmp(name,"NULL") == 0) {
         if (sprites != NULL) *sprites = NULL;
         if (index != NULL) *index = NO_INDEX;
-        return bbNull;
+        return bbNullHandle;
     }
     bbHandle handle;
 

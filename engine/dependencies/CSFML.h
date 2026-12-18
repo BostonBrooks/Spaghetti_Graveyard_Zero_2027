@@ -7,6 +7,8 @@
 #include <CSFML/Graphics.h>
 #include <CSFML/Window.h>
 #include <CSFML/Network.h>
+
+#define sfTrue true
 #endif
 
 #ifndef BB_CSFML3

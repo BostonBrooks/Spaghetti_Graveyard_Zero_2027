@@ -53,7 +53,7 @@ static int bbLuaGraphics_newTextures(lua_State* L) {
 
             const char* parent_name = luaL_checkstring(L, 1);
             bbFlag flag = bbGraphics_getTextures(graphics_app,NULL,&parent_index,parent_name);
-            bbAssert(flag == bbSuccess || flag == bbNull,
+            bbAssert(flag == bbSuccess || flag == bbNullHandle,
                 "unexpected flag from bbGraphics_getTextures()\n");
 
         }
@@ -116,7 +116,7 @@ static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
 
             const char* parent_name = luaL_checkstring(L, 2);
             bbFlag flag = bbGraphics_getWidgetSprites(graphics_app,NULL,&parent_index,parent_name);
-            bbAssert(flag == bbSuccess || flag == bbNull,
+            bbAssert(flag == bbSuccess || flag == bbNullHandle,
                 "unexpected flag from bbGraphics_getWidgetSprites()\n");
         }
         break;

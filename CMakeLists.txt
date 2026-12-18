@@ -574,3 +574,12 @@ target_link_libraries(Test_VAR_ARGS PRIVATE
 
 ###################################################
 
+
+
+
+add_executable(Test_bbFlag
+        games/test_game/maps/stand_alone_tests/Test_bbFlag.c
+)
+
+###################################################
+

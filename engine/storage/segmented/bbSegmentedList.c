@@ -253,7 +253,7 @@ bbFlag bbSegmentedListHeader_remove(bbSegmentedList* list, bbList_header* header
 
     if (isNULL(header->head) || isNULL(header->tail)) {
         bbWarning(0==1, "Removing element from empty list\n");
-        return bbNull;
+        return bbNullHandle;
     }
 
     bbList_element* link = (bbList_element*)((U8*)element+list->offset_of);
@@ -440,26 +440,26 @@ bbFlag bbSegmentedListHeader_popR(bbSegmentedList* list,bbList_header* header,  
 bbFlag bbSegmentedList_peekL(bbSegmentedList* list, void** element) {
     bbHandle handle = list->list_pointer->head;
     bbFlag flag = bbSegmentedPool_lookup(list->pool, handle, element);
-    if (flag == bbNull) return bbEmpty;
+    if (flag == bbNullHandle) return bbEmpty;
     return flag;
 }
 bbFlag bbSegmentedListHeader_peekL(bbSegmentedList* list, bbList_header* header, void** element) {
     bbHandle handle = header->head;
     bbFlag flag = bbSegmentedPool_lookup(list->pool, handle, element);
-    if (flag == bbNull) return bbEmpty;
+    if (flag == bbNullHandle) return bbEmpty;
     return flag;
 }
 
 bbFlag bbSegmentedList_peekR(bbSegmentedList* list, void** element) {
     bbHandle handle = list->list_pointer->tail;
     bbFlag flag = bbSegmentedPool_lookup(list->pool, handle, element);
-    if (flag == bbNull) return bbEmpty;
+    if (flag == bbNullHandle) return bbEmpty;
     return flag;
 }
 bbFlag bbSegmentedListHeader_peekR(bbSegmentedList* list, bbList_header* header, void** element) {
     bbHandle handle = header->tail;
     bbFlag flag = bbSegmentedPool_lookup(list->pool, handle, element);
-    if (flag == bbNull) return bbEmpty;
+    if (flag == bbNullHandle) return bbEmpty;
     return flag;
 }
 
@@ -480,7 +480,7 @@ bbFlag bbSegmentedListHeader_getPrev(
 
 
 {
-    if (prev_element == NULL) {return bbNull;}
+    if (prev_element == NULL) {return bbNullHandle;}
     *prev_element = NULL;
     bbList_element* this_link = (bbList_element*)((U8*)this_element+list->offset_of);
 
@@ -526,7 +526,7 @@ bbFlag bbSegmentedListHeader_getNext(
     void* this_element,
     void** next_element) {
 
-    if (next_element == NULL) {return bbNull;}
+    if (next_element == NULL) {return bbNullHandle;}
     *next_element = NULL;
     bbList_element* this_link = (bbList_element*)((U8*)this_element+list->offset_of);
 

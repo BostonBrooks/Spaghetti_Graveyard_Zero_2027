@@ -3,30 +3,6 @@
 #ifndef BB_FLAG_H
 #define BB_FLAG_H
 
-// the vast majority of functions return bbFlag, and other values are
-// returned by reference.
-// typedef enum {
-//     bbSuccess, //Generic pass
-//     bbFail, //Generic fail
-//     bbFull, //Container full
-//     bbEmpty, //Container empty
-//     bbWrongSystem, // Handle belongs to another system
-//     bbWrongGeneration, // Handle generation doesn't match the header
-//     bbOutOfBounds, // Segment index exceeds the allocated segments
-//     bbNull, // Handle has the reserved null generation
-//     bbDoubleFree, // Freeing object not in use
-//     bbNotAllocated,
-//     bbMallocFailed,
-//     bbContinue,
-//     bbBreak,
-//     bbSkipChildren,
-//     bbRepeat,
-//     bbFound,
-//     bbNotFound,
-//     bbEOF
-//
-// } bbFlag;
-
 
 typedef enum {
     bbFlagType_success,
@@ -43,7 +19,7 @@ typedef enum {
     X(bbWrongSystem,    4,   bbFlagType_error,          "Using bbHandle from a different pool")\
     X(bbWrongGeneration,5,   bbFlagType_error,          "Using a stale bbHandle")\
     X(bbOutOfBounds,    6,   bbFlagType_error,          "Using an index out of bounds")\
-    X(bbNull,           7,   bbFlagType_error,          "Passing a null argument")\
+    X(bbNullHandle,     7,   bbFlagType_controlFlow,    "Using a null handle, eg list.head == NULL")\
     X(bbDoubleFree,     8,   bbFlagType_error,          "Trying to free a non-allocated pool element")\
     X(bbNotAllocated,   9,   bbFlagType_error,          "Trying to access a non-allocated pool element")\
     X(bbMallocFailed,   10,  bbFlagType_error,          "Primitive (malloc, calloc, realloc) allocation failure")\
@@ -53,7 +29,8 @@ typedef enum {
     X(bbRepeat,         14,  bbFlagType_controlFlow,    "Repeat iteration with same element")\
     X(bbFound,          15,  bbFlagType_controlFlow,    "Found ie key found in dictionary")\
     X(bbNotFound,       16,  bbFlagType_controlFlow,    "Not found ie key not found in dictionary")\
-    X(bbEOF,            17,  bbFlagType_controlFlow,    "Reached to end of a list")
+    X(bbEOF,            17,  bbFlagType_controlFlow,    "Reached to end of a list")\
+    X(bbNullArgument,   18,  bbFlagType_error,          "Passing a null argument")
 
 #define X(name, value, type, description) name = value,
 
@@ -79,3 +56,44 @@ bbFlagType bbFlag_getType(bbFlag flag);
 
 #endif // BB_FLAG_H
 
+#ifdef BB_FLAG_IMPLEMENTATION
+
+#define X(name, value, type, description) \
+    [name] = {#name, type, description},
+
+static const bbFlagInfo bbFlagTable[bbFlagCount] = {
+    BB_FLAG_LIST(X)
+};
+
+#undef X
+
+static const bbFlagInfo bbUnknownFlag = {
+    "Unknown",
+    bbFlagType_error,
+    "Invalid bbFlag value"
+};
+
+const bbFlagInfo *bbFlag_getInfo(bbFlag flag)
+{
+    if ((unsigned)flag >= bbFlagCount)
+        return &bbUnknownFlag;
+
+    return &bbFlagTable[flag];
+}
+
+const char *bbFlag_getName(bbFlag flag)
+{
+    return bbFlag_getInfo(flag)->name;
+}
+
+const char *bbFlag_getDescription(bbFlag flag)
+{
+    return bbFlag_getInfo(flag)->description;
+}
+
+bbFlagType bbFlag_getType(bbFlag flag)
+{
+    return bbFlag_getInfo(flag)->type;
+}
+
+#endif // BB_FLAG_IMPLEMENTATION

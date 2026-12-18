@@ -429,7 +429,7 @@ bbFlag bbSegmentedPool_lookup(bbSegmentedPool* pool,
     *out_data = NULL;
 
     if (handle.system.generation == BB_POOL_NULL_GENERATION) {
-        return bbNull;
+        return bbNullHandle;
     }
 
     if (handle.system.system != pool->system) {
@@ -488,7 +488,7 @@ bbFlag bbSegmentedPool_reverseLookup(
 
     *out_handle = (bbHandle){0};
 
-    if (object == NULL) return bbNull;
+    if (object == NULL) return bbNullHandle;
 
     bbSegmentedPool_metaData* metadata =
         (bbSegmentedPool_metaData*)((U8*)object
@@ -515,7 +515,7 @@ bbFlag bbSegmentedPool_free(
     bbAssert(pool != NULL, "Null pool pointer\n");
 
     // if (handle.system.generation != BB_POOL_NULL_GENERATION) {
-    //     return bbNull;
+    //     return bbNullHandle;
     // }
 
     if (handle.system.system != pool->system) {
@@ -587,7 +587,7 @@ bbFlag bbSegmentedPool_freeObject(
     void* object
 ) {
     bbAssert(pool != NULL, "Null pool pointer\n");
-    if (object == NULL) return bbNull;
+    if (object == NULL) return bbNullHandle;
     bbSegmentedPool_metaData* meta_data = bbSegmentedPool_getObjectMetaData(pool,object);
     return bbSegmentedPool_free(pool,meta_data->self);
 }
