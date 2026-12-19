@@ -32,5 +32,5 @@ bbFlag bbGUI_init(bbGUI_app* gui) {
 
 bbFlag bbGUI_quit(bbGUI_app* gui)
 {
-    bbNotImplemented()
+    bbNotImplemented();
 }

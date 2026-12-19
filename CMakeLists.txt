@@ -68,7 +68,6 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
 endif()
 # Engine library
 add_library(bbEngine STATIC
-        engine/common/bbDiagnostics.c
         engine/storage/deque/bbSegmentedDeque.c
         engine/storage/deque/bbSegmentedDeque_iterator.c
         engine/storage/segmented/bbSegmentedPool.c
@@ -408,7 +407,6 @@ set_target_properties(Test_Textures PROPERTIES
 add_executable(Test_Set
         games/test_game/maps/stand_alone_tests/Test_Set.c
         engine/storage/set/bbSet.c
-        engine/common/bbDiagnostics.c
 )
 
 
@@ -451,7 +449,6 @@ target_link_libraries(Test_Replay PRIVATE
 add_executable(Test_Heap
         games/test_game/maps/stand_alone_tests/Test_Heap.c
         engine/storage/heap/bbHeap.c
-        engine/common/bbDiagnostics.c
 )
 
 ###################################################
@@ -461,7 +458,6 @@ add_executable(Test_TextureHeap
         games/test_game/maps/test_OpenGL/Test_TextureHeap.c
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
-        engine/common/bbDiagnostics.c
         engine/storage/segmented/bbSegmentedPool.c
 )
 
@@ -479,7 +475,6 @@ add_executable(Test_TextureDatabase
         engine/graphics/textures/bbTextures.c
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
-        engine/common/bbDiagnostics.c
         engine/storage/segmented/bbSegmentedPool.c
         engine/storage/dictionary/bbDictionary.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
@@ -499,7 +494,6 @@ add_executable(Test_WidgetSprites
         engine/graphics/textures/bbTextures.c
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/storage/heap/bbHeap.c
-        engine/common/bbDiagnostics.c
         engine/storage/segmented/bbSegmentedPool.c
         engine/storage/dictionary/bbDictionary.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c

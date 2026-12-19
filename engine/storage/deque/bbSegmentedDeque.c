@@ -97,7 +97,7 @@ bbFlag bbSegmentedDeque_pushFront(
     bbDummyStruct* element)
 {
 
-    bbAssert(element != NULL, "Cannot push a null element\n");
+    bbNotNull(element, "Cannot push a null element\n");
 
     if (deque->begin == 0) {
         bbFlag flag = bbSegmentedDeque_expandFront(deque);
@@ -121,7 +121,7 @@ bbFlag bbSegmentedDeque_pushBack(
     bbDummyStruct* element)
 {
 
-    bbAssert(element != NULL, "Cannot push a null element\n");
+    bbNotNull(element, "Cannot push a null element\n");
 
     if (deque->end == BBSEGMENTEDDEQUE_SEGMENT_SIZE
         || deque->tail == NULL) {

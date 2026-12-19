@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+#define BB_DIAGNOSTICS_IMPLEMENTATION
+
 #include "engine/common/bbString.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/gui/bbGUI.h"

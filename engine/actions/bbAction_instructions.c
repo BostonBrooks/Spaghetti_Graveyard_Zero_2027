@@ -127,7 +127,7 @@ bbFlag bbI_uncheckActions_fn(bbCore* core, bbInstruction* instruction) {
             if (instruction->header.source == bbInstructionSource_action)
             {
                 //the check actions function should not be called by a timed event
-                bbNotImplemented()
+                bbNotImplemented();
                 return bbSuccess;
             }
     bbNotHere();

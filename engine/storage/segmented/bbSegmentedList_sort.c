@@ -11,9 +11,9 @@ bbFlag bbSegmentedList_sortL(
     bbSegmentedList_comparator* comparator,
     void* element)
 {
-    bbAssert(comparator != NULL, "Passing null comparator\n");
-    bbAssert(element != NULL, "Passing null element\n");
-    bbAssert(list != NULL, "Passing null list\n");
+    bbNotNull(comparator, "Passing null comparator\n");
+    bbNotNull(element, "Passing null element\n");
+    bbNotNull(list, "Passing null list\n");
 
     bbList_header* header = list->list_pointer;
     bbHandle head = header->head;
@@ -48,9 +48,9 @@ bbFlag bbSegmentedList_sortR(
     bbSegmentedList_comparator* comparator,
     void* element)
 {
-    bbAssert(comparator != NULL, "Passing null comparator\n");
-    bbAssert(element != NULL, "Passing null element\n");
-    bbAssert(list != NULL, "Passing null list\n");
+    bbNotNull(comparator, "Passing null comparator\n");
+    bbNotNull(element, "Passing null element\n");
+    bbNotNull(list, "Passing null list\n");
 
     bbList_header* header = list->list_pointer;
     bbHandle tail = header->tail;

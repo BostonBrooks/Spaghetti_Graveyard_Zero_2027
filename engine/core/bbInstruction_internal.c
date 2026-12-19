@@ -94,7 +94,7 @@ bbFlag bbI_unsetTime_fn(bbCore* core, bbInstruction* instruction) {
     } else
     if (instruction->header.source == bbInstructionSource_action)
     {
-        bbNotImplemented()
+        bbNotImplemented();
         return bbSuccess;
     }
     bbNotHere();

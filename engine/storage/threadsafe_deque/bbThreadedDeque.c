@@ -25,7 +25,7 @@ bbFlag bbThreadedDeque_init(bbThreadedDeque* deque) {
 
 
 bbFlag bbThreadedDeque_destroy(bbThreadedDeque* deque) {
-    bbNotImplemented()
+    bbNotImplemented();
     return bbSuccess;
 }
 

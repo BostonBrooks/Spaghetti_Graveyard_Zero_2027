@@ -82,7 +82,7 @@ bbFlag bbCore_react(bbCore* core) {
         } else {
             bbInstruction_fn* function =
                 core->instruction_functions[instruction.header.instruction_type - bbInstruction_numTypes];
-                bbAssert(function != NULL, "instruction function not found, panic\n"
+                bbNotNull(function, "instruction function not found, panic\n"
                     "instruction_type = %d\n", instruction.header.instruction_type);
                 function(core,&instruction);
         }

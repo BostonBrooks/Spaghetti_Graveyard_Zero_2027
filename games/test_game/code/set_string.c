@@ -130,7 +130,7 @@ bbFlag bbCI_setString(bbCore* core, char* string, bbInstruction_source source, b
     return flag;
 }
 bbFlag bbCS_setString(bbCore* core, char* string, bbInstruction_source source, bbHandle action) {
-    bbNotImplemented()
+    bbNotImplemented();
 
 }
 

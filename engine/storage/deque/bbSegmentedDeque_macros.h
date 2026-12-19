@@ -152,7 +152,7 @@ bbFlag CONCAT2(BB_NAME,_dequePushFront)(\
      CONCAT2(BB_NAME,_deque)* deque, BB_CLASS* element)\
 {\
 \
-    bbAssert(element != NULL, "Cannot push a null element\n");\
+    bbNotNull(element, "Cannot push a null element\n");\
 \
     if (deque->begin == 0) {\
         bbFlag flag = CONCAT2(BB_NAME,_dequeExpandFront)(deque);\
