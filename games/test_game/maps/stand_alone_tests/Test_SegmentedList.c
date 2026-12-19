@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+#define BB_DIAGNOSTICS_IMPLEMENTATION
 #include "engine/common/bbDiagnostics.h"
+
+#define BB_FLAG_IMPLEMENTATION
+#include "engine/common/bbFlag.h"
+
 #include "engine/storage/segmented/bbSegmentedList.h"
 #include "engine/storage/segmented/bbSegmentedPool_internal.h"
 
@@ -28,22 +32,22 @@ static bbFlag test_init_list_fn(
     return bbSuccess;
 }
 
-static void test_init_success(void) {
+static bbFlag test_init_success(void) {
     bbSegmentedPool* pool = NULL;
     bbSegmentedList list;
     bool warnings_were_fatal = bbWarningsAreFatal;
     bbWarningsAreFatal = 0;
 
 
-    bbFlag flag =  bbSegmentedPool_new(&pool,
+    bbTry(bbSegmentedPool_new(&pool,
         sizeof(test_struct),
         16,
         4,
         7,
         test_init_list_fn,
-        NULL);
+        NULL));
 
-    bbAssert(flag == bbSuccess && pool != NULL, "Pool creation failed\n");
+    bbNotNull(pool, "Pool creation failed\n");
 
     bbSegmentedList_init(&list,
         pool,
@@ -53,18 +57,17 @@ static void test_init_success(void) {
 
     test_struct* test_object = NULL;
     bbHandle test_handle;
-    flag = bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object);
+    bbTry( bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object));
 
-    bbAssert(flag == bbSuccess && test_object != NULL, "Allocation failed\n");
+    bbNotNull(test_object, "Allocation failed\n");
 
     test_object->integer = 1;
 
-    flag = bbSegmentedList_pushR(&list,test_object);
-    bbAssert(flag == bbSuccess , "pushR failed\n");
+    bbTry(bbSegmentedList_pushR(&list,test_object), "pushR failed\n");
 
     test_struct* test_object2 = NULL;
-    flag = bbSegmentedList_popL(&list,(void**)&test_object2);
-    bbAssert(flag == bbSuccess && test_object2 != NULL, "popL failed\n");
+    bbTry( bbSegmentedList_popL(&list,(void**)&test_object2));
+    bbNotNull(test_object2, "popL failed\n");
 
     bbAssert(test_object2 == test_object,"popL returned wrong object address");
     bbAssert(test_object2->integer == 1, "object data corrupted\n");
@@ -76,24 +79,24 @@ static void test_init_success(void) {
 }
 
 
-static void test_popL(void) {
+static bbFlag test_popL(void) {
     bbSegmentedPool* pool = NULL;
     bbSegmentedList list;
     bool warnings_were_fatal = bbWarningsAreFatal;
     bbWarningsAreFatal = 0;
 
 
-    bbFlag flag =  bbSegmentedPool_new(&pool,
+    bbTry(bbSegmentedPool_new(&pool,
         sizeof(test_struct),
         16,
         4,
         7,
         test_init_list_fn,
-        NULL);
+        NULL));
 
     bbDebug("elements_per_segment %u\n", pool->elements_per_segment);
 
-    bbAssert(flag == bbSuccess && pool != NULL, "Pool creation failed\n");
+    bbNotNull(pool, "Pool creation failed\n");
 
     bbSegmentedList_init(&list,
         pool,
@@ -104,37 +107,31 @@ static void test_popL(void) {
     test_struct* test_object = NULL;
     bbHandle test_handle;
     for (I32 i = 0; i < 100; i++) {
-        flag = bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object);
-        bbAssert(flag == bbSuccess && test_object != NULL, "Allocation failed\n");
+        bbTry(bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object));
+        bbNotNull(test_object, "Allocation failed\n");
         test_object->integer = i;
-        flag = bbSegmentedList_pushR(&list,test_object);
-        bbAssert(flag == bbSuccess, "pushR failed\n");
+        bbTry(bbSegmentedList_pushR(&list,test_object));
     }
 
 
     for (I32 i = 0; i < 50; i++) {
-        flag = bbSegmentedList_popL(&list,(void**)&test_object);
-        bbAssert(flag == bbSuccess, "popL failed\n");
+        bbTry(bbSegmentedList_popL(&list,(void**)&test_object));
         bbAssert(test_object->integer == i, "Incorrect test_struct data\n");
-        flag = bbSegmentedPool_freeObject(pool,test_object);
-        bbAssert(flag == bbSuccess, "Free object failes\n");
+        bbTry(bbSegmentedPool_freeObject(pool,test_object));
 
     }
 
     for (I32 i = 100; i < 150; i++) {
-        flag = bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object);
-        bbAssert(flag == bbSuccess && test_object != NULL, "Allocation failed\n");
+        bbTry(bbSegmentedPool_alloc(pool,&test_handle,(void**)&test_object));
+        bbNotNull(test_object, "Allocation failed\n");
         test_object->integer = i;
-        flag = bbSegmentedList_pushR(&list,test_object);
-        bbAssert(flag == bbSuccess, "pushR failed\n");
+        bbTry( bbSegmentedList_pushR(&list,test_object));
     }
 
     for (I32 i = 50; i < 150; i++) {
-        flag = bbSegmentedList_popL(&list,(void**)&test_object);
-        bbAssert(flag == bbSuccess, "popL failed\n");
+        bbTry(bbSegmentedList_popL(&list,(void**)&test_object));
         bbAssert(test_object->integer == i, "Incorrect test_struct data\n");
-        flag = bbSegmentedPool_freeObject(pool,test_object);
-        bbAssert(flag == bbSuccess, "Free object failes\n");
+        bbTry(bbSegmentedPool_freeObject(pool,test_object));
 
     }
 
@@ -153,7 +150,7 @@ static void test_popL(void) {
                  "Segment not completely free\n");
     }
 
-    bbAssert(bbSegmentedPool_delete(&pool) == bbSuccess,
+    bbTry(bbSegmentedPool_delete(&pool),
      "Pool deletion failed\n");
 
     bbWarningsAreFatal = warnings_were_fatal;
