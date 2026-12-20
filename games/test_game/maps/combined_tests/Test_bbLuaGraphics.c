@@ -1,9 +1,10 @@
 #include <stdio.h>
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
-
+#define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbString.h"
 #include "engine/common/bbDiagnostics.h"
+#include "engine/common/bbDynamicArray.h"
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbWidgets_draw.h"
 #include "engine/dependencies/CSFML.h"
@@ -88,12 +89,12 @@ int main(void) {
     bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
 
     widget = widget_handle.ptr;
-    widget->frames[0].draw_function = 1;
+    widget->frames.data[0].draw_function = 1;
 
     bbWidgetSprite_ref sprite_ref;
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,"CHERRY_SPRITE");
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
-    widget->frames[0].widget_sprite = sprite_ref;
+    widget->frames.data[0].widget_sprite = sprite_ref;
 
     bbWindows_draw(&gui_app);
     while (1) {

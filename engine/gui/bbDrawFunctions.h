@@ -8,14 +8,10 @@
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/gui/bbFrame.h"
 
 typedef struct bbDrawTarget bbDrawTarget;
 
-typedef struct bbFrame {
-    U32 draw_function;
-    bbHandle asset_handle;
-    bbWidgetSprite_ref widget_sprite;
-} bbFrame;
 
 typedef bbFlag bbDrawFunction(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* cl);
 

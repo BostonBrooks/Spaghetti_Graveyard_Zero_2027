@@ -1,0 +1,19 @@
+
+#ifndef BB_FRAME_H
+#define BB_FRAME_H
+
+#include "engine/common/bbHandle.h"
+#include "engine/common/bbIntTypes.h"
+#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/common/bbDynamicArray.h"
+
+typedef struct bbFrame {
+    U32 draw_function;
+    bbHandle asset_handle;
+    bbWidgetSprite_ref widget_sprite;
+} bbFrame;
+
+
+typedef bbDynamicArray(bbFrame) bbFrames;
+
+#endif // BB_FRAME_H

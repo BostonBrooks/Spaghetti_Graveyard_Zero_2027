@@ -30,12 +30,12 @@ bbFlag bbWidgets_draw_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
     bbDrawFunction_cl* args = (bbDrawFunction_cl*) cl;
 
-    for(U32 i = 0; i < widget->used_frames; i++) {
+    for(U32 i = 0; i < widget->frames.length; i++) {
 
         bbGUI_app* app = args->gui_app;
         bbDrawFunctions* draw_functions = &app->draw_functions;
-        bbDrawFunction* function = draw_functions->functions[widget->frames[i].draw_function];
-        function(widget, &widget->frames[i], cl);
+        bbDrawFunction* function = draw_functions->functions[widget->frames.data[i].draw_function];
+        function(widget, &widget->frames.data[i], cl);
 
     }
 

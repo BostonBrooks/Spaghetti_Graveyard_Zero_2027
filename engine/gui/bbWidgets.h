@@ -6,6 +6,7 @@
 #include "engine/storage/tree/bbTree.h"
 #include "bbScreenCoords.h"
 #include "engine/storage/dictionary/bbDictionary.h"
+#include "engine/gui/bbFrame.h"
 
 typedef struct bbGUI_app bbGUI_app;
 typedef struct bbFrame bbFrame;
@@ -17,9 +18,7 @@ typedef struct bbWidget {
     bbHandle dict_handle;
     bbTreeVisibility visibility;
 
-    bbFrame* frames;
-    U32 frame_capacity;
-    U32 used_frames;
+    bbFrames frames;
 } bbWidget;
 
 typedef struct bbWidgets {
