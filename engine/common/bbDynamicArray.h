@@ -1,3 +1,10 @@
+#include "engine/common/bbFlag.h"
+#include "engine/common/bbIntTypes.h"
+#include "engine/common/bbDiagnostics.h"
+#include <stddef.h>
+#include <string.h>
+
+
 #ifndef BB_DYNAMIC_ARRAY
 #define BB_DYNAMIC_ARRAY
 
@@ -23,9 +30,9 @@ bbFlag bbArray_expand_impl(
 
 #define bbArray_expand(array) \
 ({ \
-    void* data = array.data; \
-    U32 capacity = array.capacity; \
-    size_t element_size = sizeof(*(array)->data) \
+    void* data = array->data; \
+    U32 capacity = array->capacity; \
+    size_t element_size = sizeof(*(array)->data); \
     void* new_data; \
     U32 new_capacity; \
  \
@@ -36,12 +43,12 @@ bbFlag bbArray_expand_impl(
         &new_data, \
         &new_capacity); \
  \
-    if (flag == bbSuccess) { \
-        array.data = data; \
-        array.capacity = new_capacity; \
+    if (bb_flag_ == bbSuccess) { \
+        array->data = new_data; \
+        array->capacity = new_capacity; \
     } \
  \
-    bb_flag_ \
+    bb_flag_; \
 }) \
 
 #define bbArray_push(array, element) \

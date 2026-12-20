@@ -576,3 +576,11 @@ add_executable(Test_bbFlag
 
 ###################################################
 
+
+
+add_executable(Test_DynamicArray
+        games/test_game/maps/stand_alone_tests/Test_DynamicArray.c
+)
+
+###################################################
+
