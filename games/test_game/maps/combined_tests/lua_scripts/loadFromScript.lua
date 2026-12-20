@@ -61,3 +61,4 @@ resize_widgets2(0, 720, 480)
 resize_widgets2(1, 720, 480)
 gui.addSprite('CHILD','default','CHERRY_SPRITE')
 gui.addSprite('CHILD','default','TREE_SPRITE')
+
