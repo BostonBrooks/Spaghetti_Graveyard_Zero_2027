@@ -22,77 +22,7 @@ int main(void) {
     gui_app.graphics_app = &graphics_app;
     bbLuaGraphics_register(&graphics_app, gui_app.lua.L);
 
-    bbLua_doFile(gui_app.lua.L, "lua_scripts/test_multiwindow.lua");
-
-
-    set_global_integer(gui_app.lua.L, "window_height", 480);
-    set_global_integer(gui_app.lua.L, "window_width", 720);
-    set_global_integer(gui_app.lua.L, "points_per_pixel", 8);
-
-    bbLua_dostring(gui_app.lua.L, "init_windows()");
-
-    /////////////////////////////////////////////
-    printf("Initialising textures\n");
-
-
-
-    bbLua_dostring(gui_app.lua.L, "graphics.init(1024,4096,2)");
-
-
-    bbLua_dostring(gui_app.lua.L, "graphics.newTextures('NULL','default','graphics')");
-
-
-
-
-    bbLua_dostring(gui_app.lua.L, "graphics.registerTexture('default','CHERRY','CherryBlossom.png')");
-
-    bbLua_dostring(gui_app.lua.L,"cherry = graphics.lookupTexture('default','CHERRY')\n"
-                                 "graphics.acquireTexture(cherry)");
-
-    bbLua_dostring(gui_app.lua.L,"graphics.acquireTexture(cherry)");
-    bbLua_dostring(gui_app.lua.L,"graphics.releaseTexture(cherry)");
-    bbLua_dostring(gui_app.lua.L,"graphics.releaseTexture(cherry)");
-    bbLua_dostring(gui_app.lua.L,"graphics.acquireTexture(cherry)");
-
-
-
-    /////////////////////////////////////////////
-    printf("Initialising sprites\n");
-
-    bbLua_dostring(gui_app.lua.L,
-        "graphics.newWidgetSprites('default','NULL','default')");
-
-
-    bbLua_dostring(gui_app.lua.L,
-        "graphics.registerWidgetSprite("
-        "'default', 'CHERRY_SPRITE', 'CHERRY',"
-        "{x=0, y=0, width=320, height=400},"
-        "{x=0, y=0, width=320, height=400})");
-    /////////////////////////////////////////////
-    printf("Initialising widgets\n");
-
-    bbLua_dostring(gui_app.lua.L, "load_widgets()");
-    bbLua_dostring(gui_app.lua.L, "resize_widgets()");
-
-
-
-    /////////////////////////////////////////////
-    printf("setting drawfunction\n");
-/*
-    bbWidget* widget;
-    bbHandle widget_handle;
-    bbFlag flag = bbDictionary_lookup(gui_app.widgets.dict, "CHILD",&widget_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
-
-    widget = widget_handle.ptr;
-    widget->frames.data[0].draw_function = 1;
-
-    bbWidgetSprite_ref sprite_ref;
-    flag = bbWidgetSprite_getRef(sprites,&sprite_ref,"CHERRY_SPRITE");
-    bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
-    widget->frames.data[0].widget_sprite = sprite_ref;
-    */
-    bbLua_dostring(gui_app.lua.L,"gui.setSprite('CHILD','CHERRY_SPRITE')");
+    bbLua_doFile(gui_app.lua.L, "lua_scripts/loadFromScript.lua");
 
 
     bbWidgets_list(&gui_app,NULL);
@@ -137,7 +67,6 @@ int main(void) {
 
 
         bbWindows_draw(&gui_app);
-        //bbWindows_display(&gui_app);
 
     }
 

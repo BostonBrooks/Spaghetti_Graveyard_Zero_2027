@@ -589,13 +589,13 @@ add_executable(Test_DynamicArray
 add_executable(Test_loadFromScript
         games/test_game/maps/combined_tests/Test_loadFromScript.c
 )
-target_link_libraries(Test_bbLuaGraphics PRIVATE
+target_link_libraries(Test_loadFromScript PRIVATE
         bbEngine
         Test_Game
         ${LUA_LIBRARIES}
         OpenGL::GL
 )
-set_target_properties(Test_bbLuaGraphics PROPERTIES
+set_target_properties(Test_loadFromScript PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
 )
