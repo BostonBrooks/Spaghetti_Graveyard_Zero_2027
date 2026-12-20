@@ -9,7 +9,7 @@
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
 
-typedef struct {
+typedef struct bbGraphics_app{
 
     //This is the heap that stores texture data
     bbTextureHeap* heap;

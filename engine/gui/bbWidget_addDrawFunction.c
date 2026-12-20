@@ -7,11 +7,15 @@ bbFlag bbWidget_addDrawFunction_sprite(
     bbWidget* widget,
     bbWidgetSprite_ref sprite_ref) {
 
-    U32 drawfunction_index;
-    bbDrawFunctions_lookup(draw_functions,"SPRITE",&drawfunction_index);
+    //U32 drawfunction_index;
+    //bbDrawFunctions_lookup(draw_functions,"SPRITE",&drawfunction_index);
 
-    widget->frames[0].draw_function = drawfunction_index;
-    widget->frames[0].widget_sprite = sprite_ref;
+    bbFrame frame;
+    bbHack("Drawfunction is hard coded");
+    frame.draw_function = 1;
+    frame.widget_sprite = sprite_ref;
+
+    bbArray_push(&widget->frames,frame);
 
     return bbSuccess;
 

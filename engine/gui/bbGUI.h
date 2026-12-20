@@ -9,12 +9,14 @@
 #include "engine/gui/bbWidgets.h"
 
 typedef struct bbWindow bbWindow;
+typedef struct bbGraphics_app bbGraphics_app;
 
 typedef struct bbGUI_app {
     bbWindow* windows;
     bbWidgets widgets;
     bbLuaGui lua;
     bbDrawFunctions draw_functions;
+    bbGraphics_app* graphics_app;
 } bbGUI_app;
 
 bbFlag bbGUI_init(bbGUI_app* gui);

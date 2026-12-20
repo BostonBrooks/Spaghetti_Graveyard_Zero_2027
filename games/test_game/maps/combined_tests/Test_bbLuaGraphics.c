@@ -33,6 +33,7 @@ int main(void) {
 
     bbGraphics_app graphics_app;
 
+    gui_app.graphics_app = &graphics_app;
     bbLuaGraphics_register(&graphics_app, gui_app.lua.L);
 
 
@@ -82,7 +83,7 @@ int main(void) {
 
     /////////////////////////////////////////////
     printf("setting drawfunction\n");
-
+/*
     bbWidget* widget;
     bbHandle widget_handle;
     bbFlag flag = bbDictionary_lookup(gui_app.widgets.dict, "CHILD",&widget_handle,NULL);
@@ -95,6 +96,8 @@ int main(void) {
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,"CHERRY_SPRITE");
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
     widget->frames.data[0].widget_sprite = sprite_ref;
+    */
+    bbLua_dostring(gui_app.lua.L,"gui.setSprite('CHILD','CHERRY_SPRITE')");
 
     bbWindows_draw(&gui_app);
     while (1) {
