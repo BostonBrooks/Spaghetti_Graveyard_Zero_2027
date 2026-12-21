@@ -109,13 +109,17 @@ bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
 
 
 
-    // bbHack("We only use one texture unit and array layer");
-    // glUseProgram(batched_renderer->program);
-    // glBindTextureUnit(0, draw_cl.batched_rendering->draw_buffer_array.data[0].texture_array);
-    // glUniform1i(batched_renderer->layer_location, draw_cl.batched_rendering->draw_buffer_array.data[0].array_layer);
-    // glBindVertexArray(batched_renderer->vao);
-    // glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+     bbHack("We only use one texture unit and array layer");
+     glUseProgram(batched_renderer->program);
+     glBindTextureUnit(0, draw_cl.batched_rendering->draw_buffer_array.data[0].texture_array);
+     glUniform1i(batched_renderer->layer_location, draw_cl.batched_rendering->draw_buffer_array.data[0].array_layer);
+     glBindVertexArray(batched_renderer->vao);
+     glDrawArrays(
+         GL_TRIANGLES,
+         0,
+         6 * batched_rendering->render_batch_array.length);
 
+    bbDebug("batched_rendering->render_batch_array.length = %d\n", batched_rendering->render_batch_array.length);
 
     sfRenderWindow_display(window->window);
 }

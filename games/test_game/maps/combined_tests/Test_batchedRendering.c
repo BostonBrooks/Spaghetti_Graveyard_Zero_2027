@@ -41,15 +41,15 @@ int main(void) {
 
     bbWidgets_list(&gui_app,NULL);
     bbWindows_draw(&gui_app);
-    //while (1) {
 
 
     bbProfiling_stopClock(load_time);
     bbProfiling_newCounter(sprites_drawn);
     bbProfiling_newClock(draw_time);
     bbProfiling_newClock(render_time);
-    for (U32 i = 0; i < 10; i++){
-        bbProfiling_accumulateCounter(sprites_drawn, 100000);
+    for (U32 i = 0; i < 100; i++){
+    //while (1) {
+        bbProfiling_accumulateCounter(sprites_drawn, 10000);
         for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
 
             if (gui_app.windows[i].window == NULL) continue;

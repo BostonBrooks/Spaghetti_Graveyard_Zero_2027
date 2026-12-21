@@ -13,6 +13,9 @@ function load_widgets()
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
     gui.setColor('CHILD',Color.Cyan)
+    --gui.newEmpty('CHILD2')
+    --gui.setParent('CHILD2', 'ROOT')
+    --gui.setColor('CHILD2',Color.Cyan)
     --gui.newEmpty('NEPHEW')
     --gui.setColor('NEPHEW',Color.Blue)
     --gui.windowSetRoot("Secondary", "NEPHEW")
@@ -29,6 +32,7 @@ function resize_widgets2(window, width, height)
     if window == 0 then
         gui.setRect('ROOT', 0, 0, w, h)
         gui.setRect('CHILD', w/4, h/4, w/2, h/2)
+        --gui.setRect('CHILD2', 0, 0, w/2, h/2)
     elseif window == 1 then
         gui.setRect('NEPHEW', 0, 0, w, h)
         gui.setRect('GREG', w/4, h/4, w/2, h/2)
@@ -62,7 +66,8 @@ resize_widgets2(0, 720, 480)
 
 -- gui.addSprite('CHILD','default','CHERRY_SPRITE')
 
-for i = 1, 1 do
+for i = 1, 10000 do
 gui.addBatched('CHILD','default','CHERRY_SPRITE')
+--gui.addBatched('CHILD2','default','CHERRY_SPRITE')
 end
 

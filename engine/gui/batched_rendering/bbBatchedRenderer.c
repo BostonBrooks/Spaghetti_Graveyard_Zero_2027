@@ -103,7 +103,7 @@ bbFlag bbBatchedRenderer_init(bbBatchedRenderer *renderer) {
 
     glNamedBufferStorage(
         renderer->vbo,
-        4 * 4 * sizeof(GLfloat),
+        200000 * 6 * 4 * sizeof(GLfloat),
         NULL,
         GL_DYNAMIC_STORAGE_BIT
     );
@@ -152,21 +152,21 @@ bbFlag test_render_func(
         draw_buffer_element->x0, draw_buffer_element->y0, draw_buffer_element->u0, draw_buffer_element->v0,
         draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
         draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
+        draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
+        draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
         draw_buffer_element->x1, draw_buffer_element->y1, draw_buffer_element->u1, draw_buffer_element->v1
     };
+
+    bbAssert(batched_rendering->render_batch_array.length < 200000);
+
     glNamedBufferSubData(
          batched_renderer->vbo,
-     0,
+     sizeof(vertices)* batched_rendering->render_batch_array.length++,
     sizeof(vertices),
         vertices
     );
 
-    glUseProgram(batched_renderer->program);
 
-    glBindTextureUnit(0, draw_buffer_element->texture_array);
 
-    glUniform1i(batched_renderer->layer_location, draw_buffer_element->array_layer);
-    glBindVertexArray(batched_renderer->vao);
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     return bbSuccess;
 }
