@@ -69,7 +69,8 @@ bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, const char* key)
     bbFrame new_frame;
     new_frame.draw_function = 0;
 
-    bbArray_push(&new_widget->frames,new_frame);
+    bbHack("Move this into its own lua function");
+    //bbArray_push(&new_widget->frames,new_frame);
 
     // new_widget->frames = calloc(8, sizeof(bbFrame));
     // new_widget->frame_capacity = 8;

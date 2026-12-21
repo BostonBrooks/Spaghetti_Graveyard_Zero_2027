@@ -601,3 +601,27 @@ set_target_properties(Test_loadFromScript PROPERTIES
 )
 
 
+
+
+###################################################
+
+
+add_executable(Test_bbProfiling
+        games/test_game/maps/stand_alone_tests/Test_bbProfiling.c
+)
+
+###################################################
+
+add_executable(Test_manySprites
+        games/test_game/maps/combined_tests/Test_manySprites.c
+)
+target_link_libraries(Test_manySprites PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_manySprites PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)

@@ -2,6 +2,7 @@
 #ifndef BB_INTTYPES_H
 #define BB_INTTYPES_H
 
+#include "inttypes.h"
 #include <stdint.h>
 #include <limits.h>
 
