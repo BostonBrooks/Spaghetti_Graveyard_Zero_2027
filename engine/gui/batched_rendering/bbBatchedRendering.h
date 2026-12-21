@@ -1,5 +1,6 @@
 #ifndef BB_RENDER_BATCH_H
 #define BB_RENDER_BATCH_H
+#include "bbBatchedRenderer.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 #include "engine/common/bbDynamicArray.h"
 
@@ -19,6 +20,12 @@ typedef struct {
 } bbRenderBatch_element;
 
 
+typedef struct bbRendering_cl {
+    bbDrawFunction_cl* draw_cl;
+    bbBatchedRendering *batched_rendering;
+    bbBatchedRenderer *batched_renderer;
+} bb_rendering_cl;
+
 typedef bbDynamicArray(bbDrawBuffer_element) bbDrawBuffer_Array;
 typedef bbDynamicArray(bbRenderBatch_element) bbRenderBatch_Array;
 
@@ -31,6 +38,14 @@ typedef struct bbBatchedRendering {
 bbFlag bbBatchedRendering_init(bbBatchedRendering* batched_rendering);
 
 bbFlag bbDrawFunction_batched(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target);
+
+bbFlag bbBatchedRendering_render(bbBatchedRendering* batched_rendering,
+                                 bbBatchedRenderer* batched_renderer,
+                                 bbGUI_app* gui_app, U32 index);
+
+
+bbFlag bbBatchedRendering_clear(bbBatchedRendering* batched_rendering);
+
 
 extern bbBatchedRendering global_batched_rendering;
 #endif

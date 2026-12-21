@@ -104,6 +104,7 @@ add_library(bbEngine STATIC
         engine/graphics/lua/bbLuaGraphics.c
         engine/gui/bbWidget_addDrawFunction.c
         engine/gui/batched_rendering/bbBatchedRendering.c
+        engine/gui/batched_rendering/bbBatchedRenderer.c
 )
 
 # Allow includes relative to the repository root

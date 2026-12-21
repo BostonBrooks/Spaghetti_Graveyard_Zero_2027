@@ -35,7 +35,7 @@ const char *fragmentSource =
 static GLuint program;
 
 
-GLuint compileShader(GLenum type, const char *source) {
+static GLuint compileShader(GLenum type, const char *source) {
     GLuint shader = glCreateShader(type);
 
     glShaderSource(shader, 1, &source, NULL);
@@ -49,14 +49,14 @@ GLuint compileShader(GLenum type, const char *source) {
 
         glGetShaderInfoLog(shader, sizeof(log), NULL, log);
 
-        fprintf(stderr, "Shader compilation failed:\n%s\n", log);
+        bbDebug( "Shader compilation failed:\n%s\n", log);
         exit(EXIT_FAILURE);
     }
 
     return shader;
 }
 
-GLuint createProgram(void) {
+static GLuint createProgram(void) {
     GLuint vertex = compileShader(
         GL_VERTEX_SHADER, vertexSource);
 
@@ -78,7 +78,7 @@ GLuint createProgram(void) {
 
         glGetProgramInfoLog(program, sizeof(log), NULL, log);
 
-        fprintf(stderr, "Program linking failed:\n%s\n", log);
+        bbDebug( "Program linking failed:\n%s\n", log);
         exit(EXIT_FAILURE);
     }
 

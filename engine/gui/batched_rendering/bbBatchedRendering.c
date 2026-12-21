@@ -64,7 +64,57 @@ bbFlag bbDrawFunction_batched(
 
     bbTry(bbArray_push(&batched_rendering->draw_buffer_array,draw_buffer_element));
 
-    bbDebug("draw call batched\n");
+    //bbDebug("draw call batched\n");
     return bbSuccess;
 
+}
+
+
+
+bbFlag test_render_func(
+    bbDrawBuffer_element* draw_buffer_element,
+    bb_rendering_cl* draw_cl);
+
+bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
+                                 bbBatchedRenderer *batched_renderer,
+                                 bbGUI_app* gui_app, U32 index) {
+    bbWindow *window = &gui_app->windows[index];
+
+    bbDrawFunction_cl draw_cl;
+
+    draw_cl.window = window->window;
+    draw_cl.widgets = &gui_app->widgets;
+    draw_cl.gui_app = gui_app;
+    draw_cl.window_height = window->height;
+    draw_cl.window_width = window->width;
+
+    bbHack("Where does global_batched_rendering belong?\n");
+    draw_cl.batched_rendering = &global_batched_rendering;
+
+    bb_rendering_cl rendering_cl;
+    rendering_cl.draw_cl = &draw_cl;
+    rendering_cl.batched_rendering = batched_rendering;
+    rendering_cl.batched_renderer = batched_renderer;
+
+    sfRenderWindow_setActive(window->window, sfTrue);
+
+    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+//Iterate through draw_buffer_array and draw to screen
+    bbArray_forEach(&draw_cl.batched_rendering->draw_buffer_array, test_render_func, &rendering_cl);
+
+    sfRenderWindow_display(window->window);
+
+}
+
+
+bbFlag bbBatchedRendering_clear(bbBatchedRendering* batched_rendering) {
+    batched_rendering->draw_buffer_array.length = 0;
+    batched_rendering->render_batch_array.length = 0;
+
+    return bbSuccess;
 }

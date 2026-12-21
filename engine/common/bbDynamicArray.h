@@ -96,7 +96,7 @@ bbFlag bbArray_expand_impl(
         for(U32 bb_forEach_index_ = 0; \
             bb_forEach_index_ < bb_forEach_array_->length; \
             bb_forEach_index_++) { \
-                function(bb_forEach_array_->data[bb_forEach_index_], bb_forEach_context_; \
+                function(&bb_forEach_array_->data[bb_forEach_index_], bb_forEach_context_); \
         }\
     } while(0)\
 
