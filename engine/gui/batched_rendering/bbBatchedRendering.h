@@ -11,13 +11,17 @@ typedef struct {
     U32 array_layer;
 } bbDrawBuffer_element;
 
+// typedef struct {
+//     float x0, y0, x1, y1;
+//     float u0, v0, u1, v1;
+//     GLuint texture_array_binding;
+//     U32 array_layer;
+// } bbRenderBatch_element;
 
 typedef struct {
-    float x0, y0, x1, y1;
-    float u0, v0, u1, v1;
-    GLuint texture_array_binding;
-    U32 array_layer;
+    float vertices[24];
 } bbRenderBatch_element;
+
 
 
 typedef struct bbRendering_cl {

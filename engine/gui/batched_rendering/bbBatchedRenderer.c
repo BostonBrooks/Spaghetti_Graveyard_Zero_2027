@@ -156,15 +156,14 @@ bbFlag test_render_func(
         draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
         draw_buffer_element->x1, draw_buffer_element->y1, draw_buffer_element->u1, draw_buffer_element->v1
     };
+    bbRenderBatch_element batch_element;
+
+    memcpy(&batch_element,vertices,sizeof(bbRenderBatch_element));
+    bbArray_push(&batched_rendering->render_batch_array, batch_element);
 
     bbAssert(batched_rendering->render_batch_array.length < 200000);
 
-    glNamedBufferSubData(
-         batched_renderer->vbo,
-     sizeof(vertices)* batched_rendering->render_batch_array.length++,
-    sizeof(vertices),
-        vertices
-    );
+
 
 
 

@@ -107,6 +107,12 @@ bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
 //Iterate through draw_buffer_array and draw to screen
     bbArray_forEach(&draw_cl.batched_rendering->draw_buffer_array, test_render_func, &rendering_cl);
 
+    glNamedBufferSubData(
+     batched_renderer->vbo,
+ 0,
+sizeof(bbRenderBatch_element)* batched_rendering->render_batch_array.length,
+batched_rendering->render_batch_array.data
+);
 
 
      bbHack("We only use one texture unit and array layer");
