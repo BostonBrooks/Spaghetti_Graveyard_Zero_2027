@@ -28,7 +28,9 @@ typedef struct bbBatchedRendering {
     bbRenderBatch_Array render_batch_array;
 } bbBatchedRendering;
 
+bbFlag bbBatchedRendering_init(bbBatchedRendering* batched_rendering);
+
 bbFlag bbDrawFunction_batched(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target);
 
-
+extern bbBatchedRendering global_batched_rendering;
 #endif

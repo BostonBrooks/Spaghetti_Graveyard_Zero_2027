@@ -103,6 +103,7 @@ add_library(bbEngine STATIC
         engine/graphics/bbGraphics.c
         engine/graphics/lua/bbLuaGraphics.c
         engine/gui/bbWidget_addDrawFunction.c
+        engine/gui/batched_rendering/bbBatchedRendering.c
 )
 
 # Allow includes relative to the repository root
@@ -622,6 +623,22 @@ target_link_libraries(Test_manySprites PRIVATE
         OpenGL::GL
 )
 set_target_properties(Test_manySprites PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)
+
+###################################################
+
+add_executable(Test_batchedRendering
+        games/test_game/maps/combined_tests/Test_batchedRendering.c
+)
+target_link_libraries(Test_batchedRendering PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_batchedRendering PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
 )

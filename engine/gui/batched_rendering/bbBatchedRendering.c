@@ -7,6 +7,12 @@
 #include "engine/gui/bbScreenCoords.h"
 #include "engine/gui/batched_rendering/bbBatchedRendering.h"
 
+
+bbFlag bbBatchedRendering_init(bbBatchedRendering* batched_rendering) {
+    bbArray_init(&batched_rendering->draw_buffer_array);
+    bbArray_init(&batched_rendering->render_batch_array);
+}
+
 bbFlag bbDrawFunction_batched(
     bbWidget *widget,
     bbFrame *frame,
@@ -58,6 +64,7 @@ bbFlag bbDrawFunction_batched(
 
     bbTry(bbArray_push(&batched_rendering->draw_buffer_array,draw_buffer_element));
 
+    bbDebug("draw call batched\n");
     return bbSuccess;
 
 }

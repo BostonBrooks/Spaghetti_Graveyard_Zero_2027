@@ -178,6 +178,43 @@ static int bbLuaGui_addSprite(lua_State* L)
     return 0;
 }
 
+
+static int bbLuaGui_addBatched(lua_State* L)
+{
+    bbLuaGui* luaGui =
+        lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app = luaGui->gui;
+
+
+    const char* widget_key = luaL_checkstring(L, 1);
+    const char* widget_sprites_key = luaL_checkstring(L, 2);
+    const char* sprite_key = luaL_checkstring(L, 3);
+
+    bbHandle widget_handle;
+    bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
+    bbWidget *widget = widget_handle.ptr;
+
+    bbWidgetSprites* sprites;
+    bbAssert(!bbGraphics_getWidgetSprites(
+        gui_app->graphics_app,
+        &sprites,
+        NULL,
+        widget_sprites_key));
+
+    bbWidgetSprite_ref sprite_ref;
+    bbHack("gui_app->graphics_app->widget_sprites[0] is hard coded\n");
+    flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
+    bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
+
+    bbWidget_addDrawFunction_batched(
+        &luaGui->gui->draw_functions,
+        widget,
+        sprite_ref);
+
+    return 0;
+}
+
 static const luaL_Reg guiFunctions[] =
 {
     {"newEmpty", bbLuaGui_newEmpty},
@@ -188,6 +225,7 @@ static const luaL_Reg guiFunctions[] =
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addSprite", bbLuaGui_addSprite},
+    {"addBatched", bbLuaGui_addBatched},
     {NULL, NULL}
 };
 

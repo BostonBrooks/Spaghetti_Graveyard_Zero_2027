@@ -2,6 +2,7 @@
 #include "engine/gui/bbDrawFunction_unbatched.h"
 #include <stdlib.h>
 
+#include "batched_rendering/bbBatchedRendering.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 
@@ -44,7 +45,11 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     drawfunction_handle = (bbHandle){.u64 = 1};
     flag = bbDictionary_add(dict,"UNBATCHED",drawfunction_handle,NULL);
 
-    draw_functions->used_functions = 2;
+    draw_functions->functions[2] = bbDrawFunction_batched;
+    drawfunction_handle = (bbHandle){.u64 = 2};
+    flag = bbDictionary_add(dict,"BATCHED",drawfunction_handle,NULL);
+
+    draw_functions->used_functions = 3;
 
     bbAssert(flag == bbSuccess, "bbDictionary_add failed\n");
     return bbSuccess;
