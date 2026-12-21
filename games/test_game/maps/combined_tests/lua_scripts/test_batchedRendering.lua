@@ -62,7 +62,7 @@ resize_widgets2(0, 720, 480)
 
 -- gui.addSprite('CHILD','default','CHERRY_SPRITE')
 
-for i = 1, 100000 do
+for i = 1, 1 do
 gui.addBatched('CHILD','default','CHERRY_SPRITE')
 end
 
