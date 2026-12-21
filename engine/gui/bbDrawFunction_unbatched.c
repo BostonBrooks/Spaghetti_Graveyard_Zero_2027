@@ -95,7 +95,7 @@ typedef struct {
     GLint layer_location;
 } bbSpriteRenderer;
 
-bbFlag bbDrawFunction_sprite(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target) {
+bbFlag bbDrawFunction_unbatched(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target) {
     static I32 initialised = 0;
     static bbSpriteRenderer renderer;
     bbFlag flag;

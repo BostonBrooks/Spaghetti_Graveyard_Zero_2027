@@ -94,7 +94,7 @@ add_library(bbEngine STATIC
         engine/actions/bbAction_serialise.c
         engine/serialisation/bbFile.c
         engine/gui/bbDrawFunctions.c
-        engine/gui/bbDrawFunction_sprite.c
+        engine/gui/bbDrawFunction_unbatched.c
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
         engine/graphics/texture_heap/bbTextureHeap.c

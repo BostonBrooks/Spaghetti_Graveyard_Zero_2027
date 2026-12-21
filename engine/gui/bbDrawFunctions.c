@@ -1,5 +1,5 @@
 #include "engine/gui/bbDrawFunctions.h"
-#include "engine/gui/bbDrawFunction_sprite.h"
+#include "engine/gui/bbDrawFunction_unbatched.h"
 #include <stdlib.h>
 
 #include "engine/common/bbDiagnostics.h"
@@ -40,9 +40,9 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     flag = bbDictionary_add(dict,"TEST",drawfunction_handle,NULL);
 
 
-    draw_functions->functions[1] = bbDrawFunction_sprite;
+    draw_functions->functions[1] = bbDrawFunction_unbatched;
     drawfunction_handle = (bbHandle){.u64 = 1};
-    flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"UNBATCHED",drawfunction_handle,NULL);
 
     draw_functions->used_functions = 2;
 

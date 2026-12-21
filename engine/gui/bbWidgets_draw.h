@@ -4,11 +4,13 @@
 
 
 typedef struct bbGUI_app bbGUI_app;
+typedef struct bbBatchedRendering bbBatchedRendering;
 
 typedef struct bbWidgets_draw_cl {
     bbGUI_app* gui_app;
     bbWidgets* widgets;
     sfRenderWindow* window;
+    bbBatchedRendering* batched_rendering;
     U32 window_height;
     U32 window_width;
 } bbDrawFunction_cl ;

@@ -88,6 +88,21 @@ bbFlag bbArray_expand_impl(
     bb_flag_; \
 })
 
+
+#define bbArray_forEach(array, function, context) \
+    do {\
+        __auto_type bb_forEach_array_ = (array); \
+        __auto_type bb_forEach_context_ = (context); \
+        for(U32 bb_forEach_index_ = 0; \
+            bb_forEach_index_ < bb_forEach_array_->length; \
+            bb_forEach_index_++) { \
+                function(bb_forEach_array_->data[bb_forEach_index_], bb_forEach_context_; \
+        }\
+    } while(0)\
+
+#define bbArray_resetLength(array) \
+    (array)->length = 0
+
 #endif //BB_DYNAMIC_ARRAY
 
 #if defined(BB_DYNAMIC_ARRAY_IMPLEMENTATION) && \

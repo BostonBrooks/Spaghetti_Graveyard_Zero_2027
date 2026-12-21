@@ -8,7 +8,7 @@ bbFlag bbWidget_addDrawFunction_sprite(
     bbWidgetSprite_ref sprite_ref) {
 
     //U32 drawfunction_index;
-    //bbDrawFunctions_lookup(draw_functions,"SPRITE",&drawfunction_index);
+    //bbDrawFunctions_lookup(draw_functions,"UNBATCHED",&drawfunction_index);
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded");
