@@ -6,7 +6,7 @@
 typedef struct bbGUI_app bbGUI_app;
 typedef struct bbRenderingBuffers bbRenderingBuffers;
 
-typedef struct bbWidgets_draw_cl {
+typedef struct bbDrawFunction_cl {
     bbGUI_app* gui_app;
     bbWidgets* widgets;
     sfRenderWindow* window;

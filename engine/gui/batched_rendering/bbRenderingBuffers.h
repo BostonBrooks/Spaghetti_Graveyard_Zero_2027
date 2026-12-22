@@ -23,13 +23,6 @@ typedef struct {
 } bbVertexBuffer_element;
 
 
-
-typedef struct bbRendering_cl {
-    bbDrawFunction_cl* draw_cl;
-    bbRenderingBuffers *rendering_buffers;
-    bbRenderingEnvironment *rendering_environment;
-} bb_rendering_cl;
-
 typedef bbDynamicArray(bbDrawBuffer_element) bbDrawBuffer_Array;
 typedef bbDynamicArray(bbVertexBuffer_element) bbVertexBuffer_Array;
 
@@ -39,9 +32,18 @@ typedef struct bbRenderingBuffers {
     bbVertexBuffer_Array vertex_buffer_array;
 } bbRenderingBuffers;
 
+typedef struct bbDrawFunction_cl bbDrawFunction_cl;
+
+typedef struct bbRendering_cl {
+    bbDrawFunction_cl* draw_cl;
+    bbRenderingBuffers *rendering_buffers;
+    bbRenderingEnvironment *rendering_environment;
+} bb_rendering_cl;
+
+
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers);
 
-bbFlag bbDrawFunction_batched(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target);
+typedef struct bbGUI_app bbGUI_app;
 
 bbFlag bbRenderingBuffers_render(bbRenderingBuffers* rendering_buffers,
                                  bbRenderingEnvironment* rendering_environment,
@@ -51,5 +53,5 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers* rendering_buffers,
 bbFlag bbRenderingBuffers_clear(bbRenderingBuffers* rendering_buffers);
 
 
-extern bbRenderingBuffers global_rendering_buffer;
+//extern bbRenderingBuffers global_rendering_buffer;
 #endif

@@ -94,7 +94,7 @@ add_library(bbEngine STATIC
         engine/actions/bbAction_serialise.c
         engine/serialisation/bbFile.c
         engine/gui/bbDrawFunctions.c
-        engine/gui/bbDrawFunction_unbatched.c
+        engine/gui/draw_functions/bbDrawFunction_unbatched.c
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
         engine/graphics/texture_heap/bbTextureHeap.c
@@ -105,6 +105,7 @@ add_library(bbEngine STATIC
         engine/gui/bbWidget_addDrawFunction.c
         engine/gui/batched_rendering/bbRenderingBuffers.c
         engine/gui/batched_rendering/bbRenderingEnvironment.c
+        engine/gui/draw_functions/bbDrawFunction_batched.c
 )
 
 # Allow includes relative to the repository root

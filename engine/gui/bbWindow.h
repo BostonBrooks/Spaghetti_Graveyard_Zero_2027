@@ -5,6 +5,7 @@
 #define BB_MAX_WINDOWS 4
 #include "engine/dependencies/CSFML.h"
 
+#include "batched_rendering/bbRenderingBuffers.h"
 #include "bbGUI.h"
 #include "bbWidgets.h"
 #include "engine/common/bbFlag.h"
@@ -21,6 +22,7 @@ typedef struct bbWindow
     U32 height;
     U32 width;
     bbTree widget_tree;
+    bbRenderingBuffers rendering_buffers;
 } bbWindow;
 
 

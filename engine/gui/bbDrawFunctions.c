@@ -1,10 +1,11 @@
 #include "engine/gui/bbDrawFunctions.h"
-#include "engine/gui/bbDrawFunction_unbatched.h"
+#include "draw_functions/bbDrawFunction_unbatched.h"
 #include <stdlib.h>
 
 #include "batched_rendering/bbRenderingBuffers.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/gui/draw_functions/bbDrawFunction_batched.h"
 
 bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
 

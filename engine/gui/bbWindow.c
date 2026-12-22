@@ -54,6 +54,8 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
+    bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
+
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
     gui_app->windows[index].window = window;
     gui_app->windows[index].width = width;
@@ -78,7 +80,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
     draw_cl.window_width = window->width;
 
     bbHack("Where does global_batched_rendering belong?\n");
-    draw_cl.rendering_buffers = &global_rendering_buffer;
+    draw_cl.rendering_buffers = &window->rendering_buffers;
 
     return bbWidgets_draw(
         gui_app,
