@@ -9,6 +9,7 @@
 #include <CSFML/Network.h>
 
 #define sfTrue true
+#define sfFalse false
 #endif
 
 #ifndef BB_CSFML3
