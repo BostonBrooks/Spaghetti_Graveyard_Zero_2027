@@ -5,12 +5,12 @@
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbScreenCoords.h"
-#include "engine/gui/batched_rendering/bbBatchedRendering.h"
+#include "engine/gui/batched_rendering/bbRenderingBuffers.h"
 
 
-bbFlag bbBatchedRendering_init(bbBatchedRendering* batched_rendering) {
-    bbArray_init(&batched_rendering->draw_buffer_array);
-    bbArray_init(&batched_rendering->render_batch_array);
+bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {
+    bbArray_init(&rendering_buffers->draw_buffer_array);
+    bbArray_init(&rendering_buffers->vertex_buffer_array);
 }
 
 bbFlag bbDrawFunction_batched(
@@ -20,7 +20,7 @@ bbFlag bbDrawFunction_batched(
 
 {
     bbGUI_app *app = target->gui_app;
-    bbBatchedRendering* batched_rendering = target->batched_rendering;
+    bbRenderingBuffers* batched_rendering = target->rendering_buffers;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbWidgetSprite_getRect(&frame->widget_sprite, &texture_rect);
@@ -75,10 +75,10 @@ bbFlag test_render_func(
     bbDrawBuffer_element* draw_buffer_element,
     bb_rendering_cl* draw_cl);
 
-bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
-                                 bbBatchedRenderer *batched_renderer,
-                                 bbGUI_app* gui_app, U32 index) {
-    bbWindow *window = &gui_app->windows[index];
+bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
+                                 bbRenderingEnvironment *rendering_environment,
+                                 bbGUI_app* gui_app, U32 window_index) {
+    bbWindow *window = &gui_app->windows[window_index];
 
     bbDrawFunction_cl draw_cl;
 
@@ -89,12 +89,12 @@ bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
     draw_cl.window_width = window->width;
 
     bbHack("Where does global_batched_rendering belong?\n");
-    draw_cl.batched_rendering = &global_batched_rendering;
+    draw_cl.rendering_buffers = rendering_buffers;
 
     bb_rendering_cl rendering_cl;
     rendering_cl.draw_cl = &draw_cl;
-    rendering_cl.batched_rendering = batched_rendering;
-    rendering_cl.batched_renderer = batched_renderer;
+    rendering_cl.rendering_buffers = rendering_buffers;
+    rendering_cl.rendering_environment = rendering_environment;
 
     sfRenderWindow_setActive(window->window, sfTrue);
 
@@ -105,37 +105,37 @@ bbFlag bbBatchedRendering_render(bbBatchedRendering *batched_rendering,
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 //Iterate through draw_buffer_array and draw to screen
-    bbArray_forEach(&draw_cl.batched_rendering->draw_buffer_array, test_render_func, &rendering_cl);
+    bbArray_forEach(&draw_cl.rendering_buffers->draw_buffer_array, test_render_func, &rendering_cl);
 
-    if (batched_rendering->render_batch_array.length > 0) {
+    if (rendering_buffers->vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
-         batched_renderer->vbo,
+         rendering_environment->vbo,
      0,
-    sizeof(bbRenderBatch_element)* batched_rendering->render_batch_array.length,
-    batched_rendering->render_batch_array.data
+    sizeof(bbVertexBuffer_element)* rendering_buffers->vertex_buffer_array.length,
+    rendering_buffers->vertex_buffer_array.data
     );
 
 
         bbHack("We only use one texture unit and array layer");
-        glUseProgram(batched_renderer->program);
-        glBindTextureUnit(0, draw_cl.batched_rendering->draw_buffer_array.data[0].texture_array);
-        glUniform1i(batched_renderer->layer_location, draw_cl.batched_rendering->draw_buffer_array.data[0].array_layer);
-        glBindVertexArray(batched_renderer->vao);
+        glUseProgram(rendering_environment->program);
+        glBindTextureUnit(0, draw_cl.rendering_buffers->draw_buffer_array.data[0].texture_array);
+        glUniform1i(rendering_environment->layer_location, draw_cl.rendering_buffers->draw_buffer_array.data[0].array_layer);
+        glBindVertexArray(rendering_environment->vao);
         glDrawArrays(
             GL_TRIANGLES,
             0,
-            6 * batched_rendering->render_batch_array.length);
+            6 * rendering_buffers->vertex_buffer_array.length);
 
-        bbDebug("batched_rendering->render_batch_array.length = %d\n", batched_rendering->render_batch_array.length);
+        bbDebug("batched_rendering->render_batch_array.length = %d\n", rendering_buffers->vertex_buffer_array.length);
 
         sfRenderWindow_display(window->window);
     }
 }
 
 
-bbFlag bbBatchedRendering_clear(bbBatchedRendering* batched_rendering) {
-    batched_rendering->draw_buffer_array.length = 0;
-    batched_rendering->render_batch_array.length = 0;
+bbFlag bbRenderingBuffers_clear(bbRenderingBuffers* rendering_buffers) {
+    rendering_buffers->draw_buffer_array.length = 0;
+    rendering_buffers->vertex_buffer_array.length = 0;
 
     return bbSuccess;
 }

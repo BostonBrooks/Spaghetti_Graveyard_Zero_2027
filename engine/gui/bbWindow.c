@@ -4,7 +4,7 @@
 
 #include "engine/gui/bbGUI.h"
 #include "bbGUI.h"
-#include "batched_rendering/bbBatchedRendering.h"
+#include "batched_rendering/bbRenderingBuffers.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbString.h"
@@ -78,7 +78,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
     draw_cl.window_width = window->width;
 
     bbHack("Where does global_batched_rendering belong?\n");
-    draw_cl.batched_rendering = &global_batched_rendering;
+    draw_cl.rendering_buffers = &global_rendering_buffer;
 
     return bbWidgets_draw(
         gui_app,

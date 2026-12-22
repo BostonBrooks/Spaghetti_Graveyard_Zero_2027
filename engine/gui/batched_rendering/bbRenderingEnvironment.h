@@ -13,10 +13,10 @@ typedef struct {
     GLuint vbo;
     GLuint program;
     GLint layer_location;
-} bbBatchedRenderer;
+} bbRenderingEnvironment;
 
 
-bbFlag bbBatchedRenderer_init(bbBatchedRenderer *renderer);
+bbFlag bbRenderingEnvironment_init(bbRenderingEnvironment *rendering_environment);
 
 
 

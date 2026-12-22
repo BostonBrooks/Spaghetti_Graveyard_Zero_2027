@@ -1,11 +1,11 @@
-#include "bbBatchedRendering.h"
+#include "bbRenderingBuffers.h"
 #include "engine/gui/bbGUI.h"
 #include "engine/gui/bbScreenCoords.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
-#include "engine/gui/batched_rendering/bbBatchedRenderer.h"
+#include "engine/gui/batched_rendering/bbRenderingEnvironment.h"
 
 
 static const char *renderer_vertexSource =
@@ -93,47 +93,47 @@ GLuint createProgram(void) {
 }
 
 
-bbFlag bbBatchedRenderer_init(bbBatchedRenderer *renderer) {
+bbFlag bbRenderingEnvironment_init(bbRenderingEnvironment *rendering_environment) {
 
-    renderer->program = createProgram();
-    renderer->layer_location = glGetUniformLocation(renderer->program, "layer");
+    rendering_environment->program = createProgram();
+    rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
 
-    glCreateVertexArrays(1, &renderer->vao);
-    glCreateBuffers(1, &renderer->vbo);
+    glCreateVertexArrays(1, &rendering_environment->vao);
+    glCreateBuffers(1, &rendering_environment->vbo);
 
     glNamedBufferStorage(
-        renderer->vbo,
+        rendering_environment->vbo,
         200000 * 6 * 4 * sizeof(GLfloat),
         NULL,
         GL_DYNAMIC_STORAGE_BIT
     );
 
     glVertexArrayVertexBuffer(
-        renderer->vao,
+        rendering_environment->vao,
         0, // Binding index
-        renderer->vbo,
+        rendering_environment->vbo,
         0, // Offset
         4 * sizeof(GLfloat) // Stride
     );
 
     // Position
-    glEnableVertexArrayAttrib(renderer->vao, 0);
+    glEnableVertexArrayAttrib(rendering_environment->vao, 0);
 
     glVertexArrayAttribFormat(
-        renderer->vao, 0, 2,
+        rendering_environment->vao, 0, 2,
         GL_FLOAT, GL_FALSE, 0);
 
-    glVertexArrayAttribBinding(renderer->vao, 0, 0);
+    glVertexArrayAttribBinding(rendering_environment->vao, 0, 0);
 
     // Texture coordinates
-    glEnableVertexArrayAttrib(renderer->vao, 1);
+    glEnableVertexArrayAttrib(rendering_environment->vao, 1);
 
     glVertexArrayAttribFormat(
-        renderer->vao, 1, 2,
+        rendering_environment->vao, 1, 2,
         GL_FLOAT, GL_FALSE,
         2 * sizeof(GLfloat));
 
-    glVertexArrayAttribBinding(renderer->vao, 1, 0);
+    glVertexArrayAttribBinding(rendering_environment->vao, 1, 0);
 
     return bbSuccess;
 }
@@ -144,8 +144,8 @@ bbFlag test_render_func(
 
 
     bbDrawFunction_cl* draw_cl = rendering_cl->draw_cl;
-    bbBatchedRendering *batched_rendering = rendering_cl->batched_rendering;
-    bbBatchedRenderer *batched_renderer = rendering_cl->batched_renderer;
+    bbRenderingBuffers *rendering_buffers = rendering_cl->rendering_buffers;
+    bbRenderingEnvironment *rendering_environment = rendering_cl->rendering_environment;
 
     float vertices[] = {
         // Position   // UV
@@ -156,12 +156,12 @@ bbFlag test_render_func(
         draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
         draw_buffer_element->x1, draw_buffer_element->y1, draw_buffer_element->u1, draw_buffer_element->v1
     };
-    bbRenderBatch_element batch_element;
+    bbVertexBuffer_element batch_element;
 
-    memcpy(&batch_element,vertices,sizeof(bbRenderBatch_element));
-    bbArray_push(&batched_rendering->render_batch_array, batch_element);
+    memcpy(&batch_element,vertices,sizeof(bbVertexBuffer_element));
+    bbArray_push(&rendering_buffers->vertex_buffer_array, batch_element);
 
-    bbAssert(batched_rendering->render_batch_array.length < 200000);
+    bbAssert(rendering_buffers->vertex_buffer_array.length < 200000);
 
 
 
