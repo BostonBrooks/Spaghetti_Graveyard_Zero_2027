@@ -68,8 +68,8 @@ int main(void) {
     bbProfiling_newClock(render_time2);
     bbProfiling_newClock(display);
 
-    //for (U32 i = 0; i < 100; i++){
-    while (1) {
+    for (U32 i = 0; i < 100; i++){
+    //while (1) {
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
         for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
 
