@@ -31,8 +31,6 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
     draw_cl.window_width = window->width;
-
-    bbHack("Where does global_batched_rendering belong?\n");
     draw_cl.rendering_buffers = rendering_buffers;
 
     bb_rendering_cl rendering_cl;
@@ -42,8 +40,8 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
 
     sfRenderWindow_setActive(window->window, sfTrue);
 
-    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    //glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    //glClear(GL_COLOR_BUFFER_BIT);
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -72,7 +70,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
 
         bbDebug("batched_rendering->render_batch_array.length = %d\n", rendering_buffers->vertex_buffer_array.length);
 
-        sfRenderWindow_display(window->window);
+        //sfRenderWindow_display(window->window);
     }
 }
 

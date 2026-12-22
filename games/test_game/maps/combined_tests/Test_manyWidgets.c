@@ -16,7 +16,6 @@
 #include "engine/gui/batched_rendering/bbRenderingEnvironment.h"
 
 
-bbRenderingBuffers global_rendering_buffer;
 
 int main(void) {
     debug_off = true;
@@ -25,7 +24,6 @@ int main(void) {
     /////////////////////////////////////////////
     printf("Initialising Lua\n");
 
-    bbRenderingBuffers_init(&global_rendering_buffer);
     bbGUI_app gui_app;
     bbGUI_init(&gui_app);
     bbGraphics_app graphics_app;
@@ -33,11 +31,11 @@ int main(void) {
     bbLuaGraphics_register(&graphics_app, gui_app.lua.L);
 
 
-    //Spawn one widget with 100000 sprites
+    //Spawn 100000 widgets with 1 sprite
     bbLua_doFile(gui_app.lua.L, "lua_scripts/test_manyWidgets.lua");
 
-    bbRenderingEnvironment batched_renderer;
-    bbRenderingEnvironment_init(&batched_renderer);
+    bbRenderingEnvironment rendering_environment;
+    bbRenderingEnvironment_init(&rendering_environment);
 
     bbWidgets_list(&gui_app,NULL);
     bbWindows_draw(&gui_app);
@@ -96,11 +94,11 @@ int main(void) {
         bbProfiling_stopClock(draw_time);
         bbProfiling_startClock(render_time);
 
-        bbRenderingBuffers_render(&global_rendering_buffer,
-                                  &batched_renderer,
+        bbRenderingBuffers_render(&gui_app.windows[0].rendering_buffers,
+                                  &rendering_environment,
                                   &gui_app, 0);
 
-        bbRenderingBuffers_clear(&global_rendering_buffer);
+        bbRenderingBuffers_clear(&gui_app.windows[0].rendering_buffers);
 
 
         bbProfiling_stopClock(render_time);

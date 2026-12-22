@@ -97,7 +97,7 @@ bbFlag bbWidgets_draw(
 
     if (flag == bbFail) return bbFail;
 
-    sfRenderWindow_display(render_target->window);
+    //sfRenderWindow_display(render_target->window);
 
 
     return bbSuccess;

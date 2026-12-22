@@ -11,7 +11,7 @@ bbFlag bbDrawFunction_batched(
 
 {
     bbGUI_app *app = target->gui_app;
-    bbRenderingBuffers* batched_rendering = target->rendering_buffers;
+    bbRenderingBuffers* rendering_buffers = target->rendering_buffers;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbWidgetSprite_getRect(&frame->widget_sprite, &texture_rect);
@@ -53,7 +53,7 @@ bbFlag bbDrawFunction_batched(
     draw_buffer_element.texture_array = texture_rect.texture_array;
     draw_buffer_element.array_layer = texture_rect.array_layer;
 
-    bbTry(bbArray_push(&batched_rendering->draw_buffer_array,draw_buffer_element));
+    bbTry(bbArray_push(&rendering_buffers->draw_buffer_array,draw_buffer_element));
 
     //bbDebug("draw call batched\n");
     return bbSuccess;

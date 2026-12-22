@@ -78,8 +78,6 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
     draw_cl.window_width = window->width;
-
-    bbHack("Where does global_batched_rendering belong?\n");
     draw_cl.rendering_buffers = &window->rendering_buffers;
 
     return bbWidgets_draw(
