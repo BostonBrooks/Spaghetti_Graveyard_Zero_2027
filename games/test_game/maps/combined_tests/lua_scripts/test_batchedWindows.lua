@@ -17,15 +17,7 @@ function load_widgets()
         gui.setParent(w, root)
         gui.setColor(w,Color.Cyan)
         gui.addBatched(w,'default','CHERRY_SPRITE')
-        gui.setRect(w, widget_size*i, 0, 0 , widget_size )
-
-    end
-    for i = 0, 4 do
-        local w = gui.newEmpty('ANON')
-        gui.setParent(w, root)
-        gui.setColor(w,Color.Cyan)
-        gui.addSprite(w,'default','TREE_SPRITE')
-        gui.setRect(w, widget_size*i, widget_size, widget_size , widget_size )
+        gui.setRect(w, widget_size*i, 0, widget_size , widget_size )
 
     end
 
@@ -41,14 +33,6 @@ function load_widgets()
 
     end
 
-    for i = 0, 4 do
-        local w = gui.newEmpty('ANON')
-        gui.setParent(w, root)
-        gui.setColor(w,Color.Cyan)
-        gui.addSprite(w,'default','TREE_SPRITE')
-        gui.setRect(w, widget_size*i, widget_size, widget_size , widget_size )
-
-    end
 
 end
 

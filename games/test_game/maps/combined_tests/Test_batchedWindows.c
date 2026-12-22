@@ -18,7 +18,7 @@
 
 
 int main(void) {
-    debug_off = true;
+    debug_off = false;
     bbProfiling_newClock(load_time);
     bbProfiling_startClock(load_time);
     /////////////////////////////////////////////
@@ -34,21 +34,40 @@ int main(void) {
     //Spawn one widget with 100000 sprites
     bbLua_doFile(gui_app.lua.L, "lua_scripts/test_batchedWindows.lua");
 
-    bbRenderingEnvironment rendering_environment;
-    bbRenderingEnvironment_init(&rendering_environment);
+
+
+
+    bbRenderingEnvironment rendering_environment0, rendering_environment1;
+
+
+
 
     bbWidgets_list(&gui_app,NULL);
-    bbWindows_draw(&gui_app);
+
+    sfBool active = sfRenderWindow_setActive(gui_app.windows[0].window, sfTrue);
+    bbDebug("active = %d\n", active);
+
+
+    bbRenderingEnvironment_init(&rendering_environment0);
     sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[0].window, sfFalse);
     sfRenderWindow_setFramerateLimit(gui_app.windows[0].window,0);
+
+    active = sfRenderWindow_setActive(gui_app.windows[1].window, sfTrue);
+    bbDebug("active = %d\n", active);
+    bbRenderingEnvironment_init(&rendering_environment1);
     sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[1].window, sfFalse);
-    sfRenderWindow_setFramerateLimit(gui_app.windows[1].window,1);
+    sfRenderWindow_setFramerateLimit(gui_app.windows[1].window,0);
+
+
+
 
     bbProfiling_stopClock(load_time);
     bbProfiling_newCounter(sprites_drawn);
     bbProfiling_newClock(draw_time);
     bbProfiling_newClock(render_time);
     bbProfiling_newClock(render_time2);
+    bbProfiling_newClock(display);
+
     //for (U32 i = 0; i < 100; i++){
     while (1) {
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
@@ -97,19 +116,20 @@ int main(void) {
         //bbWindows_display
 
         bbProfiling_startClock(draw_time);
+        bbAssert(glGetError() == GL_NO_ERROR);
 
         bbWindows_draw(&gui_app);
-
+        bbAssert(glGetError() == GL_NO_ERROR);
 
         bbProfiling_stopClock(draw_time);
         bbProfiling_startClock(render_time);
 
         bbRenderingBuffers_render(&gui_app.windows[0].rendering_buffers,
-                                  &rendering_environment,
+                                  &rendering_environment0,
                                   &gui_app, 0);
-
+        bbAssert(glGetError() == GL_NO_ERROR);
         bbRenderingBuffers_clear(&gui_app.windows[0].rendering_buffers);
-
+        bbAssert(glGetError() == GL_NO_ERROR);
 
         bbProfiling_stopClock(render_time);
 
@@ -117,15 +137,21 @@ int main(void) {
         bbProfiling_startClock(render_time2);
 
         bbRenderingBuffers_render(&gui_app.windows[1].rendering_buffers,
-                                  &rendering_environment,
+                                  &rendering_environment1,
                                   &gui_app, 1);
-
+        bbAssert(glGetError() == GL_NO_ERROR);
         bbRenderingBuffers_clear(&gui_app.windows[1].rendering_buffers);
 
-
+        bbAssert(glGetError() == GL_NO_ERROR);
         bbProfiling_stopClock(render_time2);
 
+
+        bbProfiling_startClock(display);
+
         bbWindows_display(&gui_app);
+
+
+        bbProfiling_stopClock(display);
 
     }
 
@@ -133,6 +159,7 @@ int main(void) {
     bbProfiling_printCounter(sprites_drawn);
     bbProfiling_printClock(draw_time);
     bbProfiling_printClock(render_time);
+    bbProfiling_printClock(display);
 
     return 0;
 }

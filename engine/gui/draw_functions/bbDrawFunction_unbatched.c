@@ -96,6 +96,9 @@ typedef struct {
 } bbSpriteRenderer;
 
 bbFlag bbDrawFunction_unbatched(bbWidget *widget, bbFrame *frame, bbDrawFunction_cl *target) {
+
+    bbDebug("unbatched draw_function is retired!\n");
+    /*
     static I32 initialised = 0;
     static bbSpriteRenderer renderer;
     bbFlag flag;
@@ -186,4 +189,5 @@ bbFlag bbDrawFunction_unbatched(bbWidget *widget, bbFrame *frame, bbDrawFunction
     glBindVertexArray(renderer.vao);
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     return bbSuccess;
+    */
 }

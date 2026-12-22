@@ -38,10 +38,10 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     rendering_cl.rendering_buffers = rendering_buffers;
     rendering_cl.rendering_environment = rendering_environment;
 
-    sfRenderWindow_setActive(window->window, sfTrue);
-
-    //glClearColor(0.2f, 0.2f, 0.2f, 1.f);
-    //glClear(GL_COLOR_BUFFER_BIT);
+    sfBool active = sfRenderWindow_setActive(window->window, sfTrue);
+    //bbDebug("active = %d\n", active);
+    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -58,7 +58,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     );
 
 
-        bbHack("We only use one texture unit and array layer");
+        //bbHack("We only use one texture unit and array layer\n");
         glUseProgram(rendering_environment->program);
         glBindTextureUnit(0, draw_cl.rendering_buffers->draw_buffer_array.data[0].texture_array);
         glUniform1i(rendering_environment->layer_location, draw_cl.rendering_buffers->draw_buffer_array.data[0].array_layer);
@@ -68,7 +68,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
             0,
             6 * rendering_buffers->vertex_buffer_array.length);
 
-        bbDebug("batched_rendering->render_batch_array.length = %d\n", rendering_buffers->vertex_buffer_array.length);
+        //bbDebug("batched_rendering->render_batch_array.length = %d\n", rendering_buffers->vertex_buffer_array.length);
 
         //sfRenderWindow_display(window->window);
     }

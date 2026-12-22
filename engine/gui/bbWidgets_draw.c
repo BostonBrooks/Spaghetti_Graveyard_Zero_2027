@@ -76,8 +76,13 @@ bbFlag bbWidgets_draw(
     bbTreeFunction* draw_function,
     bbDrawFunction_cl* render_target) {
 
+/* Unbatched rendering is retired
+    sfBool active = sfRenderWindow_setActive(render_target->window, sfTrue);
+    bbDebug("active = %d\n", active);
 
-    sfRenderWindow_setActive(render_target->window, sfTrue);
+
+    bbAssert(glGetError() == GL_NO_ERROR);
+    //sfRenderWindow_resetGLStates(render_target->window);
 
     glClearColor(0.2f, 0.2f, 0.2f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
@@ -86,6 +91,8 @@ bbFlag bbWidgets_draw(
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 
+    bbAssert(glGetError() == GL_NO_ERROR);
+    */
     bbFlag flag = bbTree_preOrderMapVisible(
          tree,
         NULL,
@@ -94,6 +101,7 @@ bbFlag bbWidgets_draw(
         visibility_func,
         NULL);
 
+    bbAssert(glGetError() == GL_NO_ERROR);
 
     if (flag == bbFail) return bbFail;
 
