@@ -77,8 +77,8 @@ bbFlag bbWidgets_draw(
 
     sfRenderWindow_setActive(render_target->window, sfTrue);
 
- //   glClearColor(0.2f, 0.2f, 0.2f, 1.f);
- //   glClear(GL_COLOR_BUFFER_BIT);
+    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -95,7 +95,7 @@ bbFlag bbWidgets_draw(
 
     if (flag == bbFail) return bbFail;
 
-   // sfRenderWindow_display(render_target->window);
+    sfRenderWindow_display(render_target->window);
 
 
     return bbSuccess;

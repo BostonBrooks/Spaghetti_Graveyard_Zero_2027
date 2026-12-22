@@ -41,7 +41,8 @@ int main(void) {
 
     bbWidgets_list(&gui_app,NULL);
     bbWindows_draw(&gui_app);
-
+    sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[0].window, sfFalse);
+    sfRenderWindow_setFramerateLimit(gui_app.windows[0].window,0);
 
     bbProfiling_stopClock(load_time);
     bbProfiling_newCounter(sprites_drawn);
