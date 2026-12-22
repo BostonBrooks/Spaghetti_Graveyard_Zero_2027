@@ -18,10 +18,12 @@ bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
     bbWidget* widget = (bbWidget*) element;
     bbDrawFunction_cl* args = (bbDrawFunction_cl*) cl;
     char key[32];
-    bbFlag flag = bbDictionary_getKeyN(args->widgets->dict, widget->dict_handle, key,32);
-    if (flag == bbFull) printf ("File name truncated! ");
-
-    printf("%s\n", key);
+    if (widget->dict_handle.u64 != 0)
+    {
+        bbFlag flag = bbDictionary_getKeyN(args->widgets->dict, widget->dict_handle, key,32);
+        if (flag == bbFull) printf ("(widget name truncated) ");
+        printf("%s\n", key);
+    }
     return bbContinue;
 }
 

@@ -15,11 +15,11 @@ static void test_init_widget(void) {
     flag = bbWidgets_init(&widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
     bbWidget* widget;
-    flag = bbWidget_newEmpty(&widgets, &widget, "ROOT");
+    flag = bbWidget_newEmpty(&widgets, &widget, NULL, "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setRoot(&widgets, "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
-    flag = bbWidget_newEmpty(&widgets, &widget, "CHILD");
+    flag = bbWidget_newEmpty(&widgets, &widget, NULL, "CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setParent(&widgets, "CHILD", "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
@@ -35,17 +35,17 @@ static void test_draw_widgets(void) {
     flag = bbWidgets_init(&widgets);
     bbAssert(flag == bbSuccess, "bbWidgets_init() failed\n");
     bbWidget* widget;
-    flag = bbWidget_newEmpty(&widgets, &widget, "ROOT");
+    flag = bbWidget_newEmpty(&widgets, &widget,NULL,  "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setRoot(&widgets, "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setRoot() failed\n");
 
-    flag = bbWidget_newEmpty(&widgets, &widget, "CHILD");
+    flag = bbWidget_newEmpty(&widgets, &widget, NULL, "CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setParent(&widgets, "CHILD", "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");
 
-    flag = bbWidget_newEmpty(&widgets, &widget, "SECOND_CHILD");
+    flag = bbWidget_newEmpty(&widgets, &widget, NULL, "SECOND_CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     widget->visibility.visit_element = false;
     flag = bbWidget_setParent(&widgets, "SECOND_CHILD", "ROOT");
@@ -53,7 +53,7 @@ static void test_draw_widgets(void) {
 
 
 
-    flag = bbWidget_newEmpty(&widgets, &widget, "GRANDCHILD");
+    flag = bbWidget_newEmpty(&widgets, &widget,NULL,  "GRANDCHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setParent(&widgets, "GRANDCHILD", "SECOND_CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_setParent() failed\n");

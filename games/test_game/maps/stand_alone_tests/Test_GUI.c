@@ -27,7 +27,7 @@ static void test_draw_GUI(void) {
     rect.size.y = 480 * BB_SCREEN_POINTS_PER_PIXEL;
 
     bbWidget* widget;
-    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "ROOT");
+    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, NULL, "ROOT");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
 
     flag = bbWidget_setRect(&gui_app.widgets, "ROOT", rect);
@@ -43,7 +43,7 @@ static void test_draw_GUI(void) {
     rect.size.x = 150 * BB_SCREEN_POINTS_PER_PIXEL;
     rect.size.y = 100 * BB_SCREEN_POINTS_PER_PIXEL;
 
-    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "CHILD");
+    flag = bbWidget_newEmpty(&gui_app.widgets, &widget,NULL,  "CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
 
     flag = bbWidget_setRect(&gui_app.widgets, "CHILD", rect);
@@ -55,7 +55,7 @@ static void test_draw_GUI(void) {
 
 
 
-    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "SECOND_CHILD");
+    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, NULL, "SECOND_CHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     widget->visibility.visit_element = false;
     flag = bbWidget_setParent(&gui_app.widgets, "SECOND_CHILD", "ROOT");
@@ -68,7 +68,7 @@ static void test_draw_GUI(void) {
     rect.size.y = 100 * BB_SCREEN_POINTS_PER_PIXEL;
 
 
-    flag = bbWidget_newEmpty(&gui_app.widgets, &widget, "GRANDCHILD");
+    flag = bbWidget_newEmpty(&gui_app.widgets, &widget,NULL,  "GRANDCHILD");
     bbAssert(flag == bbSuccess, "bbWidget_newEmpty() failed\n");
     flag = bbWidget_setRect(&gui_app.widgets, "GRANDCHILD", rect);
     bbAssert(flag == bbSuccess, "bbWidget_setRect() failed\n");

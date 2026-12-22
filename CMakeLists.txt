@@ -643,3 +643,19 @@ set_target_properties(Test_batchedRendering PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
 )
+
+###################################################
+
+add_executable(Test_manyWidgets
+        games/test_game/maps/combined_tests/Test_manyWidgets.c
+)
+target_link_libraries(Test_manyWidgets PRIVATE
+        bbEngine
+        Test_Game
+        ${LUA_LIBRARIES}
+        OpenGL::GL
+)
+set_target_properties(Test_manyWidgets PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
+)
