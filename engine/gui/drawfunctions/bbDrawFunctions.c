@@ -33,7 +33,7 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     bbHandle drawfunction_handle = {.u64 = 0};
     flag = bbDictionary_add(dict,"TEST",drawfunction_handle,NULL);
 
-    draw_functions->functions[2] = bbDrawFunction_batched;
+    draw_functions->functions[1] = bbDrawFunction_batched;
     drawfunction_handle = (bbHandle){.u64 = 1};
     flag = bbDictionary_add(dict,"BATCHED",drawfunction_handle,NULL);
 
