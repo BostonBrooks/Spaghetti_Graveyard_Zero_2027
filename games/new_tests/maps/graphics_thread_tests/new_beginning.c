@@ -10,6 +10,7 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
+#include "engine/graphics/batched_rendering/bbRenderTarget.h"
 
 #include "engine/lua/bbLuaHelpers.h"
 #include "engine/lua/bbLua_app.h"
@@ -41,9 +42,21 @@ int main(void) {
 
     printf("Lua initialised successfully\n");
 
+    flag = bbGraphicsWindow_new(
+        &graphics_app,
+        NULL,
+        0, 480, 720, "TestWindow");
+
+    bbAssert(!flag);
+    flag = bbGraphicsWindow_new(
+    &graphics_app,
+    NULL,
+    1, 480, 720, "TestWindow");
+
+    bbAssert(!flag);
 
     //bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
 
-
+sfSleep(sfSeconds(2.f));
 
 }

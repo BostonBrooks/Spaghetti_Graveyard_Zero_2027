@@ -4,6 +4,7 @@
 #include  "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
 #include "engine/storage/tree/bbTree.h"
+#include "engine/common/bbString.h"
 typedef struct bbGUI_app bbGUI_app;
 typedef struct bbGraphicsWindow bbGraphicsWindow;
 

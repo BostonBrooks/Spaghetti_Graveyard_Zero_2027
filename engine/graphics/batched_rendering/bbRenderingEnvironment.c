@@ -135,35 +135,3 @@ bbFlag bbRenderingEnvironment_init(bbRenderingEnvironment *rendering_environment
 
     return bbSuccess;
 }
-
-bbFlag test_render_func(
-    bbDrawBuffer_element* draw_buffer_element,
-    bb_rendering_cl* rendering_cl) {
-
-
-    bbDrawFunction_cl* draw_cl = rendering_cl->draw_cl;
-    bbRenderingBuffers *rendering_buffers = rendering_cl->rendering_buffers;
-    bbRenderingEnvironment *rendering_environment = rendering_cl->rendering_environment;
-
-    float vertices[] = {
-        // Position   // UV
-        draw_buffer_element->x0, draw_buffer_element->y0, draw_buffer_element->u0, draw_buffer_element->v0,
-        draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
-        draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
-        draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
-        draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
-        draw_buffer_element->x1, draw_buffer_element->y1, draw_buffer_element->u1, draw_buffer_element->v1
-    };
-    bbVertexBuffer_element batch_element;
-
-    memcpy(&batch_element,vertices,sizeof(bbVertexBuffer_element));
-    bbArray_push(&rendering_buffers->vertex_buffer_array, batch_element);
-
-    bbAssert(rendering_buffers->vertex_buffer_array.length < 200000);
-
-
-
-
-
-    return bbSuccess;
-}

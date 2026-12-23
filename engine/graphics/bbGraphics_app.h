@@ -14,7 +14,7 @@
 typedef struct bbGUI_app bbGUI_app;
 
 typedef struct bbLua_app bbLua_app;
-
+typedef struct bbGraphicsWindow bbGraphicsWindow;
 
 #define MAX_WINDOWS 4
 

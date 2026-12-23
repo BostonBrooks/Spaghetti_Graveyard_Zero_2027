@@ -32,4 +32,6 @@ typedef struct bbRenderingBuffers {
     bbVertexBuffer_Array vertex_buffer_array;
 } bbRenderingBuffers;
 
+bbFlag bbRenderingBuffers_init(bbRenderingBuffers *rendering_buffers);
+
 #endif

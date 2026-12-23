@@ -82,6 +82,9 @@ add_library(bbEngine STATIC
         engine/storage/segmented/bbSegmentedList_sort.c
         engine/storage/segmented/bbSegmentedList.c
         engine/gui/widgets/bbWidgets.c
+        engine/graphics/batched_rendering/bbRenderTarget.c
+        engine/graphics/windows/bbGraphicsWindow.c
+        engine/graphics/batched_rendering/bbRenderingBuffers.c
 
         engine/lua/bbLua_GUI.c
         engine/lua/bbLua_graphics.c
