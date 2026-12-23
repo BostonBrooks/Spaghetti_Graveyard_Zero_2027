@@ -1,5 +1,5 @@
-#include "engine/graphics/bbGraphics.h"
-#include "engine/gui/bbGUI.h"
+#include "engine/graphics/bbGraphics_app.h"
+#include "engine/gui/bbGUI_app.h"
 
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
@@ -11,6 +11,7 @@
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
 
+#include "engine/lua/bbLuaHelpers.h"
 #include "engine/lua/bbLua_app.h"
 #include "engine/lua/bbLua_graphics.h"
 #include "engine/lua/bbLua_GUI.h"
@@ -31,6 +32,7 @@ int main(void) {
     bbAssert(!bbGUI_init(&gui_app, &graphics_app));
 
     printf("GUI initialised successfully\n");
+
     bbLua_app lua_app;
 
     bbAssert(!bbLua_app_init(&lua_app, &graphics_app,&gui_app));
@@ -40,7 +42,7 @@ int main(void) {
     printf("Lua initialised successfully\n");
 
 
-    bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
+    //bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
 
 
 

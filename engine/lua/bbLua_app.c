@@ -1,7 +1,6 @@
 #include "engine/lua/bbLua_app.h"
 
 #include "bbLuaHelpers.h"
-#include "engine/dependencies/Lua.h"
 
 
 bbFlag bbLua_app_init(bbLua_app* lua_app, bbGraphics_app* graphics_app, bbGUI_app* gui_app) {

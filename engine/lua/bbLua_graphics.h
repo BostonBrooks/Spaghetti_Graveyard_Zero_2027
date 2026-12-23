@@ -3,7 +3,8 @@
 
 #include <lua.h>
 
-#include "engine/gui/bbGUI.h"
+#include "engine/common/bbHandle.h"
+#include "engine/gui/bbGUI_app.h"
 
 typedef struct {
     U32 owner;

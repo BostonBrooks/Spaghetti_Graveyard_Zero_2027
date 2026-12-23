@@ -7,9 +7,8 @@
 #include "engine/lua/bbLua_graphics.h"
 #include "bbLua_app.h"
 
-#include "engine/dependencies/Lua.h"
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/bbGraphics.h"
+#include "engine/graphics/bbGraphics_app.h"
 #include "engine/lua/bbLuaHelpers.h"
 
 /// call bbGraphics_init()

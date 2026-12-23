@@ -1,15 +1,14 @@
 
 #include "bbLua_app.h"
-#include "engine/gui/bbGUI_registerLua.h"
+//#include "engine/gui/bbGUI_registerLua.h"
 
-#include "engine/gui/bbLuaGui.h"
+//#include "engine/gui/bbLuaGui.h"
 
-#include "engine/dependencies/Lua.h"
-#include "engine/gui/bbGUI.h"
+#include "bbLuaHelpers.h"
+#include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/bbGraphics.h"
-#include "engine/gui/bbWidget_addDrawFunction.h"
-#include "engine/gui/bbWindows_lua.inc"
+#include "engine/graphics/bbGraphics_app.h"
+#include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 _Static_assert(sizeof(lua_Integer) == sizeof(bbHandle),
                "Incompatible handle size");
@@ -17,7 +16,7 @@ _Static_assert(sizeof(lua_Integer) == sizeof(bbHandle),
 static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandle* out_handle)
 {
 
-    bbLuaGui* luaGui =
+    bbGUI_app* gui =
         lua_touserdata(L, lua_upvalueindex(1));
 
     switch (lua_type(L, argument_index)) {
@@ -30,13 +29,13 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
         bbHandle widget_ptr_handle;
         bbTry(
             bbDictionary_lookup(
-                luaGui->gui->widgets.dict,
+                gui->widgets.dict,
                 widget_name,
                 &widget_ptr_handle,
                 NULL)
         );
         bbHandle widget_handle;
-        bbTry(bbSegmentedPool_reverseLookup(luaGui->gui->widgets.pool,widget_ptr_handle.ptr,&widget_handle));
+        bbTry(bbSegmentedPool_reverseLookup(gui->widgets.pool,widget_ptr_handle.ptr,&widget_handle));
 
 
         *out_handle = widget_handle;
@@ -57,12 +56,11 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
 
 static int bbLuaGui_newEmpty(lua_State* L)
 {
-    bbLuaGui* luaGui =
+    bbGUI_app* gui_app =
         lua_touserdata(L, lua_upvalueindex(1));
 
     const char* key = luaL_checkstring(L, 1);
 
-    bbGUI_app* gui_app = luaGui->gui;
     bbWidget* widget;
     bbHandle new_handle;
     bbFlag flag = bbWidget_newEmpty(
@@ -79,9 +77,7 @@ static int bbLuaGui_newEmpty(lua_State* L)
 
  static int bbLuaGui_setRoot(lua_State* L)
  {
-     bbLuaGui* luaGui =
-         lua_touserdata(L, lua_upvalueindex(1));
-     bbGUI_app* gui_app = luaGui->gui;
+     bbGUI_app* gui_app = lua_touserdata(L, lua_upvalueindex(1));
 
      const char* key = luaL_checkstring(L, 1);
 
@@ -95,9 +91,8 @@ static int bbLuaGui_newEmpty(lua_State* L)
 
 static int bbLuaGui_windowSetRoot(lua_State* L)
 {
-    bbLuaGui* luaGui =
+    bbGUI_app* gui_app =
         lua_touserdata(L, lua_upvalueindex(1));
-    bbGUI_app* gui_app = luaGui->gui;
 
     const char* window_key = luaL_checkstring(L, 1);
 
@@ -107,7 +102,8 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
         return luaL_error(L, "Failed to lookup widget", window_key);
 
     U32 index;
-    flag = (bbWindow_lookup(gui_app, &index, window_key));
+    bbNotHere("Window lookup not implemented");
+    //flag = (bbWindow_lookup(gui_app, &index, window_key));
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to lookup window '%s'", window_key);
 
@@ -119,9 +115,7 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
 
 static int bbLuaGui_setParent(lua_State* L)
 {
-    bbLuaGui* luaGui =
-        lua_touserdata(L, lua_upvalueindex(1));
-    bbGUI_app* gui_app = luaGui->gui;
+    bbGUI_app* gui_app = lua_touserdata(L, lua_upvalueindex(1));
 
 
     bbHandle widget_handle;
@@ -148,10 +142,9 @@ static int bbLuaGui_setParent(lua_State* L)
 
 static int bbLuaGui_setRect(lua_State* L)
 {
-    bbLuaGui* luaGui =
-        lua_touserdata(L, lua_upvalueindex(1));
 
-    bbGUI_app* gui_app = luaGui->gui;
+    bbGUI_app* gui_app =
+        lua_touserdata(L, lua_upvalueindex(1));
 
     bbHandle widget_handle;
     bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
@@ -181,9 +174,8 @@ static int bbLuaGui_setRect(lua_State* L)
 
 static int bbLuaGui_setColor(lua_State* L)
 {
-    bbLuaGui* luaGui =
+    bbGUI_app* gui_app =
         lua_touserdata(L, lua_upvalueindex(1));
-    bbGUI_app* gui_app = luaGui->gui;
 
     bbHandle widget_handle;
     bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
@@ -208,50 +200,12 @@ static int bbLuaGui_setColor(lua_State* L)
     return 0;
 }
 
-static int bbLuaGui_addSprite(lua_State* L)
-{
-    bbLuaGui* luaGui =
-        lua_touserdata(L, lua_upvalueindex(1));
-    bbGUI_app* gui_app = luaGui->gui;
-
-
-    const char* widget_sprites_key = luaL_checkstring(L, 2);
-    const char* sprite_key = luaL_checkstring(L, 3);
-
-    bbHandle widget_handle;
-    bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
-    if (flag != bbSuccess)
-        return luaL_error(L,"Failed to lookup widget");
-
-    bbWidget* widget;
-    bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
-
-    bbWidgetSprites* sprites;
-    bbAssert(!bbGraphics_getWidgetSprites(
-        gui_app->graphics_app,
-        &sprites,
-        NULL,
-        widget_sprites_key));
-
-    bbWidgetSprite_ref sprite_ref;
-    bbHack("gui_app->graphics_app->widget_sprites[0] is hard coded\n");
-    flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
-    bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
-
-    bbWidget_addDrawFunction_sprite(
-        &luaGui->gui->draw_functions,
-        widget,
-        sprite_ref);
-
-    return 0;
-}
 
 
 static int bbLuaGui_addBatched(lua_State* L)
 {
-    bbLuaGui* luaGui =
+    bbGUI_app* gui_app =
         lua_touserdata(L, lua_upvalueindex(1));
-    bbGUI_app* gui_app = luaGui->gui;
 
 
     const char* widget_sprites_key = luaL_checkstring(L, 2);
@@ -277,14 +231,37 @@ static int bbLuaGui_addBatched(lua_State* L)
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
-    bbWidget_addDrawFunction_batched(
-        &luaGui->gui->draw_functions,
-        widget,
-        sprite_ref);
+
+    bbNotImplemented();
+    // bbWidget_addDrawFunction_batched(
+    //     &gui_app->draw_functions,
+    //     widget,
+    //     sprite_ref);
 
     return 0;
 }
+static int bbLuaGui_initWindow(lua_State* L)
+{
 
+    bbGUI_app* gui_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+    U32 index  = (U32)luaL_checkinteger(L, 1);
+    U32 height = (U32)luaL_checkinteger(L, 2);
+    U32 width  = (U32)luaL_checkinteger(L, 3);
+
+    const char* name = luaL_checkstring(L, 4);
+
+    bbNotImplemented();
+    bbFlag flag = bbSuccess;
+    // bbFlag flag = bbWindow_init(gui_app, index, height,
+    //                            width, name);
+
+    if (flag != bbSuccess)
+        return luaL_error(L, "Failed to initialise window '%s'", name);
+
+    return 0;
+}
 static const luaL_Reg guiFunctions[] =
 {
     {"newEmpty", bbLuaGui_newEmpty},
@@ -294,26 +271,11 @@ static const luaL_Reg guiFunctions[] =
     {"setColor", bbLuaGui_setColor},
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
-    {"addSprite", bbLuaGui_addSprite},
     {"addBatched", bbLuaGui_addBatched},
     {NULL, NULL}
 };
 
 
-/*
-bbFlag bbLuaGUI_register(bbGUI_app* gui_app)
-{
-    lua_State* L = gui_app->lua.L;
-
-
-    lua_newtable(L);
-    lua_pushlightuserdata(L, &gui_app->lua);
-    luaL_setfuncs(L,guiFunctions,1);
-    lua_setglobal(L, "gui");
-
-    return bbSuccess;
-}
-*/
 
 bbFlag bbLuaGUI_register(bbLua_app* lua_app) {
     lua_State* L = lua_app->L;

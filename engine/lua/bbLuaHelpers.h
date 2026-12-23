@@ -1,8 +1,12 @@
 #ifndef BB_LUA_HELPERS_H
 #define BB_LUA_HELPERS_H
 
+#include <lua.h>
+#include <lauxlib.h>
+#include <lualib.h>
+
 #include "engine/common/bbDiagnostics.h"
-#include "engine/dependencies/Lua.h"
+
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbIntTypes.h"
 static void set_global_integer(
