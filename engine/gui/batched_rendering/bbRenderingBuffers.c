@@ -28,7 +28,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
 
     bbDrawFunction_cl draw_cl;
 
-    draw_cl.window = window->graphicsWindow->window;
+    draw_cl.window = window->graphics_window->window;
     draw_cl.widgets = &gui_app->widgets;
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
@@ -40,7 +40,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     rendering_cl.rendering_buffers = rendering_buffers;
     rendering_cl.rendering_environment = rendering_environment;
 
-    sfBool active = sfWindow_setActive(window->graphicsWindow->window, sfTrue);
+    sfBool active = sfWindow_setActive(window->graphics_window->window, sfTrue);
     //bbDebug("active = %d\n", active);
     glClearColor(0.2f, 0.2f, 0.2f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);

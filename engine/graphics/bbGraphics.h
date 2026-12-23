@@ -8,9 +8,13 @@
 #define NO_INDEX UINT32_MAX
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
+#include "engine/graphics/windows/bbGraphicsWindow.h"
+
+typedef struct bbGUI_app bbGUI_app;
 
 typedef struct bbGraphics_app{
 
+    bbGUI_app* app;
     //This is the heap that stores texture data
     bbTextureHeap* heap;
 
@@ -29,6 +33,8 @@ typedef struct bbGraphics_app{
     U32 widget_sprites_capacity;
     //each lookup table has a name
     bbDictionary* widget_sprites_names;
+
+    //bbGraphicsWindow** graphics_windows;
 
 } bbGraphics_app ;
 

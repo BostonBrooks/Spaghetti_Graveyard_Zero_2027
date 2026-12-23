@@ -20,10 +20,10 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
-    bbGraphicsWindow_new(&gui_app->windows[index].graphicsWindow, height, width, name);
+    bbGraphicsWindow_new(&gui_app->windows[index].graphics_window, height, width, name);
 
     bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
-    bbRenderingEnvironment_init(&gui_app->windows[index].rendering_environment);
+    bbRenderingEnvironment_init(&gui_app->windows[index].graphics_window->rendering_environment);
 
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
     gui_app->windows[index].width = width;
@@ -33,7 +33,7 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 
     glClearColor(1.f, 0.f, 1.f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
-    sfWindow_display(gui_app->windows[index].graphicsWindow->window);
+    sfWindow_display(gui_app->windows[index].graphics_window->window);
 
     return bbSuccess;
 }
@@ -44,7 +44,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
 
     bbDrawFunction_cl draw_cl;
 
-    draw_cl.window = window->graphicsWindow->window;
+    draw_cl.window = window->graphics_window->window;
     draw_cl.widgets = &gui_app->widgets;
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
@@ -64,7 +64,7 @@ bbFlag bbWindows_draw(bbGUI_app *gui_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].graphicsWindow != NULL)
+        if (gui_app->windows[i].graphics_window != NULL)
         {
             bbWindow_draw(gui_app, i);
         }
@@ -77,9 +77,9 @@ bbFlag bbWindows_display(bbGUI_app *gui_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].graphicsWindow != NULL)
+        if (gui_app->windows[i].graphics_window != NULL)
         {
-            sfWindow_display(gui_app->windows[i].graphicsWindow->window);
+            sfWindow_display(gui_app->windows[i].graphics_window->window);
         }
     }
 
@@ -120,7 +120,7 @@ bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 window, U32 height, U32 wi
 
 bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index) {
     bbRenderingBuffers_render(&gui_app->windows[index].rendering_buffers,
-                          &gui_app->windows[index].rendering_environment,
+                          &gui_app->windows[index].graphics_window->rendering_environment,
                           gui_app, index);
     bbAssert(glGetError() == GL_NO_ERROR);
     bbRenderingBuffers_clear(&gui_app->windows[index].rendering_buffers);
@@ -129,7 +129,7 @@ bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index) {
 bbFlag bbWindows_render(bbGUI_app *gui_app){
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].graphicsWindow != NULL)
+        if (gui_app->windows[i].graphics_window != NULL)
         {
             bbWindow_render(gui_app, i);
         }

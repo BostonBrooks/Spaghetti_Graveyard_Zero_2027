@@ -50,7 +50,7 @@ bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
 
     for (int i = 0; i < BB_MAX_WINDOWS; i++) {
 
-        if (gui_app->windows[i].graphicsWindow == NULL) continue;
+        if (gui_app->windows[i].graphics_window == NULL) continue;
         bbDrawFunction_cl args = {
             .gui_app = gui_app,
             .widgets = &gui_app->widgets,

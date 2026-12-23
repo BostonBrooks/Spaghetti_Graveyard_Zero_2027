@@ -18,12 +18,11 @@ typedef struct bbGraphicsWindow bbGraphicsWindow;
 typedef struct bbWindow
 {
     char name[KEY_LENGTH];
-    bbGraphicsWindow *graphicsWindow;
+    bbGraphicsWindow *graphics_window;
     U32 height;
     U32 width;
     bbTree widget_tree;
     bbRenderingBuffers rendering_buffers;
-    bbRenderingEnvironment rendering_environment;
 } bbWindow;
 
 
