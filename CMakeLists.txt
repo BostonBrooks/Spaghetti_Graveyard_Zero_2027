@@ -677,3 +677,16 @@ set_target_properties(Test_batchedWindows PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/test_game/maps/combined_tests"
 )
+
+###################################################
+
+
+
+add_executable(Test_multiContext
+        games/test_game/maps/stand_alone_tests/Test_multiContext.c
+)
+target_link_libraries(Test_multiContext PRIVATE
+        OpenGL::GL
+)
+
+###################################################
