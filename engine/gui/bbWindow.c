@@ -11,7 +11,7 @@
 #include "engine/common/bbDiagnostics.h"
 #include "engine/gui/bbWidgets_draw.h"
 #include "engine/graphics/windows/bbGraphicsWindow.h"
-
+#include "engine/lua/bbLua_app.h"
 
 
 bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name)
@@ -20,7 +20,6 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
-    bbGraphicsWindow_new(&gui_app->windows[index].graphics_window, height, width, name);
 
     bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
     bbRenderingEnvironment_init(&gui_app->windows[index].graphics_window->rendering_environment);
@@ -102,7 +101,7 @@ bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
 
 bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 window, U32 height, U32 width) {
 
-    lua_State* L = gui_app->lua.L;
+    lua_State* L = gui_app->lua_app->L;
     lua_getglobal(L, "resize_widgets2");
 
     lua_pushinteger(L, window);

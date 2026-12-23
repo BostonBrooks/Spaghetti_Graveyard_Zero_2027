@@ -5,7 +5,7 @@
 #include "engine/gui/bbGUI.h"
 #include "engine/common/bbDiagnostics.h"
 
-bbFlag bbLuaGUI_register(bbGUI_app* gui);
+//bbFlag bbLuaGUI_register(bbGUI_app* gui);
 
 
 #endif //BB_WIDGETS_LUA_H

@@ -3,8 +3,8 @@
 
 #include "engine/common/bbDiagnostics.h"
 #include "engine/dependencies/Lua.h"
-
-
+#include "engine/dependencies/CSFML.h"
+#include "engine/common/bbIntTypes.h"
 static void set_global_integer(
     lua_State* L,
     char* name,

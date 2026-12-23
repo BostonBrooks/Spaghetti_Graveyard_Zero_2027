@@ -9,12 +9,22 @@
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
 #include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/common/bbDynamicArray.h"
 
 typedef struct bbGUI_app bbGUI_app;
 
+typedef struct bbLua_app bbLua_app;
+
+
+#define MAX_WINDOWS 4
+
+
 typedef struct bbGraphics_app{
 
-    bbGUI_app* app;
+    bbGUI_app* gui_app;
+    bbLua_app* lua_graphics;
+
+    sfContext* default_context;
     //This is the heap that stores texture data
     bbTextureHeap* heap;
 
@@ -34,7 +44,7 @@ typedef struct bbGraphics_app{
     //each lookup table has a name
     bbDictionary* widget_sprites_names;
 
-    sfContext* default_context;
+    bbGraphicsWindow windows[MAX_WINDOWS];
 
 } bbGraphics_app ;
 

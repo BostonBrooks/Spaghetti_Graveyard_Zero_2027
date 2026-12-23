@@ -298,7 +298,7 @@ static const luaL_Reg guiFunctions[] =
 };
 
 
-
+/*
 bbFlag bbLuaGUI_register(bbGUI_app* gui_app)
 {
     lua_State* L = gui_app->lua.L;
@@ -311,3 +311,4 @@ bbFlag bbLuaGUI_register(bbGUI_app* gui_app)
 
     return bbSuccess;
 }
+*/

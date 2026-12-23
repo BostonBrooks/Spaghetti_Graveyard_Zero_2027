@@ -13,12 +13,20 @@ bbFlag bbGraphics_init(bbGraphics_app* app,
 
     *app = (bbGraphics_app){0};
     bbFlag flag;
+
+    sfContext* context = sfContext_create();
+    bbAssert(context!= NULL);
+    sfContext_setActive(context,sfTrue);
+    app->default_context = context;
+
     flag = bbTextureHeap_new(&app->heap,atlas_width,atlas_height,layers_per_segment);
     bbAssert(flag == bbSuccess, "bbTextureHeap_new failed\n");
     flag = bbDictionary_new(&app->textures_names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
     flag = bbDictionary_new(&app->widget_sprites_names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
+
+    bbArray_init(&app->windows);
     return bbSuccess;
 }
 

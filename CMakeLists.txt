@@ -87,8 +87,6 @@ add_library(bbEngine STATIC
         engine/storage/dictionary/bbDictionary.c
         engine/gui/bbGUI.c
         engine/gui/bbScreenCoords.c
-        engine/gui/bbLuaGui.c
-        engine/gui/bbGUI_registerLua.c
         engine/gui/bbWindow.c
         engine/storage/set/bbSet.c
         engine/actions/bbAction_serialise.c
@@ -101,12 +99,14 @@ add_library(bbEngine STATIC
         engine/storage/heap/bbHeap.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/bbGraphics.c
-        engine/graphics/lua/bbLuaGraphics.c
         engine/gui/bbWidget_addDrawFunction.c
         engine/gui/batched_rendering/bbRenderingBuffers.c
         engine/gui/batched_rendering/bbRenderingEnvironment.c
         engine/gui/draw_functions/bbDrawFunction_batched.c
         engine/graphics/windows/bbGraphicsWindow.c
+        engine/lua/bbLua_GUI.c
+        engine/lua/bbLua_graphics.c
+        engine/lua/bbLua_app.c
 )
 
 # Allow includes relative to the repository root
@@ -135,4 +135,9 @@ add_executable(New_Beginning
 )
 target_link_libraries(New_Beginning PRIVATE
         bbEngine
+        OpenGL::GL
+)
+set_target_properties(New_Beginning PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )

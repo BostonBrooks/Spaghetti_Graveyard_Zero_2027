@@ -10,16 +10,20 @@
 
 typedef struct bbWindow bbWindow;
 typedef struct bbGraphics_app bbGraphics_app;
+typedef struct bbLua_app bbLua_app;
+
+#define MAX_WINDOWS 4
+
 
 typedef struct bbGUI_app {
-    bbWindow* windows;
+    bbWindow* windows[MAX_WINDOWS];
     bbWidgets widgets;
-    bbLuaGui lua;
     bbDrawFunctions draw_functions;
     bbGraphics_app* graphics_app;
+    bbLua_app* lua_app;
 } bbGUI_app;
 
-bbFlag bbGUI_init(bbGUI_app* gui);
+bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app);
 
 bbFlag bbGUI_quit(bbGUI_app* gui);
 
