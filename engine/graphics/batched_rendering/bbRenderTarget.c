@@ -66,4 +66,11 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
 
     sfContext_setActive(context, sfTrue);
 
+    target->shared_texture = texture;
+    target->shared_fbo = fbo;
+    target->local_fbo = fbo2;
+    target->window = window;
+
+    return bbSuccess;
+
 }
