@@ -85,6 +85,8 @@ add_library(bbEngine STATIC
         engine/graphics/batched_rendering/bbRenderTarget.c
         engine/graphics/windows/bbGraphicsWindow.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
+        engine/gui/windows/bbWindow.c
+        engine/storage/tree/bbTree.c
 
         engine/lua/bbLua_GUI.c
         engine/lua/bbLua_graphics.c

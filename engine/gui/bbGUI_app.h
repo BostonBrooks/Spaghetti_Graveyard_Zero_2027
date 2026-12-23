@@ -11,11 +11,11 @@ typedef struct bbWindow bbWindow;
 typedef struct bbGraphics_app bbGraphics_app;
 typedef struct bbLua_app bbLua_app;
 
-#define MAX_WINDOWS 4
+#define BB_MAX_WINDOWS 4
 
 
 typedef struct bbGUI_app {
-    bbWindow* windows[MAX_WINDOWS];
+    bbWindow* windows[BB_MAX_WINDOWS];
     bbWidgets widgets;
     bbDrawFunctions draw_functions;
     bbGraphics_app* graphics_app;

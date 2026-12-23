@@ -22,7 +22,7 @@ bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app) {
     //bbDrawFunctions_init(&gui->draw_functions);
 
 
-    //bbFlag flag = bbWidgets_init(gui,&gui->widgets);
+    bbFlag flag = bbWidgets_init(gui,&gui->widgets);
 
     return bbSuccess;
 }

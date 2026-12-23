@@ -16,7 +16,7 @@ typedef struct bbGUI_app bbGUI_app;
 typedef struct bbLua_app bbLua_app;
 typedef struct bbGraphicsWindow bbGraphicsWindow;
 
-#define MAX_WINDOWS 4
+#define BB_MAX_WINDOWS 4
 
 
 typedef struct bbGraphics_app{
@@ -44,7 +44,7 @@ typedef struct bbGraphics_app{
     //each lookup table has a name
     bbDictionary* widget_sprites_names;
 
-    bbGraphicsWindow* windows[MAX_WINDOWS];
+    bbGraphicsWindow* windows[BB_MAX_WINDOWS];
 
 } bbGraphics_app ;
 

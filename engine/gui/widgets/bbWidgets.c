@@ -79,62 +79,6 @@ bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, bbHandle* out_ha
     return bbSuccess;
 }
 
-bbFlag bbWidget_setRoot(bbGUI_app* gui_app, U32 window, const char* widget_key){
-
-    //TODO set U32 window
-
-    bbHandle widget_handle;
-    bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-
-    bbNotImplemented();
-    //flag = bbTree_setRoot(&gui_app->windows[window].widget_tree,widget_handle.ptr);
-    bbAssert(flag == bbSuccess, "bbTreeNode_setRoot() failed\n");
-
-    return bbSuccess;
-
-}
-
-bbFlag bbWidget_setParent(bbGUI_app* gui_app, const  char* widget_key, const  char* parent_key) {
-    bbHandle widget_handle;
-    bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    bbWidget *widget = (bbWidget *) widget_handle.ptr;
-    bbHandle parent_handle;
-    flag = bbDictionary_lookup(gui_app->widgets.dict,parent_key,&parent_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    bbWidget *parent_widget = (bbWidget *) parent_handle.ptr;
-
-
-    bbNotImplemented();
-    //flag = bbTreeNode_setParent(&gui_app->windows->widget_tree,widget,parent_widget);
-    bbAssert(flag == bbSuccess, "bbTreeNode_setParent() failed\n");
-
-    return bbSuccess;
-
-}
-
-
-bbFlag bbWidget_setRect(bbGUI_app* gui_app, const  char* widget_key, bbScreenPointsRect rect) {
-    bbHandle widget_handle;
-    bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    bbWidget *widget = widget_handle.ptr;
-    widget->rect = rect;
-    return bbSuccess;
-}
-
-
-
-bbFlag bbWidget_setColor(bbGUI_app* gui_app, const  char* widget_key, sfColor color) {
-    bbHandle widget_handle;
-    bbFlag flag = bbDictionary_lookup(gui_app->widgets.dict,widget_key,&widget_handle,NULL);
-    bbAssert(flag == bbSuccess, "bbDictionary_lookup() failed\n");
-    bbWidget *widget = widget_handle.ptr;
-    widget->color = color;
-    return bbSuccess;
-}
-
 
 bbFlag bbWidgetHandle_setRoot(bbGUI_app* gui_app, U32 window, bbHandle widget_handle){
 
@@ -142,8 +86,7 @@ bbFlag bbWidgetHandle_setRoot(bbGUI_app* gui_app, U32 window, bbHandle widget_ha
     bbTry(bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget));
 
 
-    bbNotImplemented();
-    //bbTry( bbTree_setRoot(&gui_app->windows[window].widget_tree,widget));
+    bbTry( bbTree_setRoot(&gui_app->windows[window]->widget_tree,widget));
 
     return bbSuccess;
 
@@ -156,8 +99,8 @@ bbFlag bbWidgetHandle_setParent(bbGUI_app* gui_app, bbHandle widget_handle, bbHa
     bbWidget *parent_widget;
     bbTry(bbSegmentedPool_lookup(gui_app->widgets.pool,parent_handle,(void**)&parent_widget));
 
-    bbNotImplemented();
-    //bbTry(bbTreeNode_setParent(&gui_app->windows->widget_tree,widget,parent_widget));
+    //bbHack("gui_app->windows[0]->widget_tree is hard coded, it works for other windows anyway");
+    bbTry(bbTreeNode_setParent(&gui_app->windows[0]->widget_tree,widget,parent_widget));
 
     return bbSuccess;
 

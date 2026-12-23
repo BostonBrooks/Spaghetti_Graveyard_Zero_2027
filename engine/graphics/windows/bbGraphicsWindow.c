@@ -7,7 +7,9 @@ bbFlag bbGraphicsWindow_new(
     U32 index, U32 height, U32 width, char* name) {
 
     bbAssert(graphics_app != NULL);
-    bbAssert(index < MAX_WINDOWS);
+    bbAssert(index < BB_MAX_WINDOWS);
+
+    bbAssert(graphics_app->windows[index] == NULL);
 
     bbGraphicsWindow* window =
         malloc(sizeof(bbGraphicsWindow));
@@ -30,6 +32,7 @@ bbFlag bbGraphicsWindow_new(
             name)
         );
 
+    graphics_app->windows[index] = window;
     if (graphics_window != NULL) {*graphics_window = window;}
     return bbSuccess;
 }

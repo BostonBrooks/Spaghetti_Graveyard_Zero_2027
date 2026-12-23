@@ -23,7 +23,7 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
     sfContext* context = graphics_app->default_context;
 
     sfContext_setActive(context, sfTrue);
-    printf("OpenGL version: %s\n", glGetString(GL_VERSION));
+    bbDebug("OpenGL version: %s\n", glGetString(GL_VERSION));
     GLuint texture;
     glCreateTextures(GL_TEXTURE_2D, 1, &texture);
 
