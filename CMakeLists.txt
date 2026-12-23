@@ -69,22 +69,13 @@ endif()
 # Engine library
 add_library(bbEngine STATIC
 
-        engine/graphics/bbGraphics_app.c
-        engine/graphics/batched_rendering/bbRenderingEnvironment.c
         engine/storage/dictionary/bbDictionary.c
-        engine/graphics/texture_heap/bbTextureHeap.c
-        engine/graphics/texture_heap/bbTextureHeap_loadImage.c
-        engine/graphics/sprites/bbWidgetSprite.c
-        engine/graphics/textures/bbTextures.c
         engine/storage/segmented/bbSegmentedPool.c
         engine/gui/bbGUI_app.c
         engine/storage/heap/bbHeap.c
         engine/storage/segmented/bbSegmentedList_sort.c
         engine/storage/segmented/bbSegmentedList.c
         engine/gui/widgets/bbWidgets.c
-        engine/graphics/batched_rendering/bbRenderTarget.c
-        engine/graphics/windows/bbGraphicsWindow.c
-        engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/gui/windows/bbWindow.c
         engine/storage/tree/bbTree.c
 
@@ -101,6 +92,32 @@ target_include_directories(bbEngine PUBLIC
 )
 
 
+# Engine library
+add_library(bbGraphics STATIC
+
+        engine/graphics/bbGraphics_app.c
+        engine/graphics/batched_rendering/bbRenderingEnvironment.c
+        engine/graphics/texture_heap/bbTextureHeap.c
+        engine/graphics/texture_heap/bbTextureHeap_loadImage.c
+        engine/graphics/sprites/bbWidgetSprite.c
+        engine/graphics/textures/bbTextures.c
+        engine/graphics/batched_rendering/bbRenderTarget.c
+        engine/graphics/windows/bbGraphicsWindow.c
+        engine/graphics/batched_rendering/bbRenderingBuffers.c
+
+)
+
+# Allow includes relative to the repository root
+target_include_directories(bbGraphics PUBLIC
+        ${PROJECT_SOURCE_DIR}
+        ${LUA_LIBRARIES}
+)
+
+target_link_libraries(bbGraphics PRIVATE
+        bbEngine
+)
+
+
 ###################################################
 
 
@@ -109,6 +126,7 @@ add_executable(Hello_World
 )
 target_link_libraries(Hello_World PRIVATE
         bbEngine
+        bbGraphics
 )
 
 
@@ -120,6 +138,7 @@ add_executable(New_Beginning
 )
 target_link_libraries(New_Beginning PRIVATE
         bbEngine
+        bbGraphics
         OpenGL::GL
 )
 set_target_properties(New_Beginning PROPERTIES
