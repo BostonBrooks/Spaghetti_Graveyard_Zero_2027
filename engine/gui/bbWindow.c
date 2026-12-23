@@ -30,7 +30,7 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     mode.bitsPerPixel = 32;
 #endif
 
-    sfRenderWindow* window;
+    sfWindow* window;
 #ifdef BB_CSFML3
     window = sfRenderWindow_create(mode, name, sfResize | sfClose,sfWindowed, NULL);
 #endif
@@ -47,22 +47,28 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     settings.attributeFlags = sfContextDefault;
 
 
-    window = sfRenderWindow_create(mode, name, sfResize | sfClose, &settings);
+    window = sfWindow_create(mode, name, sfResize | sfClose, &settings);
 #endif
-    bbAssert(window != NULL, "sfRenderWindow_create() failed\n");
+    bbAssert(window != NULL, "sfWindow_create() failed\n");
 
     bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
+    
+
     bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
     bbRenderingEnvironment_init(&gui_app->windows[index].rendering_environment);
+
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
     gui_app->windows[index].window = window;
     gui_app->windows[index].width = width;
     gui_app->windows[index].height = height;
 
-    sfRenderWindow_clear(window,sfBlue);
-    sfRenderWindow_display(window);
+    //sfWindow_clear(window,sfBlue);
+
+    glClearColor(1.f, 0.f, 1.f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    sfWindow_display(window);
 
     return bbSuccess;
 }
@@ -108,7 +114,7 @@ bbFlag bbWindows_display(bbGUI_app *gui_app)
     {
         if (gui_app->windows[i].window != NULL)
         {
-            sfRenderWindow_display(gui_app->windows[i].window);
+            sfWindow_display(gui_app->windows[i].window);
         }
     }
 

@@ -18,7 +18,7 @@ bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* 
     sfRectangleShape_setSize(rectangle,size);
     sfRectangleShape_setFillColor(rectangle,widget->color);
 
-    sfRenderWindow_drawRectangleShape(target->window,rectangle,NULL);
+    //sfWindow_drawRectangleShape(target->window,rectangle,NULL);
 
     sfRectangleShape_destroy(rectangle);
     return bbSuccess;

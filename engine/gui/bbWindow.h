@@ -18,7 +18,7 @@ typedef struct bbGUI_app bbGUI_app;
 typedef struct bbWindow
 {
     char name[KEY_LENGTH];
-    sfRenderWindow *window;
+    sfWindow *window;
     U32 height;
     U32 width;
     bbTree widget_tree;

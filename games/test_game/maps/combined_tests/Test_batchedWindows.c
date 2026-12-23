@@ -43,13 +43,13 @@ int main(void) {
 
     bbWidgets_list(&gui_app,NULL);
 
-    sfRenderWindow_setActive(gui_app.windows[0].window, sfTrue);
-    sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[0].window, sfFalse);
-    sfRenderWindow_setFramerateLimit(gui_app.windows[0].window,0);
+    sfWindow_setActive(gui_app.windows[0].window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(gui_app.windows[0].window, sfFalse);
+    sfWindow_setFramerateLimit(gui_app.windows[0].window,0);
 
-    sfRenderWindow_setActive(gui_app.windows[1].window, sfTrue);
-    sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[1].window, sfFalse);
-    sfRenderWindow_setFramerateLimit(gui_app.windows[1].window,0);
+    sfWindow_setActive(gui_app.windows[1].window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(gui_app.windows[1].window, sfFalse);
+    sfWindow_setFramerateLimit(gui_app.windows[1].window,0);
 
 
 
@@ -61,8 +61,8 @@ int main(void) {
     bbProfiling_newClock(render_time2);
     bbProfiling_newClock(display);
 
-    for (U32 i = 0; i < 100; i++){
-    //while (1) {
+    //for (U32 i = 0; i < 100; i++){
+    while (1) {
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
         for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
 
@@ -70,7 +70,7 @@ int main(void) {
 
             sfEvent event;
 
-            while (sfRenderWindow_pollEvent(gui_app.windows[i].window, &event)) {
+            while (sfWindow_pollEvent(gui_app.windows[i].window, &event)) {
                 if (event.type == sfEvtClosed)
                     exit(0);
 
@@ -93,7 +93,7 @@ int main(void) {
                     gui_app.windows[i].height = new_height;
 
                     sfView* view = sfView_createFromRect(visibleArea);
-                    sfRenderWindow_setView(gui_app.windows[i].window, view);
+                    //sfWindow_setView(gui_app.windows[i].window, view);
                     sfView_destroy(view);
 
                     bbWindow_resizeWidgets(&gui_app, i, new_height, new_width);

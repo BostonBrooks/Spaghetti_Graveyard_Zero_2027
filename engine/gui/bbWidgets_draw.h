@@ -9,7 +9,7 @@ typedef struct bbRenderingBuffers bbRenderingBuffers;
 typedef struct bbDrawFunction_cl {
     bbGUI_app* gui_app;
     bbWidgets* widgets;
-    sfRenderWindow* window;
+    sfWindow* window;
     bbRenderingBuffers* rendering_buffers;
     U32 window_height;
     U32 window_width;

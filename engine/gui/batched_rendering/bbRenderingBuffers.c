@@ -38,7 +38,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     rendering_cl.rendering_buffers = rendering_buffers;
     rendering_cl.rendering_environment = rendering_environment;
 
-    sfBool active = sfRenderWindow_setActive(window->window, sfTrue);
+    sfBool active = sfWindow_setActive(window->window, sfTrue);
     //bbDebug("active = %d\n", active);
     glClearColor(0.2f, 0.2f, 0.2f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
