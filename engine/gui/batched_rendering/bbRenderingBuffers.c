@@ -7,6 +7,8 @@
 #include "engine/gui/bbScreenCoords.h"
 #include "engine/gui/batched_rendering/bbRenderingBuffers.h"
 
+#include "engine/graphics/windows/bbGraphicsWindow.h"
+
 
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {
     bbArray_init(&rendering_buffers->draw_buffer_array);
@@ -26,7 +28,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
 
     bbDrawFunction_cl draw_cl;
 
-    draw_cl.window = window->window;
+    draw_cl.window = window->graphicsWindow->window;
     draw_cl.widgets = &gui_app->widgets;
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
@@ -38,7 +40,7 @@ bbFlag bbRenderingBuffers_render(bbRenderingBuffers *rendering_buffers,
     rendering_cl.rendering_buffers = rendering_buffers;
     rendering_cl.rendering_environment = rendering_environment;
 
-    sfBool active = sfWindow_setActive(window->window, sfTrue);
+    sfBool active = sfWindow_setActive(window->graphicsWindow->window, sfTrue);
     //bbDebug("active = %d\n", active);
     glClearColor(0.2f, 0.2f, 0.2f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);

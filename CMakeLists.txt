@@ -106,6 +106,7 @@ add_library(bbEngine STATIC
         engine/gui/batched_rendering/bbRenderingBuffers.c
         engine/gui/batched_rendering/bbRenderingEnvironment.c
         engine/gui/draw_functions/bbDrawFunction_batched.c
+        engine/graphics/windows/bbGraphicsWindow.c
 )
 
 # Allow includes relative to the repository root

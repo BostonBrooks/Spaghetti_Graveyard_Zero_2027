@@ -10,57 +10,22 @@
 #include "engine/common/bbString.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/gui/bbWidgets_draw.h"
+#include "engine/graphics/windows/bbGraphicsWindow.h"
 
 
 
 bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name)
 {
     bbAssert(index < BB_MAX_WINDOWS, "I've only allocated spase for 4 windows!\n");
-    bbAssert(gui_app->windows[index].window == NULL, "window at index %u already initialized!\n", index);
-
-    sfVideoMode mode;
-#ifdef BB_CSFML3
-    mode.size.x = width;
-    mode.size.y = height;
-    mode.bitsPerPixel = 32;
-#endif
-#ifndef BB_CSFML3
-    mode.height = height;
-    mode.width = width;
-    mode.bitsPerPixel = 32;
-#endif
-
-    sfWindow* window;
-#ifdef BB_CSFML3
-    window = sfRenderWindow_create(mode, name, sfResize | sfClose,sfWindowed, NULL);
-#endif
-#ifndef BB_CSFML3
-
-    bbHack();
-
-    sfContextSettings settings = {0};
-
-    settings.depthBits = 24;
-    settings.stencilBits = 8;
-    settings.majorVersion = 4;
-    settings.minorVersion = 6;
-    settings.attributeFlags = sfContextDefault;
-
-
-    window = sfWindow_create(mode, name, sfResize | sfClose, &settings);
-#endif
-    bbAssert(window != NULL, "sfWindow_create() failed\n");
-
     bbFlag flag = bbTree_init(&gui_app->windows[index].widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
-    
+    bbGraphicsWindow_new(&gui_app->windows[index].graphicsWindow, height, width, name);
 
     bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
     bbRenderingEnvironment_init(&gui_app->windows[index].rendering_environment);
 
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
-    gui_app->windows[index].window = window;
     gui_app->windows[index].width = width;
     gui_app->windows[index].height = height;
 
@@ -68,7 +33,7 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 
     glClearColor(1.f, 0.f, 1.f, 1.f);
     glClear(GL_COLOR_BUFFER_BIT);
-    sfWindow_display(window);
+    sfWindow_display(gui_app->windows[index].graphicsWindow->window);
 
     return bbSuccess;
 }
@@ -79,7 +44,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
 
     bbDrawFunction_cl draw_cl;
 
-    draw_cl.window = window->window;
+    draw_cl.window = window->graphicsWindow->window;
     draw_cl.widgets = &gui_app->widgets;
     draw_cl.gui_app = gui_app;
     draw_cl.window_height = window->height;
@@ -99,7 +64,7 @@ bbFlag bbWindows_draw(bbGUI_app *gui_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].window != NULL)
+        if (gui_app->windows[i].graphicsWindow != NULL)
         {
             bbWindow_draw(gui_app, i);
         }
@@ -112,9 +77,9 @@ bbFlag bbWindows_display(bbGUI_app *gui_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].window != NULL)
+        if (gui_app->windows[i].graphicsWindow != NULL)
         {
-            sfWindow_display(gui_app->windows[i].window);
+            sfWindow_display(gui_app->windows[i].graphicsWindow->window);
         }
     }
 
@@ -164,7 +129,7 @@ bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index) {
 bbFlag bbWindows_render(bbGUI_app *gui_app){
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
-        if (gui_app->windows[i].window != NULL)
+        if (gui_app->windows[i].graphicsWindow != NULL)
         {
             bbWindow_render(gui_app, i);
         }

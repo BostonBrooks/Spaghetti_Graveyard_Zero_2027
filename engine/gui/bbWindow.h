@@ -13,12 +13,12 @@
 #include "engine/storage/tree/bbTree.h"
 
 typedef struct bbGUI_app bbGUI_app;
-
+typedef struct bbGraphicsWindow bbGraphicsWindow;
 
 typedef struct bbWindow
 {
     char name[KEY_LENGTH];
-    sfWindow *window;
+    bbGraphicsWindow *graphicsWindow;
     U32 height;
     U32 width;
     bbTree widget_tree;

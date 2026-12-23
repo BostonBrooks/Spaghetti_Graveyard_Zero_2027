@@ -4,6 +4,7 @@
 #include "engine/dependencies/CSFML.h"
 
 #include "bbGUI.h"
+#include "engine/graphics/windows/bbGraphicsWindow.h"
 
 
 bbTreeVisibility visibility_func (bbTree* tree, void* element, void* cl) {
@@ -49,7 +50,7 @@ bbFlag bbWidgets_list(bbGUI_app* gui_app, void* render_target) {
 
     for (int i = 0; i < BB_MAX_WINDOWS; i++) {
 
-        if (gui_app->windows[i].window == NULL) continue;
+        if (gui_app->windows[i].graphicsWindow == NULL) continue;
         bbDrawFunction_cl args = {
             .gui_app = gui_app,
             .widgets = &gui_app->widgets,
