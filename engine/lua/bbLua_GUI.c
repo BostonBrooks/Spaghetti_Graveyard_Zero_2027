@@ -89,8 +89,8 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
         return luaL_error(L, "Failed to lookup widget", window_key);
 
     U32 index;
-    bbNotHere("Window lookup not implemented");
-    //flag = (bbWindow_lookup(gui_app, &index, window_key));
+    //bbNotHere("Window lookup not implemented");
+    flag = (bbWindow_lookup(gui_app, &index, window_key));
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to lookup window '%s'", window_key);
 
@@ -227,6 +227,31 @@ static int bbLuaGui_addBatched(lua_State* L)
 
     return 0;
 }
+
+
+
+static int bbLuaGui_addTest(lua_State* L)
+{
+    bbGUI_app* gui_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+
+
+    bbHandle widget_handle;
+    bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
+    if (flag != bbSuccess)
+        return luaL_error(L,"Failed to lookup widget");
+
+    bbWidget* widget;
+    flag = bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
+    if (flag != bbSuccess)
+        return luaL_error(L,"Failed to lookup widget");
+
+    flag = bbWidget_addDrawFunction_test(widget);
+    if (flag != bbSuccess)
+        return luaL_error(L,"Failed to set widget draw function");
+    return 0;
+}
 static int bbLuaGui_initWindow(lua_State* L)
 {
 
@@ -258,6 +283,7 @@ static const luaL_Reg guiFunctions[] =
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addBatched", bbLuaGui_addBatched},
+    {"addTest", bbLuaGui_addTest},
     {NULL, NULL}
 };
 

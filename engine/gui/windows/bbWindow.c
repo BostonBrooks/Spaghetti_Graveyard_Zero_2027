@@ -3,6 +3,7 @@
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/windows/bbGraphicsWindow.h"
 #include "engine/gui/bbGUI_app.h"
+#include "engine/gui/widgets/bbWidgets_draw.h"
 
 
 bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name) {
@@ -18,6 +19,8 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* 
 
     bbAssert(window != NULL);
 
+    bbStr_setStr(window->name, name, KEY_LENGTH);
+
     bbFlag flag = bbTree_init(&window->widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
@@ -31,4 +34,47 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* 
 
     return bbSuccess;
 
+}
+
+
+bbFlag bbWindows_draw(bbGUI_app *gui_app)
+{
+    for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
+    {
+        if (gui_app->windows[i] != NULL)
+        {
+            bbWindow_draw(gui_app, i);
+        }
+    }
+
+    return bbSuccess;
+}
+
+bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
+{
+    bbWindow* window = gui_app->windows[index];
+
+    bbDrawFunction_cl draw_cl;
+
+    draw_cl.window = window;
+    draw_cl.gui_app = gui_app;
+
+    return bbWidgets_draw(
+        gui_app,
+        &window->widget_tree,
+        bbWidgets_draw_fn,
+        &draw_cl);
+}
+
+bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
+
+    for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
+        if (gui_app->windows[i] == NULL) {continue;}
+        if (strcmp(gui_app->windows[i]->name, window_key) == 0) {
+            *index = i;
+            return bbSuccess;
+        }
+    }
+
+    return bbFail;
 }

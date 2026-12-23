@@ -77,6 +77,10 @@ add_library(bbEngine STATIC
         engine/storage/segmented/bbSegmentedList.c
         engine/gui/widgets/bbWidgets.c
         engine/gui/windows/bbWindow.c
+
+        engine/gui/drawfunctions/bbDrawFunctions.c
+        engine/gui/widgets/bbWidget_addDrawFunction.c
+        engine/gui/widgets/bbWidgets_draw.c
         engine/storage/tree/bbTree.c
 
         engine/lua/bbLua_GUI.c

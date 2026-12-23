@@ -11,4 +11,7 @@ bbFlag bbWidget_addDrawFunction_batched(
     bbWidget* widget,
     bbWidgetSprite_ref sprite_ref);
 
+bbFlag bbWidget_addDrawFunction_test(
+    bbWidget* widget);
+
 #endif // BBWIDGET_

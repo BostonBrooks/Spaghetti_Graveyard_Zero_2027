@@ -1,6 +1,7 @@
 #ifndef BB_DRAWFUNCTIONS_H
 #define BB_DRAWFUNCTIONS_H
-
+#include "engine/gui/widgets/bbWidgets.h"
+#include "engine/gui/windows/bbWindow.h"
 
 
 typedef struct bbDrawTarget bbDrawTarget;

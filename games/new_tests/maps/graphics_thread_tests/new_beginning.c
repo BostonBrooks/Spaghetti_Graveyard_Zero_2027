@@ -11,6 +11,7 @@
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
 #include "engine/graphics/batched_rendering/bbRenderTarget.h"
+#include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 #include "engine/lua/bbLuaHelpers.h"
 #include "engine/lua/bbLua_app.h"
@@ -46,21 +47,17 @@ int main(void) {
     bbAssert(!bbWindow_new(
         &gui_app,0,
         480, 720,
-        "second test window"));
+        "MAIN"));
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-
-    bbWidget* widget = NULL;
-    bbHandle widget_handle;
-    bbAssert(!bbWidget_newEmpty(&gui_app, &widget, &widget_handle, "ROOT"));
-    bbAssert(!bbWidgetHandle_setRoot(&gui_app, 0, widget_handle));
-
-    bbScreenPointsRect rect = {.position ={.x = 0,.y = 0}, .size = {.x = 256, .y = 256}};
-    bbAssert(!bbWidgetHandle_setRect(&gui_app, widget_handle, rect));
+    bbLua_doFile(lua_app.L, "lua_scripts/load_widgets.lua");
 
 
     printf("Widget successfully spawned\n");
+
+    bbWindows_draw(&gui_app);
+
 sfSleep(sfSeconds(2.f));
 
 }

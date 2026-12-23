@@ -19,7 +19,7 @@ bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app) {
     //graphics_app->gui_app = gui;
 
 
-    //bbDrawFunctions_init(&gui->draw_functions);
+    bbDrawFunctions_init(&gui->draw_functions);
 
 
     bbFlag flag = bbWidgets_init(gui,&gui->widgets);
