@@ -220,10 +220,10 @@ static int bbLuaGui_addBatched(lua_State* L)
 
 
     bbNotImplemented();
-    // bbWidget_addDrawFunction_batched(
-    //     &gui_app->draw_functions,
-    //     widget,
-    //     sprite_ref);
+    bbWidget_addDrawFunction_batched(
+        &gui_app->draw_functions,
+        widget,
+        sprite_ref);
 
     return 0;
 }

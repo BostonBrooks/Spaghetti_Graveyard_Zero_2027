@@ -57,6 +57,11 @@ int main(void) {
     printf("Widget successfully spawned\n");
 
     bbWindows_draw(&gui_app);
+    bbGraphicsWindows_batch(&graphics_app);
+
+    bbGraphicsWindows_render(&graphics_app);
+
+    bbGraphicsWindows_display(&graphics_app);
 
 sfSleep(sfSeconds(2.f));
 

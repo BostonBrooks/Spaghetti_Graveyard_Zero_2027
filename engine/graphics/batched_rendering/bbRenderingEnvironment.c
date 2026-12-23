@@ -2,6 +2,7 @@
 #include "engine/gui/bbScreenCoords.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbDiagnostics.h"
+#include "engine/graphics/bbGraphics_app.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
@@ -91,8 +92,9 @@ GLuint createProgram(void) {
 }
 
 
-bbFlag bbRenderingEnvironment_init(bbRenderingEnvironment *rendering_environment) {
+bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvironment *rendering_environment) {
 
+    sfContext_setActive(graphics_app->default_context, sfTrue);
     rendering_environment->program = createProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
 

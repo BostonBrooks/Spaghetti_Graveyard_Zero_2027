@@ -10,6 +10,7 @@
 
 #define sfTrue true
 #define sfFalse false
+#define sfBool bool
 #endif
 
 #ifndef BB_CSFML3

@@ -27,7 +27,12 @@ bbFlag bbGraphicsWindow_new(
     U32 index, U32 height, U32 width, char* name);
 
 
+bbFlag bbGraphicsWindow_batch(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbGraphicsWindows_batch(bbGraphics_app* graphics_app);
+
 bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbGraphicsWindows_render(bbGraphics_app* graphics_app);
+
+bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app);
 #endif //BB_GRAPHICS_WINDOW_H

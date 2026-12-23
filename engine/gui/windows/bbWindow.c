@@ -19,6 +19,9 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* 
 
     bbAssert(window != NULL);
 
+    window->height = height;
+    window->width = width;
+
     bbStr_setStr(window->name, name, KEY_LENGTH);
 
     bbFlag flag = bbTree_init(&window->widget_tree,gui_app->widgets.pool, offsetof(bbWidget,node));

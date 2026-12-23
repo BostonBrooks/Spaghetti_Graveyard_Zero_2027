@@ -6,10 +6,22 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
 
     sfVideoMode mode;
 
+#ifdef BB_CSFML3
+    mode.size.x = width;
+    mode.size.y = height;
+    mode.bitsPerPixel = 32;
+#endif
+#ifndef BB_CSFML3
     mode.height = height;
     mode.width = width;
     mode.bitsPerPixel = 32;
+#endif
 
+    sfWindow* window;
+#ifdef BB_CSFML3
+    window = sfWindow_create(mode, name, sfResize | sfClose,sfWindowed, NULL);
+#endif
+#ifndef BB_CSFML3
     sfContextSettings settings = {0};
 
     settings.depthBits = 24;
@@ -18,8 +30,8 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
     settings.minorVersion = 6;
     settings.attributeFlags = sfContextDefault;
 
-    sfWindow *window = sfWindow_create(mode, "name", sfResize | sfClose, &settings);
-
+    window = sfWindow_create(mode, "name", sfResize | sfClose, &settings);
+#endif //BB_CSFML3
     sfContext* context = graphics_app->default_context;
 
     sfContext_setActive(context, sfTrue);
@@ -28,7 +40,7 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
     glCreateTextures(GL_TEXTURE_2D, 1, &texture);
 
     glTextureStorage2D(
-        texture,1,GL_RGBA8,mode.width,mode.height);
+        texture,1,GL_RGBA8,width,height);
 
     GLuint fbo;
     glCreateFramebuffers(1, &fbo);
@@ -58,8 +70,8 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
 
     glBlitNamedFramebuffer(
         fbo2, 0,
-        0, 0, mode.width, mode.height,
-        0, 0, mode.width, mode.height,
+        0, 0, width, height,
+        0, 0, width, height,
         GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
     sfWindow_display(window);

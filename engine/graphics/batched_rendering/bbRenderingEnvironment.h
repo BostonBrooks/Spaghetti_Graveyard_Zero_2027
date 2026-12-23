@@ -4,6 +4,8 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
 
+typedef struct bbGraphics_app bbGraphics_app;
+
 typedef struct {
     GLuint vao;
     GLuint vbo;
@@ -11,8 +13,7 @@ typedef struct {
     GLint layer_location;
 } bbRenderingEnvironment;
 
-
-bbFlag bbRenderingEnvironment_init(bbRenderingEnvironment *rendering_environment);
+bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvironment *rendering_environment);
 
 
 
