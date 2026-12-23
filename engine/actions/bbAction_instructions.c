@@ -3,7 +3,7 @@
 #include "bbAction.h"
 #include "engine/core/bbCore_integrity.h"
 #include "engine/storage/segmented/bbSegmentedList.h"
-#include "games/test_game/code/set_string.h"
+#include "games/old_tests/code/set_string.h"
 
 
 bbFlag bbCI_checkActions(
