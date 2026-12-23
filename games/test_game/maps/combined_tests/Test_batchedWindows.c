@@ -37,24 +37,17 @@ int main(void) {
 
 
 
-    bbRenderingEnvironment rendering_environment0, rendering_environment1;
 
 
 
 
     bbWidgets_list(&gui_app,NULL);
 
-    sfBool active = sfRenderWindow_setActive(gui_app.windows[0].window, sfTrue);
-    bbDebug("active = %d\n", active);
-
-
-    bbRenderingEnvironment_init(&rendering_environment0);
+    sfRenderWindow_setActive(gui_app.windows[0].window, sfTrue);
     sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[0].window, sfFalse);
     sfRenderWindow_setFramerateLimit(gui_app.windows[0].window,0);
 
-    active = sfRenderWindow_setActive(gui_app.windows[1].window, sfTrue);
-    bbDebug("active = %d\n", active);
-    bbRenderingEnvironment_init(&rendering_environment1);
+    sfRenderWindow_setActive(gui_app.windows[1].window, sfTrue);
     sfRenderWindow_setVerticalSyncEnabled(gui_app.windows[1].window, sfFalse);
     sfRenderWindow_setFramerateLimit(gui_app.windows[1].window,0);
 
@@ -124,26 +117,11 @@ int main(void) {
         bbProfiling_stopClock(draw_time);
         bbProfiling_startClock(render_time);
 
-        bbRenderingBuffers_render(&gui_app.windows[0].rendering_buffers,
-                                  &rendering_environment0,
-                                  &gui_app, 0);
-        bbAssert(glGetError() == GL_NO_ERROR);
-        bbRenderingBuffers_clear(&gui_app.windows[0].rendering_buffers);
+
+        bbWindows_render(&gui_app);
         bbAssert(glGetError() == GL_NO_ERROR);
 
         bbProfiling_stopClock(render_time);
-
-
-        bbProfiling_startClock(render_time2);
-
-        bbRenderingBuffers_render(&gui_app.windows[1].rendering_buffers,
-                                  &rendering_environment1,
-                                  &gui_app, 1);
-        bbAssert(glGetError() == GL_NO_ERROR);
-        bbRenderingBuffers_clear(&gui_app.windows[1].rendering_buffers);
-
-        bbAssert(glGetError() == GL_NO_ERROR);
-        bbProfiling_stopClock(render_time2);
 
 
         bbProfiling_startClock(display);

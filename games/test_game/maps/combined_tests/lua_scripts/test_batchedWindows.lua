@@ -12,7 +12,7 @@ function load_widgets()
     local root = gui.newEmpty('ROOT')
     gui.windowSetRoot("Main", root)
     gui.setColor(root,Color.White)
-    for i = 0, 5000 do
+    for i = 1, 5 do
         local w = gui.newEmpty('ANON')
         gui.setParent(w, root)
         gui.setColor(w,Color.Cyan)
@@ -24,7 +24,7 @@ function load_widgets()
     local root = gui.newEmpty('ROOT2')
     gui.windowSetRoot("Secondary", root)
     gui.setColor(root,Color.White)
-    for i = 0, 5000 do
+    for i = 1, 5 do
         local w = gui.newEmpty('ANON')
         gui.setParent(w, root)
         gui.setColor(w,Color.Cyan)

@@ -23,6 +23,7 @@ typedef struct bbWindow
     U32 width;
     bbTree widget_tree;
     bbRenderingBuffers rendering_buffers;
+    bbRenderingEnvironment rendering_environment;
 } bbWindow;
 
 
@@ -31,6 +32,8 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key);
 bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
 bbFlag bbWindows_draw(bbGUI_app *gui_app);
+bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index);
+bbFlag bbWindows_render(bbGUI_app *gui_app);
 bbFlag bbWindows_display(bbGUI_app *gui_app);
 
 bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 index, U32 height, U32 width);

@@ -55,7 +55,7 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
     bbRenderingBuffers_init(&gui_app->windows[index].rendering_buffers);
-
+    bbRenderingEnvironment_init(&gui_app->windows[index].rendering_environment);
     bbStr_setStr(gui_app->windows[index].name, name, KEY_LENGTH);
     gui_app->windows[index].window = window;
     gui_app->windows[index].width = width;
@@ -141,6 +141,27 @@ bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 window, U32 height, U32 wi
     if (lua_pcall(L, 3, 0, 0) != LUA_OK) {
         fprintf(stderr, "Lua error: %s\n", lua_tostring(L, -1));
         lua_pop(L, 1);
+    }
+
+    return bbSuccess;
+}
+
+
+bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index) {
+    bbRenderingBuffers_render(&gui_app->windows[index].rendering_buffers,
+                          &gui_app->windows[index].rendering_environment,
+                          gui_app, index);
+    bbAssert(glGetError() == GL_NO_ERROR);
+    bbRenderingBuffers_clear(&gui_app->windows[index].rendering_buffers);
+}
+
+bbFlag bbWindows_render(bbGUI_app *gui_app){
+    for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
+    {
+        if (gui_app->windows[i].window != NULL)
+        {
+            bbWindow_render(gui_app, i);
+        }
     }
 
     return bbSuccess;
