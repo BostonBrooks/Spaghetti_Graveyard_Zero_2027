@@ -3,21 +3,12 @@
 
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
-#include "engine/common/bbDynamicArray.h"
-
-typedef struct {
-    float vertices[24];
-} bbVertexBuffer_element;
-
-typedef bbDynamicArray(bbVertexBuffer_element) bbVertexBuffer_Array;
-
 
 typedef struct {
     GLuint vao;
     GLuint vbo;
     GLuint program;
     GLint layer_location;
-    bbVertexBuffer_Array vertex_buffer_array;
 } bbRenderingEnvironment;
 
 

@@ -3,16 +3,18 @@
 
 #include  "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
+#include "engine/storage/tree/bbTree.h"
 typedef struct bbGUI_app bbGUI_app;
+typedef struct bbGraphicsWindow bbGraphicsWindow;
 
 typedef struct bbWindow
 {
-//    char name[KEY_LENGTH];
-//    bbGraphicsWindow *graphics_window;
-//    U32 height;
-//    U32 width;
-//    bbTree widget_tree;
-//    bbRenderingBuffers rendering_buffers;
+    char name[KEY_LENGTH];
+    U32 height;
+    U32 width;
+    bbTree widget_tree;
+    bbGraphicsWindow* graphics_window;
+
 } bbWindow;
 
 
@@ -21,9 +23,6 @@ bbFlag bbWindow_init(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char*
 bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key);
 bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
 bbFlag bbWindows_draw(bbGUI_app *gui_app);
-bbFlag bbWindow_render(bbGUI_app *gui_app, U32 index);
-bbFlag bbWindows_render(bbGUI_app *gui_app);
-bbFlag bbWindows_display(bbGUI_app *gui_app);
 
 bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 index, U32 height, U32 width);
 

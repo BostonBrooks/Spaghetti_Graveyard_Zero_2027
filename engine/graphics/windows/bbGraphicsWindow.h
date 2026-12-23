@@ -3,13 +3,26 @@
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
 #include "engine/dependencies/CSFML.h"
+#include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
+
+typedef struct bbGraphics_app bbGraphics_app;
 
 typedef struct bbGraphicsWindow {
 
-    sfWindow *window;
+
+    char name[KEY_LENGTH];
+    U32 height;
+    U32 width;
+
+    bbRenderingBuffers rendering_buffers;
+    bbRenderingEnvironment rendering_environment;
 
 } bbGraphicsWindow;
 
 bbFlag bbGraphicsWindow_new(bbGraphicsWindow** graphics_window, U32 height, U32 width, char* name);
 
+
+bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbGraphicsWindows_render(bbGraphics_app* graphics_app);
+bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app);
 #endif //BB_GRAPHICS_WINDOW_H
