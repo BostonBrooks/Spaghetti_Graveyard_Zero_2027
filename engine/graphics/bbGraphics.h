@@ -34,7 +34,7 @@ typedef struct bbGraphics_app{
     //each lookup table has a name
     bbDictionary* widget_sprites_names;
 
-    //bbGraphicsWindow** graphics_windows;
+    sfContext* default_context;
 
 } bbGraphics_app ;
 

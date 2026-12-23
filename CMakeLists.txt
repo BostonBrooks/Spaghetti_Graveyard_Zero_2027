@@ -120,8 +120,19 @@ target_include_directories(bbEngine PUBLIC
 
 
 add_executable(Hello_World
-        games/new_tests/stand_alone_tests/Hello_World.c
+        games/new_tests/maps/stand_alone_tests/Hello_World.c
 )
 target_link_libraries(Hello_World PRIVATE
+        bbEngine
+)
+
+
+###################################################
+
+
+add_executable(New_Beginning
+        games/new_tests/maps/graphics_thread_tests/new_beginning.c
+)
+target_link_libraries(New_Beginning PRIVATE
         bbEngine
 )
