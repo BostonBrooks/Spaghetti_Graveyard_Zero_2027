@@ -127,6 +127,7 @@ add_library(bbGraphics STATIC
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c
         engine/graphics/windows/bbGraphicsWindow_resize.c
+        engine/graphics/offscreen_buffers/bbOffscreenBuffers.c
 )
 
 # Allow includes relative to the repository root

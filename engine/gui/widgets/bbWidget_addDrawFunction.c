@@ -18,7 +18,7 @@ bbFlag bbWidget_addDrawFunction_batched(
 
 
     bbFrame frame;
-    bbHack("Drawfunction is hard coded");
+    bbHack("Drawfunction is hard coded\n");
     frame.draw_function = 1;
     frame.widget_sprite = sprite_ref;
 
@@ -36,7 +36,7 @@ bbFlag bbWidget_addDrawFunction_viewport(
 
 
     bbFrame frame;
-    bbHack("Drawfunction is hard coded");
+    bbHack("Drawfunction is hard coded\n");
     frame.draw_function = 2;
     frame.texture = texture;
     bbArray_push(&widget->frames,frame);

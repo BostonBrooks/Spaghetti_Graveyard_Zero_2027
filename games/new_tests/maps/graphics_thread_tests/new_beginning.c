@@ -21,6 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
+#include "engine/graphics/offscreen_buffers/bbOffscreenBuffers.h"
 
 int main(void) {
 
@@ -75,96 +76,51 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    sfContext_setActive(graphics_app.default_context, sfTrue);
-    {
-        GLuint texture, framebuffer;
+    bbOffscreenBuffers offscreen_buffers;
+    bbOffscreenBuffers_init(&offscreen_buffers);
 
-        glCreateTextures(GL_TEXTURE_2D, 1, &texture);
+    bbOffscreenBuffer* buffer1;
 
-        glTextureStorage2D(
-            texture, 1, GL_RGBA8, 64, 64);
+    bbOffscreenBuffer_new(&offscreen_buffers,&buffer1,NULL,
+        64,64,"BUFFER1");
 
-        glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    bbHandle widget_ptr_handle;
+    bbAssert(
+        !bbDictionary_lookup(
+            gui_app.widgets.dict,
+            "ROOT",
+            &widget_ptr_handle,
+            NULL)
+    );
 
-        glCreateFramebuffers(1, &framebuffer);
+    bbAssert(!
+        bbWidget_addDrawFunction_viewport(
+            &gui_app.draw_functions,
+            widget_ptr_handle.ptr,
+            buffer1->texture_id)
+    );
 
-        glNamedFramebufferTexture(
-            framebuffer,
-            GL_COLOR_ATTACHMENT0,
-            texture,
-            0);
+    bbOffscreenBuffer* buffer2;
 
-        bbAssert(
-            glCheckNamedFramebufferStatus(framebuffer, GL_FRAMEBUFFER)
-            == GL_FRAMEBUFFER_COMPLETE);
+    bbOffscreenBuffer_new(&offscreen_buffers,&buffer2,NULL,
+        64,64,"BUFFER2");
 
-        const float blue[] = {0.f, 0.f, 1.f, 1.f};
+    bbHandle widget_ptr_handle2;
+    bbAssert(
+        !bbDictionary_lookup(
+            gui_app.widgets.dict,
+            "CHILD",
+            &widget_ptr_handle2,
+            NULL)
+    );
 
-        glClearNamedFramebufferfv(
-            framebuffer, GL_COLOR, 0, blue);
+    bbAssert(!
+        bbWidget_addDrawFunction_viewport(
+            &gui_app.draw_functions,
+            widget_ptr_handle2.ptr,
+            buffer2->texture_id)
+    );
 
-        bbHandle widget_ptr_handle;
-        bbAssert(
-            !bbDictionary_lookup(
-                gui_app.widgets.dict,
-                "ROOT",
-                &widget_ptr_handle,
-                NULL)
-        );
-
-        bbAssert(!
-            bbWidget_addDrawFunction_viewport(
-                &gui_app.draw_functions,
-                widget_ptr_handle.ptr,
-                texture)
-        );
-    }
-
-    {
-        GLuint texture, framebuffer;
-
-        glCreateTextures(GL_TEXTURE_2D, 1, &texture);
-
-        glTextureStorage2D(
-            texture, 1, GL_RGBA8, 64, 64);
-
-        glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-        glCreateFramebuffers(1, &framebuffer);
-
-        glNamedFramebufferTexture(
-            framebuffer,
-            GL_COLOR_ATTACHMENT0,
-            texture,
-            0);
-
-        bbAssert(
-            glCheckNamedFramebufferStatus(framebuffer, GL_FRAMEBUFFER)
-            == GL_FRAMEBUFFER_COMPLETE);
-
-        const float red[] = {1.f, 0.f, 0.f, 0.5f};
-
-        glClearNamedFramebufferfv(
-            framebuffer, GL_COLOR, 0, red);
-
-        bbHandle widget_ptr_handle;
-        bbAssert(
-            !bbDictionary_lookup(
-                gui_app.widgets.dict,
-                "CHILD",
-                &widget_ptr_handle,
-                NULL)
-        );
-
-        bbAssert(!
-            bbWidget_addDrawFunction_viewport(
-                &gui_app.draw_functions,
-                widget_ptr_handle.ptr,
-                texture)
-        );
-    }
     printf("Widget successfully spawned\n");
 
 
@@ -184,7 +140,9 @@ int main(void) {
         bbWindows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);
 
+        bbDebug();
         bbGraphicsWindows_drawViewport(&graphics_app);
+        bbDebug();
 
         bbProfiling_startClock(batch_time);
         bbGraphicsWindows_batch(&graphics_app);
