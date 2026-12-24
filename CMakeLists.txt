@@ -53,6 +53,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
             -O0
             -g
             -fsanitize=address,undefined
+            -Werror=return-type
     )
     add_link_options(
             -fsanitize=address,undefined
@@ -66,22 +67,36 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
             -flto
     )
 endif()
-# Engine library
-add_library(bbEngine STATIC
+
+
+# Storage library
+add_library(bbStorage STATIC
 
         engine/storage/dictionary/bbDictionary.c
         engine/storage/segmented/bbSegmentedPool.c
-        engine/gui/bbGUI_app.c
         engine/storage/heap/bbHeap.c
         engine/storage/segmented/bbSegmentedList_sort.c
         engine/storage/segmented/bbSegmentedList.c
+        engine/storage/tree/bbTree.c
+
+)
+
+# Allow includes relative to the repository root
+target_include_directories(bbStorage PUBLIC
+        ${PROJECT_SOURCE_DIR}
+        ${LUA_LIBRARIES}
+)
+
+# Engine library
+add_library(bbEngine STATIC
+
+        engine/gui/bbGUI_app.c
         engine/gui/widgets/bbWidgets.c
         engine/gui/windows/bbWindow.c
 
         engine/gui/drawfunctions/bbDrawFunctions.c
         engine/gui/widgets/bbWidget_addDrawFunction.c
         engine/gui/widgets/bbWidgets_draw.c
-        engine/storage/tree/bbTree.c
 
         engine/lua/bbLua_GUI.c
         engine/lua/bbLua_graphics.c
@@ -95,6 +110,10 @@ add_library(bbEngine STATIC
 target_include_directories(bbEngine PUBLIC
         ${PROJECT_SOURCE_DIR}
         ${LUA_LIBRARIES}
+)
+
+target_link_libraries(bbEngine PRIVATE
+        bbStorage
 )
 
 

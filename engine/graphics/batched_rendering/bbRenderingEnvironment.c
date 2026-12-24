@@ -1,5 +1,4 @@
 #include "bbRenderingBuffers.h"
-#include "engine/gui/bbScreenCoords.h"
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/bbGraphics_app.h"

@@ -32,4 +32,6 @@ bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app) {
 bbFlag bbGUI_quit(bbGUI_app* gui)
 {
     bbNotImplemented();
+
+    return bbFail;
 }

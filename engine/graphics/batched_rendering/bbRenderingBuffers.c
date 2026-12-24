@@ -4,7 +4,6 @@
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
-#include "engine/gui/bbScreenCoords.h"
 
 
 #include "engine/graphics/windows/bbGraphicsWindow.h"

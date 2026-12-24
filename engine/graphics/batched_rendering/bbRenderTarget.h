@@ -4,7 +4,6 @@
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
 #include "engine/dependencies/CSFML.h"
-#include "engine/graphics/bbGraphics_app.h"
 
 typedef struct bbGraphics_app bbGraphics_app;
 

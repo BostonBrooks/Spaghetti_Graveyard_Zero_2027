@@ -20,7 +20,6 @@ bbTreeVisibility visibility_func (bbTree* tree, void* element, void* cl) {
 
 bbFlag bbWidgets_list_fn(bbTree* tree, void* element, void* cl) {
 
-    bbDebug();
     bbWidget* widget = (bbWidget*) element;
     bbDrawFunction_cl* args = (bbDrawFunction_cl*) cl;
     char key[32];
@@ -100,11 +99,9 @@ bbFlag bbWidgets_draw(
         visibility_func,
         NULL);
 
-    bbAssert(glGetError() == GL_NO_ERROR);
 
     if (flag == bbFail) return bbFail;
 
-    //sfRenderWindow_display(render_target->window);
 
 
     return bbSuccess;

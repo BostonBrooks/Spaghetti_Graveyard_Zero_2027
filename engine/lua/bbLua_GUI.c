@@ -296,4 +296,5 @@ bbFlag bbLuaGUI_register(bbLua_app* lua_app) {
     luaL_setfuncs(L,guiFunctions,1);
     lua_setglobal(L, "gui");
 
+    return bbSuccess;
 }

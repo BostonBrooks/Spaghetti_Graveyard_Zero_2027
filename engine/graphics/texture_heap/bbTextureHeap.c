@@ -274,10 +274,10 @@ bbFlag bbTextureHeap_freeTexture(
     bbHandle texture_handle) {
     bbTextureHeap_element *texture_element;
 
-    bbSegmentedPool_lookup(
+    bbTry(bbSegmentedPool_lookup(
         heap->texture_pool,
         texture_handle,
-        (void **) &texture_element);
+        (void **) &texture_element));
 
     U32 segment_index = texture_element->segment_index;
     U32 array_layer = texture_element->array_layer;
@@ -375,4 +375,6 @@ bbFlag bbTextureHeap_uploadImage(
 
 bbFlag bbTextureHeap_destroy(bbTextureHeap *heap) {
     bbNotImplemented();
+
+    return bbSuccess;
 }

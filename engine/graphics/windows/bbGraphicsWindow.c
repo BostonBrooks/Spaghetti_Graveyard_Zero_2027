@@ -1,5 +1,7 @@
 #include "engine/graphics/windows/bbGraphicsWindow.h"
 
+#include "engine/graphics/bbGraphics_app.h"
+
 
 bbFlag bbGraphicsWindow_new(
     bbGraphics_app* graphics_app,

@@ -114,7 +114,7 @@ bbFlag bbWidgetHandle_setRect(bbGUI_app* gui_app, bbHandle widget_handle, bbScre
 bbFlag bbWidgetHandle_setColor(bbGUI_app* gui_app, bbHandle widget_handle, sfColor color)
 {
     bbWidget *widget;
-    bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
+    bbTry(bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget));
     widget->color = color;
     return bbSuccess;
 }

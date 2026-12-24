@@ -22,7 +22,7 @@ typedef struct bbGraphicsWindow bbGraphicsWindow;
 typedef struct bbGraphics_app{
 
     //bbGUI_app* gui_app;
-    bbLua_app* lua_graphics;
+    //bbLua_app* lua_graphics;
 
     sfContext* default_context;
     //This is the heap that stores texture data
