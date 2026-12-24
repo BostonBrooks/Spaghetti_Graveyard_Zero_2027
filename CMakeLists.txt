@@ -89,8 +89,8 @@ target_include_directories(bbStorage PUBLIC
 
 
 
-# Engine library
-add_library(bbEngine STATIC
+# Lua library
+add_library(bbLua STATIC
 
 
 
@@ -102,13 +102,13 @@ add_library(bbEngine STATIC
 )
 
 # Allow includes relative to the repository root
-target_include_directories(bbEngine PUBLIC
+target_include_directories(bbLua  PUBLIC
         ${PROJECT_SOURCE_DIR}
         ${LUA_LIBRARIES}
 )
 
-target_link_libraries(bbEngine PRIVATE
-        bbStorage
+target_link_libraries(bbLua  PRIVATE
+        bbGraphics
         bbGUI
 )
 
@@ -135,7 +135,8 @@ target_include_directories(bbGraphics PUBLIC
 )
 
 target_link_libraries(bbGraphics PRIVATE
-        bbEngine
+        bbStorage
+        OpenGL::GL
 )
 
 ############################################################
@@ -160,7 +161,7 @@ target_include_directories(bbGUI PUBLIC
 )
 
 target_link_libraries(bbGUI PRIVATE
-        bbEngine
+        bbStorage
         bbGraphics
 )
 
@@ -171,8 +172,10 @@ add_executable(Hello_World
         games/new_tests/maps/stand_alone_tests/Hello_World.c
 )
 target_link_libraries(Hello_World PRIVATE
-        bbEngine
+        bbLua
         bbGraphics
+        bbStorage
+        bbGUI
 )
 
 
@@ -183,8 +186,10 @@ add_executable(New_Beginning
         games/new_tests/maps/graphics_thread_tests/new_beginning.c
 )
 target_link_libraries(New_Beginning PRIVATE
-        bbEngine
+        bbLua
         bbGraphics
+        bbStorage
+        bbGUI
         OpenGL::GL
 )
 set_target_properties(New_Beginning PROPERTIES
