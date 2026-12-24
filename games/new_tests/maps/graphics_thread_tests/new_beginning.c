@@ -80,8 +80,8 @@ int main(void) {
 
     bbOffscreenBuffer* buffer1;
     bbHandle buffer_handle1;
-    bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer1,&buffer_handle1,
-        64,64,"BUFFER1");
+    bbAssert(!bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer1,&buffer_handle1,
+        64,64,"BUFFER1"));
 
     bbHandle widget_handle;
     bbAssert(
@@ -103,12 +103,12 @@ int main(void) {
             widget,
             buffer_handle1)
     );
-/*
+
     bbOffscreenBuffer* buffer2;
     bbHandle buffer_handle2;
 
-    bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer2,&buffer_handle2,
-        64,64,"BUFFER2");
+    bbAssert(!bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer2,&buffer_handle2,
+        64,64,"BUFFER2"));
 
 
     bbHandle widget_handle2;
@@ -131,7 +131,7 @@ int main(void) {
             widget2,
             buffer_handle2)
     );
-*/
+
     printf("Widget successfully spawned\n");
 
 
