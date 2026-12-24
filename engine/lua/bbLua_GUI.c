@@ -295,3 +295,21 @@ bbFlag bbLuaGUI_register(bbLua_app* lua_app) {
 
     return bbSuccess;
 }
+
+
+bbFlag bbLuaGUI_resizeWidgets(bbLua_app* lua_app, U32 i, U32 height, U32 width)
+{
+    lua_State* L = lua_app->L;
+    lua_getglobal(L, "resize_widgets2");
+
+    lua_pushinteger(L, i);
+    lua_pushinteger(L, width);
+    lua_pushinteger(L, height);
+
+    if (lua_pcall(L, 3, 0, 0) != LUA_OK) {
+        fprintf(stderr, "Lua error: %s\n", lua_tostring(L, -1));
+        lua_pop(L, 1);
+    }
+
+    return bbSuccess;
+}

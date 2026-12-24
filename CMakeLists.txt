@@ -125,7 +125,8 @@ add_library(bbGraphics STATIC
         engine/graphics/batched_rendering/bbRenderTarget.c
         engine/graphics/windows/bbGraphicsWindow.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
-
+        engine/graphics/events/bbGraphicsEvent.c
+        engine/graphics/windows/bbGraphicsWindow_resize.c
 )
 
 # Allow includes relative to the repository root
@@ -151,6 +152,8 @@ add_library(bbGUI STATIC
         engine/gui/drawfunctions/bbDrawFunctions.c
         engine/gui/widgets/bbWidget_addDrawFunction.c
         engine/gui/widgets/bbWidgets_draw.c
+        engine/gui/events/bbGUI_Event.c
+        engine/gui/windows/bbWindow_resize.c
 
 )
 

@@ -1,18 +1,33 @@
+function resize_widgets2(window, width, height)
+    local w = width * points_per_pixel
+    local h = height * points_per_pixel
+
+    if window == 0 then
+        gui.setRect('ROOT', 0, 0, 256, 256)
+        gui.setRect('CHILD', w/4, h/4, 256, 256)
+        gui.setRect('GRANDCHILD', w/2, h/2, 256, 256)
+    elseif window == 1 then
+
+    end
+end
+
+    points_per_pixel = 8;
+
     gui.newEmpty('ROOT')
     gui.windowSetRoot("MAIN", "ROOT")
     gui.setColor('ROOT',Color.White)
-    gui.addTest('ROOT')
+    --gui.addTest('ROOT')
     gui.setRect('ROOT', 0, 0, 256, 256)
     gui.addBatched('ROOT','default','CHERRY_SPRITE')
 
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
-    gui.addTest('CHILD')
+    --gui.addTest('CHILD')
     gui.setRect('CHILD', 256, 256, 256, 256)
     gui.addBatched('CHILD','default','CHERRY_SPRITE')
 
     gui.newEmpty('GRANDCHILD')
     gui.setParent('GRANDCHILD', 'CHILD')
-    gui.addTest('GRANDCHILD')
+    --gui.addTest('GRANDCHILD')
     gui.setRect('GRANDCHILD', 512, 512, 256, 256)
     gui.addBatched('GRANDCHILD','default','CHERRY_SPRITE')

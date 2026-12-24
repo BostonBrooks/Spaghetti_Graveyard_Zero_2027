@@ -11,6 +11,7 @@
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
 #include "engine/graphics/batched_rendering/bbRenderTarget.h"
+#include "engine/gui/events/bbGUI_Event.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 #include "engine/lua/bbLuaHelpers.h"
@@ -49,6 +50,9 @@ int main(void) {
 
     bbLua_app lua_app;
 
+    bbHack("remove this dependency, replace with callback");
+    gui_app.lua_app = &lua_app;
+
     bbAssert(!bbLua_app_init(&lua_app, &graphics_app,&gui_app));
     bbAssert(!bbLuaGraphics_register(&lua_app));
     bbAssert(!bbLuaGUI_register(&lua_app));
@@ -65,17 +69,23 @@ int main(void) {
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-    bbLua_doFile(lua_app.L, "lua_scripts/load_manySprites.lua");
+    bbLua_doFile(lua_app.L, "lua_scripts/load_widgets.lua");
 
+    bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
     printf("Widget successfully spawned\n");
 
 
     bbProfiling_stopClock(load_time);
 
-    //while (1)
-    for (U32 i = 0; i < 100; i++)
+    while (1)
+    //for (U32 i = 0; i < 100; i++)
     {
+        bbGraphicsEvent event;
+        while (bbGraphics_pollEvent(&graphics_app, &event) == bbSuccess)
+        {
+            bbGUI_handleEvent(&gui_app, &event);
+        }
 
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
         bbProfiling_startClock(draw_time);

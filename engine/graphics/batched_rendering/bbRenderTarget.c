@@ -86,3 +86,39 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
     return bbSuccess;
 
 }
+
+bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 height, U32 width)
+{
+    sfContext* context = graphics_app->default_context;
+        GLuint old_texture = target->shared_texture;
+    GLuint old_shared_fbo = target->shared_fbo;
+    GLuint old_local_fbo = target->local_fbo;
+    sfWindow* window = target->window;
+
+
+    sfContext_setActive(context, sfTrue);
+
+    GLuint new_texture;
+    glCreateTextures(GL_TEXTURE_2D, 1, &new_texture);
+
+    glTextureStorage2D(
+        new_texture,1,GL_RGBA8,width,height);
+
+    glNamedFramebufferTexture(
+    old_shared_fbo, GL_COLOR_ATTACHMENT0, new_texture, 0);
+
+
+    sfWindow_setActive(window, sfTrue);
+
+
+    glNamedFramebufferTexture(
+        old_local_fbo , GL_COLOR_ATTACHMENT0, new_texture, 0);
+
+    glDeleteTextures(1, &old_texture);
+
+    sfContext_setActive(context, sfTrue);
+
+    target->shared_texture = new_texture;
+
+    return bbSuccess;
+}

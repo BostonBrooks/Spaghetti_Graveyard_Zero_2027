@@ -19,6 +19,8 @@ typedef struct bbGUI_app {
     bbWidgets widgets;
     bbDrawFunctions draw_functions;
     bbGraphics_app* graphics_app;
+
+    //bbHack("remove this dependency, replace with callback")
     bbLua_app* lua_app;
 } bbGUI_app;
 
