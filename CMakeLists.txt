@@ -173,9 +173,9 @@ add_executable(Hello_World
 )
 target_link_libraries(Hello_World PRIVATE
         bbLua
+        bbGUI
         bbGraphics
         bbStorage
-        bbGUI
 )
 
 
@@ -195,4 +195,38 @@ target_link_libraries(New_Beginning PRIVATE
 set_target_properties(New_Beginning PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+
+###################################################
+
+
+add_executable(Test_Storage
+        games/new_tests/maps/graphics_thread_tests/library_independence/Test_Storage.c
+)
+target_link_libraries(Test_Storage PRIVATE
+        bbStorage
+)
+
+
+###################################################
+
+
+add_executable(Test_Graphics
+        games/new_tests/maps/graphics_thread_tests/library_independence/Test_Graphics.c
+)
+target_link_libraries(Test_Graphics PRIVATE
+        bbGraphics
+)
+
+
+###################################################
+
+
+add_executable(Test_GUI
+        games/new_tests/maps/graphics_thread_tests/library_independence/Test_GUI.c
+)
+target_link_libraries(Test_GUI PRIVATE
+        bbGUI
+        bbGraphics
 )
