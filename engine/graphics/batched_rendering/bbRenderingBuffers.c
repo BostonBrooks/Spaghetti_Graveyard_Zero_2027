@@ -11,6 +11,7 @@
 
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {
     bbArray_init(&rendering_buffers->draw_buffer_array);
+    bbArray_init(&rendering_buffers->viewport_buffer_array);
     bbArray_init(&rendering_buffers->vertex_buffer_array);
 
     return bbSuccess;
@@ -19,6 +20,7 @@ bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {
 
 bbFlag bbRenderingBuffers_clear(bbRenderingBuffers* rendering_buffers) {
     rendering_buffers->draw_buffer_array.length = 0;
+    rendering_buffers->viewport_buffer_array.length = 0;
     rendering_buffers->vertex_buffer_array.length = 0;
 
     return bbSuccess;

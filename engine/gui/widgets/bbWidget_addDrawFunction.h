@@ -14,4 +14,8 @@ bbFlag bbWidget_addDrawFunction_batched(
 bbFlag bbWidget_addDrawFunction_test(
     bbWidget* widget);
 
+
+bbFlag bbWidget_addDrawFunction_viewport(
+    bbDrawFunctions* draw_functions,
+    bbWidget* widget);
 #endif // BBWIDGET_

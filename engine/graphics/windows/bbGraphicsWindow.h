@@ -26,6 +26,8 @@ bbFlag bbGraphicsWindow_new(
     bbGraphicsWindow** graphics_window,
     U32 index, U32 height, U32 width, char* name);
 
+bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbGraphicsWindows_drawViewport(bbGraphics_app* graphics_app);
 
 bbFlag bbGraphicsWindow_batch(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbGraphicsWindows_batch(bbGraphics_app* graphics_app);

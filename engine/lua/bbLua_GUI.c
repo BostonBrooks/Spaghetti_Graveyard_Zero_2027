@@ -230,6 +230,42 @@ static int bbLuaGui_addBatched(lua_State* L)
 
 
 
+static int bbLuaGui_addViewport(lua_State* L)
+{
+    bbGUI_app* gui_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+
+
+    //const char* widget_sprites_key = luaL_checkstring(L, 2);
+    //const char* sprite_key = luaL_checkstring(L, 3);
+
+    bbHandle widget_handle;
+    bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
+    if (flag != bbSuccess)
+        return luaL_error(L,"Failed to lookup widget");
+
+    bbWidget* widget;
+    bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
+
+    // bbWidgetSprites* sprites;
+    // bbAssert(!bbGraphics_getWidgetSprites(
+    //     gui_app->graphics_app,
+    //     &sprites,
+    //     NULL,
+    //     widget_sprites_key));
+    //
+    // bbWidgetSprite_ref sprite_ref;
+    // bbHack("gui_app->graphics_app->widget_sprites[0] is hard coded\n");
+    // flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
+    // bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
+
+    bbWidget_addDrawFunction_viewport(
+        &gui_app->draw_functions,
+        widget);
+
+    return 0;
+}
+
 static int bbLuaGui_addTest(lua_State* L)
 {
     bbGUI_app* gui_app =
@@ -283,6 +319,7 @@ static const luaL_Reg guiFunctions[] =
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addBatched", bbLuaGui_addBatched},
     {"addTest", bbLuaGui_addTest},
+    {"addViewport", bbLuaGui_addViewport},
     {NULL, NULL}
 };
 

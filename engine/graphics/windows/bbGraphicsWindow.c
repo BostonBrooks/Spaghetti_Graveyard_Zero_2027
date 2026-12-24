@@ -120,8 +120,9 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
     glBindFramebuffer(GL_FRAMEBUFFER, target->shared_fbo);
     glViewport(0, 0, window->width, window->height);
 
-    glClearColor(0.2f, 0.2f, 0.2f, 1.f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    // TODO clear the frame buffer?
+    // glClearColor(0.2f, 0.2f, 0.2f, 1.f);
+    // glClear(GL_COLOR_BUFFER_BIT);
 
     if (rendering_buffers->vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
@@ -215,6 +216,24 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
     sfWindow_setFramerateLimit(window->render_target.window,0);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
+
+    return bbSuccess;
+}
+
+bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
+{
+    bbNotImplemented();
+    return bbStub;
+}
+bbFlag bbGraphicsWindows_drawViewport(bbGraphics_app* graphics_app)
+{
+    for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
+    {
+        if (graphics_app->windows[i] != NULL)
+        {
+            bbGraphicsWindow_drawViewport(graphics_app, i);
+        }
+    }
 
     return bbSuccess;
 }

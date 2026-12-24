@@ -11,6 +11,12 @@ typedef struct {
     U32 array_layer;
 } bbDrawBuffer_element;
 
+typedef struct {
+    float x0, y0, x1, y1;
+    float u0, v0, u1, v1;
+    GLuint texture;
+} bbViewportBuffer_element;
+
 // typedef struct {
 //     float x0, y0, x1, y1;
 //     float u0, v0, u1, v1;
@@ -24,11 +30,13 @@ typedef struct {
 
 
 typedef bbDynamicArray(bbDrawBuffer_element) bbDrawBuffer_Array;
+typedef bbDynamicArray(bbViewportBuffer_element) bbViewportBuffer_Array;
 typedef bbDynamicArray(bbVertexBuffer_element) bbVertexBuffer_Array;
 
 
 typedef struct bbRenderingBuffers {
     bbDrawBuffer_Array draw_buffer_array;
+    bbViewportBuffer_Array viewport_buffer_array;
     bbVertexBuffer_Array vertex_buffer_array;
 } bbRenderingBuffers;
 

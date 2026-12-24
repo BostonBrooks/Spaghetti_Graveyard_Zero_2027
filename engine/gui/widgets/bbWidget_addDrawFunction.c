@@ -27,3 +27,19 @@ bbFlag bbWidget_addDrawFunction_batched(
     return bbSuccess;
 
 }
+
+
+bbFlag bbWidget_addDrawFunction_viewport(
+    bbDrawFunctions* draw_functions,
+    bbWidget* widget){
+
+
+    bbFrame frame;
+    bbHack("Drawfunction is hard coded");
+    frame.draw_function = 2;
+
+    bbArray_push(&widget->frames,frame);
+
+    return bbSuccess;
+
+}

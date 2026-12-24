@@ -72,7 +72,7 @@ int main(void) {
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-    bbLua_doFile(lua_app.L, "lua_scripts/load_widgets.lua");
+    bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
 
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
@@ -95,6 +95,7 @@ int main(void) {
         bbWindows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);
 
+        bbGraphicsWindows_drawViewport(&graphics_app);
 
         bbProfiling_startClock(batch_time);
         bbGraphicsWindows_batch(&graphics_app);
