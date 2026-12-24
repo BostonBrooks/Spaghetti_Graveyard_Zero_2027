@@ -140,11 +140,9 @@ bbFlag bbDrawFunction_viewport(
     viewport_buffer_element.u1 = u1;
     viewport_buffer_element.v1 = v1;
 
-    viewport_buffer_element.texture = 69696969;
+    viewport_buffer_element.texture = frame->texture;
 
     bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
-
-    bbDebug("Viewport draw call batched\n");
     return bbSuccess;
 
 }

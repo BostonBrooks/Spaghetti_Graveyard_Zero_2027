@@ -220,10 +220,69 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
     return bbSuccess;
 }
 
+
+typedef struct bbGraphicsWindow_viewport_cl {
+    bbGraphicsWindow *window;
+} bbGraphicsWindow_viewport_cl;
+
+bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphicsWindow_viewport_cl* cl) {
+
+
+    bbGraphicsWindow* window = cl->window;
+    GLuint texture = element->texture;
+    bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
+
+
+    float vertices[] = {
+        // Position   // UV
+        element->x0, element->y0, element->u0, element->v0,
+        element->x1, element->y0, element->u1, element->v0,
+        element->x0, element->y1, element->u0, element->v1,
+        element->x1, element->y0, element->u1, element->v0,
+        element->x0, element->y1, element->u0, element->v1,
+        element->x1, element->y1, element->u1, element->v1
+    };
+
+
+
+
+    //bbHack("Program is expecting a texture array\n");
+    glBindTextureUnit(0, texture);
+
+    glNamedBufferSubData(
+    rendering_environment->vbo,
+    0,
+    sizeof(vertices),
+    vertices);
+
+    glDrawArrays(GL_TRIANGLES,0,6);
+
+    return bbSuccess;
+}
+
 bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
 {
-    bbNotImplemented();
-    return bbStub;
+    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
+
+
+    bbGraphicsWindow_viewport_cl batch_cl;
+    batch_cl.window = window;
+
+
+    bbAssert(sfContext_setActive(graphics_app->default_context, sfTrue));
+
+
+    glUseProgram(window->rendering_environment.viewport_program);
+    glBindFramebuffer(GL_FRAMEBUFFER, window->render_target.shared_fbo);
+    glViewport(0, 0, window->width, window->height);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glBindVertexArray(window->rendering_environment.vao);
+    bbArray_forEach(&rendering_buffers->viewport_buffer_array, bbGraphicsWindow_viewport_fn, &batch_cl);
+
+    return bbSuccess;
 }
 bbFlag bbGraphicsWindows_drawViewport(bbGraphics_app* graphics_app)
 {

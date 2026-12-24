@@ -73,9 +73,98 @@ int main(void) {
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
-
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
+    sfContext_setActive(graphics_app.default_context, sfTrue);
+    {
+        GLuint texture, framebuffer;
+
+        glCreateTextures(GL_TEXTURE_2D, 1, &texture);
+
+        glTextureStorage2D(
+            texture, 1, GL_RGBA8, 64, 64);
+
+        glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+        glCreateFramebuffers(1, &framebuffer);
+
+        glNamedFramebufferTexture(
+            framebuffer,
+            GL_COLOR_ATTACHMENT0,
+            texture,
+            0);
+
+        bbAssert(
+            glCheckNamedFramebufferStatus(framebuffer, GL_FRAMEBUFFER)
+            == GL_FRAMEBUFFER_COMPLETE);
+
+        const float blue[] = {0.f, 0.f, 1.f, 1.f};
+
+        glClearNamedFramebufferfv(
+            framebuffer, GL_COLOR, 0, blue);
+
+        bbHandle widget_ptr_handle;
+        bbAssert(
+            !bbDictionary_lookup(
+                gui_app.widgets.dict,
+                "ROOT",
+                &widget_ptr_handle,
+                NULL)
+        );
+
+        bbAssert(!
+            bbWidget_addDrawFunction_viewport(
+                &gui_app.draw_functions,
+                widget_ptr_handle.ptr,
+                texture)
+        );
+    }
+
+    {
+        GLuint texture, framebuffer;
+
+        glCreateTextures(GL_TEXTURE_2D, 1, &texture);
+
+        glTextureStorage2D(
+            texture, 1, GL_RGBA8, 64, 64);
+
+        glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+        glCreateFramebuffers(1, &framebuffer);
+
+        glNamedFramebufferTexture(
+            framebuffer,
+            GL_COLOR_ATTACHMENT0,
+            texture,
+            0);
+
+        bbAssert(
+            glCheckNamedFramebufferStatus(framebuffer, GL_FRAMEBUFFER)
+            == GL_FRAMEBUFFER_COMPLETE);
+
+        const float red[] = {1.f, 0.f, 0.f, 0.5f};
+
+        glClearNamedFramebufferfv(
+            framebuffer, GL_COLOR, 0, red);
+
+        bbHandle widget_ptr_handle;
+        bbAssert(
+            !bbDictionary_lookup(
+                gui_app.widgets.dict,
+                "CHILD",
+                &widget_ptr_handle,
+                NULL)
+        );
+
+        bbAssert(!
+            bbWidget_addDrawFunction_viewport(
+                &gui_app.draw_functions,
+                widget_ptr_handle.ptr,
+                texture)
+        );
+    }
     printf("Widget successfully spawned\n");
 
 

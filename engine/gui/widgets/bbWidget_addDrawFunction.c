@@ -31,13 +31,14 @@ bbFlag bbWidget_addDrawFunction_batched(
 
 bbFlag bbWidget_addDrawFunction_viewport(
     bbDrawFunctions* draw_functions,
-    bbWidget* widget){
+    bbWidget* widget,
+    GLuint texture){
 
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded");
     frame.draw_function = 2;
-
+    frame.texture = texture;
     bbArray_push(&widget->frames,frame);
 
     return bbSuccess;

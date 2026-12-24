@@ -33,6 +33,15 @@ static const char *renderer_fragmentSource =
         "    fragColour = texture(textures, vec3(UV, float(layer)));\n"
         "}\n";
 
+static const char *viewport_renderer_fragmentSource =
+        "#version 450 core\n"
+        "in vec2 UV;\n"
+        "layout(binding = 0) uniform sampler2D textures;\n"
+        "out vec4 fragColour;\n"
+        "void main()\n"
+        "{\n"
+        "    fragColour = texture(textures, UV);\n"
+        "}\n";
 
 
 GLuint compileShader(GLenum type, const char *source) {
@@ -90,11 +99,46 @@ GLuint createProgram(void) {
     return program;
 }
 
+static GLuint viewport_program;
+
+GLuint createViewportProgram(void) {
+    GLuint vertex = compileShader(
+        GL_VERTEX_SHADER, renderer_vertexSource);
+
+    GLuint fragment = compileShader(
+        GL_FRAGMENT_SHADER, viewport_renderer_fragmentSource);
+
+    viewport_program = glCreateProgram();
+
+    glAttachShader(viewport_program, vertex);
+    glAttachShader(viewport_program, fragment);
+
+    glLinkProgram(viewport_program);
+
+    GLint success;
+    glGetProgramiv(viewport_program, GL_LINK_STATUS, &success);
+
+    if (!success) {
+        char log[4096];
+
+        glGetProgramInfoLog(viewport_program, sizeof(log), NULL, log);
+
+        bbDebug( "Program linking failed:\n%s\n", log);
+        exit(EXIT_FAILURE);
+    }
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
+
+    return viewport_program;
+}
+
 
 bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvironment *rendering_environment) {
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
     rendering_environment->program = createProgram();
+    rendering_environment->viewport_program = createViewportProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->vao);
