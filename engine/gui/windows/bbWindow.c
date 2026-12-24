@@ -6,7 +6,7 @@
 #include "engine/gui/widgets/bbWidgets_draw.h"
 
 
-bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* name) {
+bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const char* name) {
 
 
     bbAssert(gui_app != NULL);
@@ -19,8 +19,8 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* 
 
     bbAssert(window != NULL);
 
-    window->height = height;
     window->width = width;
+    window->height = height;
 
     bbStr_setStr(window->name, name, KEY_LENGTH);
 
@@ -31,7 +31,7 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 height, U32 width, char* 
     bbTry(bbGraphicsWindow_new(
     gui_app->graphics_app,
     &window->graphics_window,
-    index, height, width,name));
+    index, width, height, name));
 
     gui_app->windows[index] = window;
 

@@ -5,8 +5,8 @@
 
 
 
-bbFlag bbWindow_resize(bbGUI_app* gui_app, U32 i, U32 height, U32 width);
-bbFlag bbWindow_resizeWidgets(bbGUI_app* gui_app, U32 i, U32 height, U32 width);
+bbFlag bbWindow_resize(bbGUI_app* gui_app, U32 i, U32 width, U32 height);
+bbFlag bbWindow_resizeWidgets(bbGUI_app* gui_app, U32 i, U32 width, U32 height);
 
 
 #endif //BB_WINDOW_RESIZE_H

@@ -6,7 +6,7 @@
 bbFlag bbGraphicsWindow_new(
     bbGraphics_app* graphics_app,
     bbGraphicsWindow** graphics_window,
-    U32 index, U32 height, U32 width, char* name) {
+    U32 index, U32 width, U32 height, char* name) {
 
     bbAssert(graphics_app != NULL);
     bbAssert(index < BB_MAX_WINDOWS);
@@ -18,8 +18,8 @@ bbFlag bbGraphicsWindow_new(
 
     bbAssert(window != NULL);
 
-    window->height = height;
     window->width = width;
+    window->height = height;
     bbStr_setStr(window->name, name, KEY_LENGTH);
 
 
@@ -30,8 +30,8 @@ bbFlag bbGraphicsWindow_new(
         bbRenderTarget_init(
             graphics_app,
             &window->render_target,
-            height,
             width,
+            height,
             name)
         );
 

@@ -14,10 +14,10 @@ typedef struct bbRenderTarget {
     sfWindow *window;
 } bbRenderTarget;
 
-bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 height, U32 width, char* name);
+bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name);
 
 
-bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 height, U32 width);
+bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height);
 
 
 #endif //BB_RENDER_ENVIRONMENT_H

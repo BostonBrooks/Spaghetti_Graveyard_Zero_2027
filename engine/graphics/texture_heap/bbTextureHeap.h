@@ -44,8 +44,8 @@ bbFlag bbTextureHeap_destroy(bbTextureHeap *heap);
 bbFlag bbTextureHeap_newTexture(
     bbTextureHeap* heap,
     bbHandle* handle,
-    U32 height,
-    U32 width);
+    U32 width,
+    U32 height);
 
 bbFlag bbTextureHeap_freeTexture(
     bbTextureHeap *heap,

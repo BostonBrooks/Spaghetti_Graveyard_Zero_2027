@@ -295,13 +295,13 @@ static int bbLuaGui_initWindow(lua_State* L)
         lua_touserdata(L, lua_upvalueindex(1));
 
     U32 index  = (U32)luaL_checkinteger(L, 1);
-    U32 height = (U32)luaL_checkinteger(L, 2);
-    U32 width  = (U32)luaL_checkinteger(L, 3);
+    U32 width = (U32)luaL_checkinteger(L, 2);
+    U32 height  = (U32)luaL_checkinteger(L, 3);
 
     const char* name = luaL_checkstring(L, 4);
 
     bbFlag flag =
-        bbWindow_new(gui_app, index, height, width, name);
+        bbWindow_new(gui_app, index, width, height, name);
 
 
     if (flag != bbSuccess)
@@ -336,7 +336,7 @@ bbFlag bbLuaGUI_register(bbLua_app* lua_app) {
 }
 
 
-bbFlag bbLuaGUI_resizeWidgets(bbLua_app* lua_app, U32 i, U32 height, U32 width)
+bbFlag bbLuaGUI_resizeWidgets(bbLua_app* lua_app, U32 i, U32 width, U32 height)
 {
     lua_State* L = lua_app->L;
     lua_getglobal(L, "resize_widgets2");
@@ -359,10 +359,10 @@ bbFlag bbLuaGUI_resizeWidgets_callback(void* context, bbCallback* cb) {
 
     bbGUI_app* gui_app = callback_context->gui_app;
     U32 i = callback_context->i;
-    U32 height = callback_context->height;
     U32 width = callback_context->width;
+    U32 height = callback_context->height;
 
     bbLua_app* lua_app = cb->arg1.ptr;
 
-    return bbLuaGUI_resizeWidgets(lua_app, i, height, width);
+    return bbLuaGUI_resizeWidgets(lua_app, i, width, height);
 }

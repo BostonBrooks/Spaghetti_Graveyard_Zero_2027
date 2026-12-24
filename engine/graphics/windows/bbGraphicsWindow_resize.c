@@ -3,14 +3,14 @@
 #include "engine/graphics/windows/bbGraphicsWindow_resize.h"
 #include "engine/common/bbDiagnostics.h"
 
-bbFlag bbGraphicsWindow_resize(bbGraphics_app* graphics_app, U32 i, U32 height, U32 width)
+bbFlag bbGraphicsWindow_resize(bbGraphics_app* graphics_app, U32 i, U32 width, U32 height)
 {
     bbGraphicsWindow* window = graphics_app->windows[i];
-    window->height = height;
     window->width = width;
+    window->height = height;
 
 
-    bbTry(bbRenderTarget_resize(graphics_app, &window->render_target, height, width));
+    bbTry(bbRenderTarget_resize(graphics_app, &window->render_target, width, height));
 
     return bbSuccess;
 }

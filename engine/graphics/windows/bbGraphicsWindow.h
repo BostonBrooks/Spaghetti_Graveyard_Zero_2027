@@ -12,8 +12,8 @@ typedef struct bbGraphicsWindow {
 
 
     char name[KEY_LENGTH];
-    U32 height;
     U32 width;
+    U32 height;
 
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;
@@ -24,7 +24,7 @@ typedef struct bbGraphicsWindow {
 bbFlag bbGraphicsWindow_new(
     bbGraphics_app* graphics_app,
     bbGraphicsWindow** graphics_window,
-    U32 index, U32 height, U32 width, char* name);
+    U32 index, U32 width, U32 height, char* name);
 
 bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbGraphicsWindows_drawViewport(bbGraphics_app* graphics_app);

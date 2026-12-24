@@ -65,7 +65,7 @@ int main(void) {
 
     bbAssert(!bbWindow_new(
         &gui_app,0,
-        480, 720,
+        720, 480,
         "MAIN"));
 
     bbGraphicsWindow_setUnimited(&graphics_app, 0);

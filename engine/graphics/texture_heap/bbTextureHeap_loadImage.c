@@ -20,8 +20,8 @@ bbFlag bbTextureHeap_loadImage(
     bbTextureHeap_newTexture(
         heap,
         handle,
-        size.y,
-        size.x);
+        size.x,
+        size.y);
 
     bbTextureHeap_uploadImage(
         heap,

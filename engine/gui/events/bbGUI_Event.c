@@ -31,9 +31,9 @@ bbFlag bbGUI_handleEvent(
                 (float)new_height
             };
 
-            bbGraphicsWindow_resize(gui_app->graphics_app, event->window_index, new_height, new_width);
-            bbWindow_resize(gui_app, event->window_index, new_height, new_width);
-            bbWindow_resizeWidgets(gui_app, event->window_index, new_height, new_width);
+            bbGraphicsWindow_resize(gui_app->graphics_app, event->window_index, new_width, new_height);
+            bbWindow_resize(gui_app, event->window_index, new_width, new_height);
+            bbWindow_resizeWidgets(gui_app, event->window_index, new_width, new_height);
             break;
         }
     }

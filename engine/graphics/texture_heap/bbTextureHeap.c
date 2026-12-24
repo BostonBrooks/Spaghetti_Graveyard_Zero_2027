@@ -197,13 +197,14 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
 bbFlag bbTextureHeap_newTexture(
     bbTextureHeap *heap,
     bbHandle *handle,
-    U32 height,
-    U32 width) {
-    bbAssert(height > 0 && height <= heap->atlas_height,
-             "Invalid texture height\n");
+    U32 width,
+    U32 height) {
 
     bbAssert(width > 0 && width <= heap->atlas_width,
              "Invalid texture width\n");
+
+    bbAssert(height > 0 && height <= heap->atlas_height,
+             "Invalid texture height\n");
 
     bbFlag flag;
 
@@ -261,8 +262,8 @@ bbFlag bbTextureHeap_newTexture(
     texture_element->segment_index = segment_index;
     texture_element->array_layer = layer_index;
     texture_element->heap_element_index = heap_index;
-    texture_element->height = height;
     texture_element->width = width;
+    texture_element->height = height;
 
     *handle = texture_handle;
 
