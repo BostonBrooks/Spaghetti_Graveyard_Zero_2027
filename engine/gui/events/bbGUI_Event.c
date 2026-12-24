@@ -20,8 +20,8 @@ bbFlag bbGUI_handleEvent(
             U32 new_width = event->event.size.size.x;
             U32 new_height = event->event.size.size.y;
 #else
-            U32 new_width = event.size.width;
-            U32 new_height = event.size.height;
+            U32 new_width = event->event.size.width;
+            U32 new_height = event->event.size.height;
 
 #endif
 
