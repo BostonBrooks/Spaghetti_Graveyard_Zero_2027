@@ -376,5 +376,5 @@ bbFlag bbTextureHeap_uploadImage(
 bbFlag bbTextureHeap_destroy(bbTextureHeap *heap) {
     bbNotImplemented();
 
-    return bbSuccess;
+    return bbStub;
 }

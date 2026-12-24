@@ -218,8 +218,6 @@ static int bbLuaGui_addBatched(lua_State* L)
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
-
-    bbNotImplemented();
     bbWidget_addDrawFunction_batched(
         &gui_app->draw_functions,
         widget,
@@ -264,10 +262,9 @@ static int bbLuaGui_initWindow(lua_State* L)
 
     const char* name = luaL_checkstring(L, 4);
 
-    bbNotImplemented();
-    bbFlag flag = bbSuccess;
-    // bbFlag flag = bbWindow_init(gui_app, index, height,
-    //                            width, name);
+    bbFlag flag =
+        bbWindow_new(gui_app, index, height, width, name);
+
 
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to initialise window '%s'", name);

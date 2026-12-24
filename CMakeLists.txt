@@ -84,25 +84,20 @@ add_library(bbStorage STATIC
 # Allow includes relative to the repository root
 target_include_directories(bbStorage PUBLIC
         ${PROJECT_SOURCE_DIR}
-        ${LUA_LIBRARIES}
 )
+
+
+
 
 # Engine library
 add_library(bbEngine STATIC
 
-        engine/gui/bbGUI_app.c
-        engine/gui/widgets/bbWidgets.c
-        engine/gui/windows/bbWindow.c
 
-        engine/gui/drawfunctions/bbDrawFunctions.c
-        engine/gui/widgets/bbWidget_addDrawFunction.c
-        engine/gui/widgets/bbWidgets_draw.c
 
         engine/lua/bbLua_GUI.c
         engine/lua/bbLua_graphics.c
         engine/lua/bbLua_app.c
 
-        engine/gui/bbScreenCoords.c
 
 )
 
@@ -114,10 +109,11 @@ target_include_directories(bbEngine PUBLIC
 
 target_link_libraries(bbEngine PRIVATE
         bbStorage
+        bbGUI
 )
 
 
-# Engine library
+# Graphics library
 add_library(bbGraphics STATIC
 
         engine/graphics/bbGraphics_app.c
@@ -142,6 +138,31 @@ target_link_libraries(bbGraphics PRIVATE
         bbEngine
 )
 
+############################################################
+# GUI library
+add_library(bbGUI STATIC
+
+        engine/gui/bbGUI_app.c
+        engine/gui/widgets/bbWidgets.c
+        engine/gui/windows/bbWindow.c
+
+        engine/gui/bbScreenCoords.c
+        engine/gui/drawfunctions/bbDrawFunctions.c
+        engine/gui/widgets/bbWidget_addDrawFunction.c
+        engine/gui/widgets/bbWidgets_draw.c
+
+)
+
+# Allow includes relative to the repository root
+target_include_directories(bbGUI PUBLIC
+        ${PROJECT_SOURCE_DIR}
+        ${LUA_LIBRARIES}
+)
+
+target_link_libraries(bbGUI PRIVATE
+        bbEngine
+        bbGraphics
+)
 
 ###################################################
 

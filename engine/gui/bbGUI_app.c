@@ -33,5 +33,5 @@ bbFlag bbGUI_quit(bbGUI_app* gui)
 {
     bbNotImplemented();
 
-    return bbFail;
+    return bbStub;
 }
