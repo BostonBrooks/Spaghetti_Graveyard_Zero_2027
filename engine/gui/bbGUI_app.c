@@ -16,7 +16,6 @@ bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app) {
     *gui = (bbGUI_app){0};
 
     gui->graphics_app = graphics_app;
-    //graphics_app->gui_app = gui;
 
 
     bbDrawFunctions_init(&gui->draw_functions);

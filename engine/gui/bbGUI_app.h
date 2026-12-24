@@ -5,7 +5,7 @@
 #include "engine/gui/widgets/bbWidgets.h"
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 #include "engine/dependencies/CSFML.h"
-
+#include "engine/common/bbCallback.h"
 
 typedef struct bbWindow bbWindow;
 typedef struct bbGraphics_app bbGraphics_app;
@@ -20,8 +20,7 @@ typedef struct bbGUI_app {
     bbDrawFunctions draw_functions;
     bbGraphics_app* graphics_app;
 
-    //bbHack("remove this dependency, replace with callback")
-    bbLua_app* lua_app;
+    bbCallback on_window_resize;
 } bbGUI_app;
 
 bbFlag bbGUI_init(bbGUI_app* gui, bbGraphics_app* graphics_app);

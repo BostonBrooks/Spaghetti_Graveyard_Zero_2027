@@ -4,6 +4,8 @@
 
 //#include "engine/gui/bbLuaGui.h"
 
+#include "bbLua_GUI.h"
+
 #include "bbLuaHelpers.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbDiagnostics.h"
@@ -312,4 +314,18 @@ bbFlag bbLuaGUI_resizeWidgets(bbLua_app* lua_app, U32 i, U32 height, U32 width)
     }
 
     return bbSuccess;
+}
+
+bbFlag bbLuaGUI_resizeWidgets_callback(void* context, bbCallback* cb) {
+
+    resize_callback_context* callback_context = context;
+
+    bbGUI_app* gui_app = callback_context->gui_app;
+    U32 i = callback_context->i;
+    U32 height = callback_context->height;
+    U32 width = callback_context->width;
+
+    bbLua_app* lua_app = cb->arg1.ptr;
+
+    return bbLuaGUI_resizeWidgets(lua_app, i, height, width);
 }

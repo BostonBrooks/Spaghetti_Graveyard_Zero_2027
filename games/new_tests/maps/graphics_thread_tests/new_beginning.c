@@ -19,6 +19,9 @@
 #include "engine/lua/bbLua_graphics.h"
 #include "engine/lua/bbLua_GUI.h"
 
+#define BB_CALLBACK_IMPLEMENTATION
+#include "engine/common/bbCallback.h"
+
 int main(void) {
 
 
@@ -50,8 +53,8 @@ int main(void) {
 
     bbLua_app lua_app;
 
-    bbHack("remove this dependency, replace with callback");
-    gui_app.lua_app = &lua_app;
+    gui_app.on_window_resize.func = bbLuaGUI_resizeWidgets_callback;
+    gui_app.on_window_resize.arg1.ptr = &lua_app;
 
     bbAssert(!bbLua_app_init(&lua_app, &graphics_app,&gui_app));
     bbAssert(!bbLuaGraphics_register(&lua_app));
