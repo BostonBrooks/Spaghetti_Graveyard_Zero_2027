@@ -34,6 +34,7 @@ bbFlag bbWidget_addDrawFunction_viewport(
     bbWidget* widget,
     GLuint texture){
 
+    bbAssert(widget!=NULL);
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded\n");

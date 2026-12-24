@@ -84,19 +84,24 @@ int main(void) {
     bbOffscreenBuffer_new(&offscreen_buffers,&buffer1,NULL,
         64,64,"BUFFER1");
 
-    bbHandle widget_ptr_handle;
+    bbHandle widget_handle;
     bbAssert(
         !bbDictionary_lookup(
             gui_app.widgets.dict,
             "ROOT",
-            &widget_ptr_handle,
+            &widget_handle,
             NULL)
     );
+
+    bbWidget* widget;
+    bbAssert(!bbSegmentedPool_lookup(
+        gui_app.widgets.pool,widget_handle,(void**)&widget));
+
 
     bbAssert(!
         bbWidget_addDrawFunction_viewport(
             &gui_app.draw_functions,
-            widget_ptr_handle.ptr,
+            widget,
             buffer1->texture_id)
     );
 
@@ -105,20 +110,26 @@ int main(void) {
     bbOffscreenBuffer_new(&offscreen_buffers,&buffer2,NULL,
         64,64,"BUFFER2");
 
-    bbHandle widget_ptr_handle2;
+
+    bbHandle widget_handle2;
     bbAssert(
         !bbDictionary_lookup(
             gui_app.widgets.dict,
             "CHILD",
-            &widget_ptr_handle2,
+            &widget_handle2,
             NULL)
     );
+
+    bbWidget* widget2;
+    bbAssert(!bbSegmentedPool_lookup(
+        gui_app.widgets.pool,widget_handle2,(void**)&widget2));
+
 
     bbAssert(!
         bbWidget_addDrawFunction_viewport(
             &gui_app.draw_functions,
-            widget_ptr_handle2.ptr,
-            buffer2->texture_id)
+            widget2,
+            buffer1->texture_id)
     );
 
     printf("Widget successfully spawned\n");
@@ -140,9 +151,9 @@ int main(void) {
         bbWindows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);
 
-        bbDebug();
+
         bbGraphicsWindows_drawViewport(&graphics_app);
-        bbDebug();
+
 
         bbProfiling_startClock(batch_time);
         bbGraphicsWindows_batch(&graphics_app);

@@ -61,13 +61,11 @@ bbFlag bbWidget_newEmpty(bbGUI_app* gui_app, bbWidget** widget, bbHandle* out_ha
         return flag;
     }
 
-    bbHandle new_handle;
-    new_handle.ptr = new_widget;
     bbHandle dict_handle;
     new_widget->dict_handle.u64 = 0;
     if (strcmp(key, "ANON") != 0)
     {
-        flag = bbDictionary_add(gui_app->widgets.dict,key,new_handle,&dict_handle);
+        flag = bbDictionary_add(gui_app->widgets.dict,key,widget_handle,&dict_handle);
         bbAssert(flag == bbSuccess, "bbDictionary_add() failed\n");
         new_widget->dict_handle = dict_handle;
     }

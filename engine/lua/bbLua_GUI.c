@@ -29,15 +29,15 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
 
         //Weirdly, widget_ptr_handle holds a pointer to a widget
         bbHandle widget_ptr_handle;
+
+        bbHandle widget_handle;
         bbTry(
             bbDictionary_lookup(
                 gui->widgets.dict,
                 widget_name,
-                &widget_ptr_handle,
+                &widget_handle,
                 NULL)
         );
-        bbHandle widget_handle;
-        bbTry(bbSegmentedPool_reverseLookup(gui->widgets.pool,widget_ptr_handle.ptr,&widget_handle));
 
 
         *out_handle = widget_handle;
