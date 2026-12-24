@@ -34,4 +34,7 @@ typedef struct bbRenderingBuffers {
 
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers *rendering_buffers);
 
+
+bbFlag bbRenderingBuffers_clear(bbRenderingBuffers* rendering_buffers);
+
 #endif

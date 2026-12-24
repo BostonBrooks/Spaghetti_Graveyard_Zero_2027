@@ -81,7 +81,7 @@ bbFlag bbGraphicsWindow_batch(bbGraphics_app* graphics_app, U32 index)
     bbArray_forEach(&rendering_buffers->draw_buffer_array, bbGraphicsWindow_batch_fn, &batch_cl);
 
 
-    bbDebug("%u quads batched\n", rendering_buffers->vertex_buffer_array.length);
+    //bbDebug("%u quads batched\n", rendering_buffers->vertex_buffer_array.length);
 
     return bbSuccess;
 }
@@ -144,9 +144,10 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
             0,
             6 * rendering_buffers->vertex_buffer_array.length);
 
-        bbDebug("Rendered to FBO in the shared context\n");
+        //bbDebug("Rendered to FBO in the shared context\n");
     }
-    glFinish();
+    bbRenderingBuffers_clear(rendering_buffers);
+
     return bbSuccess;
 }
 
@@ -184,7 +185,7 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
-    bbDebug("Rendered to window from the local context\n");
+    //bbDebug("Rendered to window from the local context\n");
 
     return bbSuccess;
 
@@ -198,6 +199,20 @@ bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app)
             bbGraphicsWindow_display(graphics_app, i);
         }
     }
+
+    return bbSuccess;
+}
+
+
+bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
+{
+    bbGraphicsWindow* window = graphics_app->windows[index];
+
+    sfWindow_setActive(window->render_target.window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(window->render_target.window, sfFalse);
+    sfWindow_setFramerateLimit(window->render_target.window,0);
+
+    sfContext_setActive(graphics_app->default_context, sfTrue);
 
     return bbSuccess;
 }

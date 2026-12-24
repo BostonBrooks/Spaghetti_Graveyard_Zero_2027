@@ -23,9 +23,9 @@ bbNormalisedCoords bbScreenPoints_getNormalised
     result.x = (float)position.x / (float)target_width / (float)BB_SCREEN_POINTS_PER_PIXEL;
     result.y = (float)position.y / (float)target_height / (float)BB_SCREEN_POINTS_PER_PIXEL;
 
-    bbDebug("Target: %u x %u\n", target_width, target_height);
-    bbDebug("Points per pixel: %d\n", BB_SCREEN_POINTS_PER_PIXEL);
-    bbDebug("Normalised: %f %f\n", result.x, result.y);
+    // bbDebug("Target: %u x %u\n", target_width, target_height);
+    // bbDebug("Points per pixel: %d\n", BB_SCREEN_POINTS_PER_PIXEL);
+    // bbDebug("Normalised: %f %f\n", result.x, result.y);
 
     return result;
 }

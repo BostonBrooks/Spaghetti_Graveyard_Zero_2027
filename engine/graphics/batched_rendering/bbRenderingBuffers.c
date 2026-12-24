@@ -18,3 +18,9 @@ bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {
 }
 
 
+bbFlag bbRenderingBuffers_clear(bbRenderingBuffers* rendering_buffers) {
+    rendering_buffers->draw_buffer_array.length = 0;
+    rendering_buffers->vertex_buffer_array.length = 0;
+
+    return bbSuccess;
+}

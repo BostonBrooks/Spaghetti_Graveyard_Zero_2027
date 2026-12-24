@@ -53,19 +53,13 @@ bbFlag bbDrawFunction_batched(
     float x1 = x0 + widget_rect.size.x;
     float y1 = y0 + widget_rect.size.y;
 
-    // typedef struct {
-    //     float x0, y0, x1, y1;
-    //     float u0, v0, u1, v1;
-    //     GLuint texture_array;
-    //     U32 array_layer;
-    // } bbDrawBuffer_element
 
-    bbDebug("Widget: %d %d %d %d\n", widget->rect.position.x, widget->rect.position.y, widget->rect.size.x, widget->rect.size.y);
-    bbDebug("Position: %f %f %f %f\n", x0, y0, x1, y1);
-    bbDebug("UV: %f %f %f %f\n", u0, v0, u1, v1);
-    bbDebug("Texture: %u, Layer: %u\n",
-            texture_rect.texture_array,
-            texture_rect.array_layer);
+    // bbDebug("Widget: %d %d %d %d\n", widget->rect.position.x, widget->rect.position.y, widget->rect.size.x, widget->rect.size.y);
+    // bbDebug("Position: %f %f %f %f\n", x0, y0, x1, y1);
+    // bbDebug("UV: %f %f %f %f\n", u0, v0, u1, v1);
+    // bbDebug("Texture: %u, Layer: %u\n",
+    //         texture_rect.texture_array,
+    //         texture_rect.array_layer);
 
 
     bbDrawBuffer_element draw_buffer_element;
@@ -84,7 +78,7 @@ bbFlag bbDrawFunction_batched(
 
     bbTry(bbArray_push(&rendering_buffers->draw_buffer_array,draw_buffer_element));
 
-    bbDebug("draw call batched\n");
+    //bbDebug("draw call batched\n");
     return bbSuccess;
 
 }

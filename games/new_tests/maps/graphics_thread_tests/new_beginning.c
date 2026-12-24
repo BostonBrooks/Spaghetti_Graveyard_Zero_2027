@@ -1,6 +1,6 @@
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/gui/bbGUI_app.h"
-
+#include "engine/common/bbProfiling.h"
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
 #include "engine/common/bbDiagnostics.h"
@@ -19,6 +19,18 @@
 #include "engine/lua/bbLua_GUI.h"
 
 int main(void) {
+
+
+    bbProfiling_newClock(load_time);
+    bbProfiling_newClock(draw_time);
+    bbProfiling_newClock(batch_time);
+    bbProfiling_newClock(render_time);
+    bbProfiling_newClock(display_time);
+
+    bbProfiling_newCounter(sprites_drawn);
+
+    bbProfiling_startClock(load_time);
+
     bbGraphics_app graphics_app;
     bbFlag flag;
 
@@ -49,20 +61,50 @@ int main(void) {
         480, 720,
         "MAIN"));
 
+    bbGraphicsWindow_setUnimited(&graphics_app, 0);
+
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-    bbLua_doFile(lua_app.L, "lua_scripts/load_widgets.lua");
+    bbLua_doFile(lua_app.L, "lua_scripts/load_manySprites.lua");
 
 
     printf("Widget successfully spawned\n");
 
-    bbWindows_draw(&gui_app);
-    bbGraphicsWindows_batch(&graphics_app);
 
-    bbGraphicsWindows_render(&graphics_app);
+    bbProfiling_stopClock(load_time);
 
-    bbGraphicsWindows_display(&graphics_app);
+    //while (1)
+    for (U32 i = 0; i < 100; i++)
+    {
 
-sfSleep(sfSeconds(2.f));
+        bbProfiling_accumulateCounter(sprites_drawn, 10000);
+        bbProfiling_startClock(draw_time);
+        bbWindows_draw(&gui_app);
+        bbProfiling_stopClock(draw_time);
+
+
+        bbProfiling_startClock(batch_time);
+        bbGraphicsWindows_batch(&graphics_app);
+        bbProfiling_stopClock(batch_time);
+
+        bbProfiling_startClock(render_time);
+        bbGraphicsWindows_render(&graphics_app);
+        bbProfiling_stopClock(render_time);
+
+
+        bbProfiling_startClock(display_time);
+        bbGraphicsWindows_display(&graphics_app);
+        bbProfiling_stopClock(display_time);
+    }
+
+
+    bbProfiling_printCounter(sprites_drawn);
+    bbProfiling_printClock(load_time);
+    bbProfiling_printClock(draw_time);
+    bbProfiling_printClock(batch_time);
+    bbProfiling_printClock(render_time);
+    bbProfiling_printClock(display_time);
+
+
 
 }

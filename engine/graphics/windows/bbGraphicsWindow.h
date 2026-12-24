@@ -35,4 +35,7 @@ bbFlag bbGraphicsWindows_render(bbGraphics_app* graphics_app);
 
 bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app);
+
+
+bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index);
 #endif //BB_GRAPHICS_WINDOW_H
