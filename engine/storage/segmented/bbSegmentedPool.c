@@ -6,6 +6,8 @@
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbHandle.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
+
+#include "engine/graphics/offscreen_buffers/bbOffscreenBuffers.h"
 #define BB_POOL_IN_USE UINT32_MAX
 #define BB_POOL_END_OF_LIST (UINT32_MAX-1)
 #define BB_POOL_NULL_GENERATION 0

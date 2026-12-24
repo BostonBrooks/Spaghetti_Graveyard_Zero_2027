@@ -10,6 +10,7 @@
 #include "texture_heap/bbTextureHeap.h"
 #include "engine/graphics/windows/bbGraphicsWindow.h"
 #include "engine/common/bbDynamicArray.h"
+#include "offscreen_buffers/bbOffscreenBuffers.h"
 
 typedef struct bbGUI_app bbGUI_app;
 
@@ -45,6 +46,8 @@ typedef struct bbGraphics_app{
     bbDictionary* widget_sprites_names;
 
     bbGraphicsWindow* windows[BB_MAX_WINDOWS];
+
+    bbOffscreenBuffers offscreen_buffers;
 
 } bbGraphics_app ;
 

@@ -32,14 +32,14 @@ bbFlag bbWidget_addDrawFunction_batched(
 bbFlag bbWidget_addDrawFunction_viewport(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    GLuint texture){
+    bbHandle offscreen_buffer){
 
     bbAssert(widget!=NULL);
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded\n");
     frame.draw_function = 2;
-    frame.texture = texture;
+    frame.offscreen_buffer = offscreen_buffer;
     bbArray_push(&widget->frames,frame);
 
     return bbSuccess;

@@ -222,6 +222,7 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
 
 
 typedef struct bbGraphicsWindow_viewport_cl {
+    bbGraphics_app* graphics_app;
     bbGraphicsWindow *window;
 } bbGraphicsWindow_viewport_cl;
 
@@ -229,9 +230,15 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     bbGraphicsWindow* window = cl->window;
-    GLuint texture = element->texture;
+    bbHandle offscreen_buffer_handle = element->offscreen_buffer;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
+    bbGraphics_app* graphics_app = cl->graphics_app;
 
+    bbOffscreenBuffer* offscreen_buffer;
+    bbTry(bbSegmentedPool_lookup(
+        graphics_app->offscreen_buffers.pool,
+        offscreen_buffer_handle,
+        (void**)&offscreen_buffer));
 
     float vertices[] = {
         // Position   // UV
@@ -247,7 +254,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     //bbHack("Program is expecting a texture array\n");
-    glBindTextureUnit(0, texture);
+    glBindTextureUnit(0, offscreen_buffer->texture_id);
 
     glNamedBufferSubData(
     rendering_environment->vbo,
@@ -268,6 +275,7 @@ bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
 
     bbGraphicsWindow_viewport_cl batch_cl;
     batch_cl.window = window;
+    batch_cl.graphics_app = graphics_app;
 
 
     bbAssert(sfContext_setActive(graphics_app->default_context, sfTrue));

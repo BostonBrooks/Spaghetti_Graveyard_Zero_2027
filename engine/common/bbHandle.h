@@ -4,6 +4,7 @@
 #define BB_HANDLE_H
 #include "bbIntTypes.h"
 
+#define no_handle (bbHandle){.u64 = 0}
 
 typedef struct
 {

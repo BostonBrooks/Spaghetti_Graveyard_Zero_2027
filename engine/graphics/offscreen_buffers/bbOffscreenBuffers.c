@@ -9,8 +9,8 @@
 bbFlag bbOffscreenBuffers_init(bbOffscreenBuffers *offscreen_buffers) {
     bbTry(bbSegmentedPool_new(
         &offscreen_buffers->pool,
-        sizeof(bbOffscreenBuffers),
-        alignof(bbOffscreenBuffers),
+        sizeof(bbOffscreenBuffer),
+        alignof(bbOffscreenBuffer),
         193,
         33,
         NULL,

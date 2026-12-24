@@ -259,9 +259,10 @@ static int bbLuaGui_addViewport(lua_State* L)
     // flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     // bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 bbNotHere("Adding Viewport in in Lua not supported\n");
+
     bbWidget_addDrawFunction_viewport(
         &gui_app->draw_functions,
-        widget, 999);
+        widget, no_handle);
 
     return 0;
 }

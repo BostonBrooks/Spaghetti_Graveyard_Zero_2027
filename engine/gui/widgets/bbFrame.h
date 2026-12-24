@@ -11,7 +11,7 @@ typedef struct bbFrame {
     U32 draw_function;
     bbHandle asset_handle;
     bbWidgetSprite_ref widget_sprite;
-    GLuint texture;
+    bbHandle offscreen_buffer;
 } bbFrame;
 
 

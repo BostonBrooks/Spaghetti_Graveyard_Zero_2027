@@ -76,12 +76,11 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbOffscreenBuffers offscreen_buffers;
-    bbOffscreenBuffers_init(&offscreen_buffers);
+    bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
     bbOffscreenBuffer* buffer1;
-
-    bbOffscreenBuffer_new(&offscreen_buffers,&buffer1,NULL,
+    bbHandle buffer_handle1;
+    bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer1,&buffer_handle1,
         64,64,"BUFFER1");
 
     bbHandle widget_handle;
@@ -102,12 +101,13 @@ int main(void) {
         bbWidget_addDrawFunction_viewport(
             &gui_app.draw_functions,
             widget,
-            buffer1->texture_id)
+            buffer_handle1)
     );
-
+/*
     bbOffscreenBuffer* buffer2;
+    bbHandle buffer_handle2;
 
-    bbOffscreenBuffer_new(&offscreen_buffers,&buffer2,NULL,
+    bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer2,&buffer_handle2,
         64,64,"BUFFER2");
 
 
@@ -129,9 +129,9 @@ int main(void) {
         bbWidget_addDrawFunction_viewport(
             &gui_app.draw_functions,
             widget2,
-            buffer1->texture_id)
+            buffer_handle2)
     );
-
+*/
     printf("Widget successfully spawned\n");
 
 

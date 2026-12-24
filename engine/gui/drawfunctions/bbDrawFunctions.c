@@ -140,8 +140,7 @@ bbFlag bbDrawFunction_viewport(
     viewport_buffer_element.u1 = u1;
     viewport_buffer_element.v1 = v1;
 
-    viewport_buffer_element.texture = frame->texture;
-
+    viewport_buffer_element.offscreen_buffer = frame->offscreen_buffer;
     bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
     return bbSuccess;
 

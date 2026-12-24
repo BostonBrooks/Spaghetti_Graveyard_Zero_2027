@@ -14,7 +14,7 @@ typedef struct {
 typedef struct {
     float x0, y0, x1, y1;
     float u0, v0, u1, v1;
-    GLuint texture;
+    bbHandle offscreen_buffer;
 } bbViewportBuffer_element;
 
 // typedef struct {

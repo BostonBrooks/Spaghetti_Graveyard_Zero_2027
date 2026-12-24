@@ -18,5 +18,5 @@ bbFlag bbWidget_addDrawFunction_test(
 bbFlag bbWidget_addDrawFunction_viewport(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    GLuint texture);
+    bbHandle offscreen_buffer);
 #endif // BBWIDGET_
