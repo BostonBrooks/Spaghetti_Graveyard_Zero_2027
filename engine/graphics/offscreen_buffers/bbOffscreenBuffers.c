@@ -35,7 +35,6 @@ bbFlag bbOffscreenBuffer_new(
     bbAssert(width > 0 && height > 0);
 
     bbHandle new_handle;
-    bbHandle dict_handle = {0};
     bbOffscreenBuffer* new_buffer;
 
     bbTry(bbSegmentedPool_alloc(
@@ -86,6 +85,7 @@ bbFlag bbOffscreenBuffer_new(
 
     ///////////////////////////////////////////////////////
 
+    bbHandle dict_handle = {0};
     if (strcmp(key, "ANON") != 0) {
         //A good candidate for bbTryGoto - free the allocated buffer
         bbTry(bbDictionary_add(offscreen_buffers->dict,
