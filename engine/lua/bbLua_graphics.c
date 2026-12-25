@@ -24,7 +24,8 @@ static int bbLuaGraphics_newWidgetSprites(lua_State* L);
 /// call bbGraphics_init()
 static int bbLuaGraphics_init(lua_State* L) {
 
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
 
     const lua_Integer atlas_width = bbLua_checkU32(L, 1);
     const lua_Integer atlas_height = bbLua_checkU32(L, 2);
@@ -43,7 +44,9 @@ static int bbLuaGraphics_init(lua_State* L) {
 
 ///call bbLuaGraphics_newTextures()
 static int bbLuaGraphics_newTextures(lua_State* L) {
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
 
     U32 new_index;
     U32 parent_index;
@@ -87,7 +90,9 @@ static int bbLuaGraphics_newTextures(lua_State* L) {
 }
 ///call bbLuaGraphics_newWidgetSprites()
 static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
 
     U32 new_index;
     U32 parent_index;
@@ -151,7 +156,9 @@ static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
 
 static int bbLuaGraphics_registerTexture(lua_State* L) {
 
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
 
     U32 textures_index;
     const char* key = luaL_checkstring(L, 2);
@@ -231,8 +238,8 @@ bbTexture_ref bbLuaTexture_ref_to_bbTexture_ref(bbGraphics_app* app,bbLuaTexture
 
 static int bbLuaGraphics_lookupTexture(lua_State* L) {
 
-
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
 
     const char* key = luaL_checkstring(L, 2);
 
@@ -282,7 +289,10 @@ static int bbLuaGraphics_lookupTexture(lua_State* L) {
 }
 
 static int bbLuaGraphics_acquireTexture(lua_State* L) {
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
     bbLuaTexture_ref lua_texture_ref =
         *(bbLuaTexture_ref*)luaL_checkudata(L, 1, "bbTexture_ref");
 
@@ -294,7 +304,10 @@ static int bbLuaGraphics_acquireTexture(lua_State* L) {
 }
 
 static int bbLuaGraphics_releaseTexture(lua_State* L) {
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
     bbLuaTexture_ref lua_texture_ref =
         *(bbLuaTexture_ref*)luaL_checkudata(L, 1, "bbTexture_ref");
 
@@ -332,9 +345,11 @@ static bbPixelRect bbLua_checkPixelRect(lua_State* L, int index) {
 
 static int bbLuaGraphics_registerWidgetSprite(lua_State* L) {
 
-    bbGraphics_app* graphics_app = lua_touserdata(L, lua_upvalueindex(1));
-    // arg 1 bbWidgetSprites
 
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
+    // arg 1 bbWidgetSprites
     U32 sprites_index;
     switch (lua_type(L, 1)) {
         case LUA_TSTRING: {
@@ -397,7 +412,7 @@ bbFlag bbLuaGraphics_register(bbLua_app* lua_app)
 {
     lua_State* L = lua_app->L;
     lua_newtable(L);
-    lua_pushlightuserdata(L, lua_app->graphics_app);
+    lua_pushlightuserdata(L, lua_app);
     luaL_setfuncs(L,graphicsFunctions,1);
     lua_setglobal(L, "graphics");
 

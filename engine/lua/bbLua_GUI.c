@@ -17,9 +17,10 @@ _Static_assert(sizeof(lua_Integer) == sizeof(bbHandle),
 
 static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandle* out_handle)
 {
-
-    bbGUI_app* gui =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
     switch (lua_type(L, argument_index)) {
     case LUA_TSTRING: {
@@ -33,7 +34,7 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
         bbHandle widget_handle;
         bbTry(
             bbDictionary_lookup(
-                gui->widgets.dict,
+                gui_app->widgets.dict,
                 widget_name,
                 &widget_handle,
                 NULL)
@@ -58,8 +59,10 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
 
 static int bbLuaGui_newEmpty(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
     const char* key = luaL_checkstring(L, 1);
 
@@ -80,8 +83,9 @@ static int bbLuaGui_newEmpty(lua_State* L)
 
 static int bbLuaGui_windowSetRoot(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
 
     const char* window_key = luaL_checkstring(L, 1);
 
@@ -104,7 +108,10 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
 
 static int bbLuaGui_setParent(lua_State* L)
 {
-    bbGUI_app* gui_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbLua_app* lua_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
 
     bbHandle widget_handle;
@@ -131,9 +138,10 @@ static int bbLuaGui_setParent(lua_State* L)
 
 static int bbLuaGui_setRect(lua_State* L)
 {
-
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
     bbHandle widget_handle;
     bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
@@ -163,8 +171,10 @@ static int bbLuaGui_setRect(lua_State* L)
 
 static int bbLuaGui_setColor(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
     bbHandle widget_handle;
     bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
@@ -193,8 +203,10 @@ static int bbLuaGui_setColor(lua_State* L)
 
 static int bbLuaGui_addBatched(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
 
     const char* widget_sprites_key = luaL_checkstring(L, 2);
@@ -232,8 +244,10 @@ static int bbLuaGui_addBatched(lua_State* L)
 
 static int bbLuaGui_addViewport(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
 
 
     //const char* widget_sprites_key = luaL_checkstring(L, 2);
@@ -269,8 +283,9 @@ bbNotHere("Adding Viewport in in Lua not supported\n");
 
 static int bbLuaGui_addTest(lua_State* L)
 {
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
 
 
 
@@ -291,9 +306,9 @@ static int bbLuaGui_addTest(lua_State* L)
 }
 static int bbLuaGui_initWindow(lua_State* L)
 {
-
-    bbGUI_app* gui_app =
+    bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
 
     U32 index  = (U32)luaL_checkinteger(L, 1);
     U32 width = (U32)luaL_checkinteger(L, 2);
@@ -329,7 +344,7 @@ static const luaL_Reg guiFunctions[] =
 bbFlag bbLuaGUI_register(bbLua_app* lua_app) {
     lua_State* L = lua_app->L;
     lua_newtable(L);
-    lua_pushlightuserdata(L, lua_app->gui_app);
+    lua_pushlightuserdata(L, lua_app);
     luaL_setfuncs(L,guiFunctions,1);
     lua_setglobal(L, "gui");
 
