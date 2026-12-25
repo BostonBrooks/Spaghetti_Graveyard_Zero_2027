@@ -78,59 +78,12 @@ int main(void) {
 
     bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
-    bbOffscreenBuffer* buffer1;
-    bbHandle buffer_handle1;
-    bbAssert(!bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer1,&buffer_handle1,
-        64,64,"BUFFER1"));
+    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
+    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
 
-    bbHandle widget_handle;
-    bbAssert(
-        !bbDictionary_lookup(
-            gui_app.widgets.dict,
-            "ROOT",
-            &widget_handle,
-            NULL)
-    );
+    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 64, 64)");
+    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
 
-    bbWidget* widget;
-    bbAssert(!bbSegmentedPool_lookup(
-        gui_app.widgets.pool,widget_handle,(void**)&widget));
-
-
-    bbAssert(!
-        bbWidget_addDrawFunction_viewport(
-            &gui_app.draw_functions,
-            widget,
-            buffer_handle1)
-    );
-
-    bbOffscreenBuffer* buffer2;
-    bbHandle buffer_handle2;
-
-    bbAssert(!bbOffscreenBuffer_new(&graphics_app.offscreen_buffers,&buffer2,&buffer_handle2,
-        64,64,"BUFFER2"));
-
-
-    bbHandle widget_handle2;
-    bbAssert(
-        !bbDictionary_lookup(
-            gui_app.widgets.dict,
-            "CHILD",
-            &widget_handle2,
-            NULL)
-    );
-
-    bbWidget* widget2;
-    bbAssert(!bbSegmentedPool_lookup(
-        gui_app.widgets.pool,widget_handle2,(void**)&widget2));
-
-
-    bbAssert(!
-        bbWidget_addDrawFunction_viewport(
-            &gui_app.draw_functions,
-            widget2,
-            buffer_handle2)
-    );
 
     printf("Widget successfully spawned\n");
 

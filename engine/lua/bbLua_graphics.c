@@ -392,6 +392,28 @@ static int bbLuaGraphics_registerWidgetSprite(lua_State* L) {
     return 0;
 }
 
+
+
+static int bbLuaGraphics_newBuffer(lua_State* L) {
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
+    bbHandle buffer_handle = {0};
+
+    const char* key = luaL_checkstring(L, 1);
+    lua_Integer width = bbLua_checkU32(L, 2);
+    lua_Integer height =  bbLua_checkU32(L, 3);
+
+    bbAssert(!bbOffscreenBuffer_new(&graphics_app->offscreen_buffers,NULL,&buffer_handle,
+    width,height,key));
+
+
+    //push buffer handle
+    lua_pushinteger(L, (lua_Integer)buffer_handle.u64);
+    return 1;
+}
+
 static const luaL_Reg graphicsFunctions[] =
 {
     {"init", bbLuaGraphics_init},
@@ -402,6 +424,7 @@ static const luaL_Reg graphicsFunctions[] =
     {"acquireTexture", bbLuaGraphics_acquireTexture},
     {"releaseTexture", bbLuaGraphics_releaseTexture},
     {"registerWidgetSprite", bbLuaGraphics_registerWidgetSprite},
+    {"newBuffer", bbLuaGraphics_newBuffer},
     {NULL, NULL}
 };
 

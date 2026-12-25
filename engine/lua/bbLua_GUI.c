@@ -15,6 +15,7 @@
 _Static_assert(sizeof(lua_Integer) == sizeof(bbHandle),
                "Incompatible handle size");
 
+///Take the Lua argument ans convert to a handle to a widget
 static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandle* out_handle)
 {
     bbLua_app* lua_app =
@@ -54,6 +55,47 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
     default:
         bbAssert(false);
         return bbFail;
+    }
+}
+
+
+///Take the Lua argument ans convert to a handle to an offscreen buffer
+static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandle* out_handle)
+{
+    bbLua_app* lua_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
+
+    switch (lua_type(L, argument_index)) {
+        case LUA_TSTRING: {
+
+            const char* buffer_name = luaL_checkstring(L, argument_index);
+
+
+            bbHandle buffer_handle;
+            bbTry(
+                bbDictionary_lookup(
+                    graphics_app->offscreen_buffers.dict,
+                    buffer_name,
+                    &buffer_handle,
+                    NULL)
+            );
+
+
+            *out_handle = buffer_handle;
+            return bbSuccess;
+        }
+        case LUA_TNUMBER:
+        {
+            bbHandle buffer_handle;
+            buffer_handle.u64 = (U64)luaL_checkinteger(L, argument_index);
+            *out_handle = buffer_handle;
+            return bbSuccess;
+        }
+        default:
+            bbAssert(false);
+            return bbFail;
     }
 }
 
@@ -249,10 +291,6 @@ static int bbLuaGui_addViewport(lua_State* L)
     bbGUI_app* gui_app =lua_app->gui_app;
 
 
-
-    //const char* widget_sprites_key = luaL_checkstring(L, 2);
-    //const char* sprite_key = luaL_checkstring(L, 3);
-
     bbHandle widget_handle;
     bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
     if (flag != bbSuccess)
@@ -261,22 +299,12 @@ static int bbLuaGui_addViewport(lua_State* L)
     bbWidget* widget;
     bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
 
-    // bbWidgetSprites* sprites;
-    // bbAssert(!bbGraphics_getWidgetSprites(
-    //     gui_app->graphics_app,
-    //     &sprites,
-    //     NULL,
-    //     widget_sprites_key));
-    //
-    // bbWidgetSprite_ref sprite_ref;
-    // bbHack("gui_app->graphics_app->widget_sprites[0] is hard coded\n");
-    // flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
-    // bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
-bbNotHere("Adding Viewport in in Lua not supported\n");
+    bbHandle offscreen_buffer_handle;
+    bbLuaGui_getBufferHandle(L, 2, &offscreen_buffer_handle);
 
     bbWidget_addDrawFunction_viewport(
         &gui_app->draw_functions,
-        widget, no_handle);
+        widget, offscreen_buffer_handle);
 
     return 0;
 }
@@ -325,6 +353,9 @@ static int bbLuaGui_initWindow(lua_State* L)
 
     return 0;
 }
+
+
+
 static const luaL_Reg guiFunctions[] =
 {
     {"newEmpty", bbLuaGui_newEmpty},

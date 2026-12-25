@@ -61,11 +61,11 @@ static void bbLuaGui_registerColors(lua_State* L)
     lua_setglobal(L, "Color");
 }
 
-static U32 bbLua_checkU32(lua_State* L, U32 i) {
+static U32 bbLua_checkU32(lua_State* L, I32 i) {
 
 
     bbAssert(lua_type(L, i) == LUA_TNUMBER, "Lua error: expected number\n");
-    lua_Integer u = lua_tointeger(L, i);
+    lua_Integer u = luaL_checkinteger(L, i);
     bbAssert(u >= 0 && u <= UINT32_MAX,
         "lua_Integer does not fit in a U32\n");
 
