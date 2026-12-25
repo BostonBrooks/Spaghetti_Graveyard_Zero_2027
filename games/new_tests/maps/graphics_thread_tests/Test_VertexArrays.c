@@ -27,6 +27,7 @@ char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
 "out vec2 texCoords;\n"
+"out float depth;\n"
 "uniform vec2 buffer_size;\n"
 "uniform float scale;\n"
 "uniform vec3 camera_sub_square;\n"
@@ -44,15 +45,21 @@ char vertex_source[] =
 "ndc.y = -ndc.y;\n"
 "gl_Position = vec4(ndc, 0.0, 1.0);\n"
 "texCoords = position.xy / POINTS_PER_SQUARE;"
+"depth = relative_position.y - relative_position.x;\n"
 "}\n";
 
 char fragment_source[] =
 "#version 460 core\n"
 "out vec4 fragColor;\n"
 "in vec2 texCoords;\n"
+"in float depth;\n"
 "layout(binding = 0) uniform sampler2D ground_texture;\n"
+"layout(location = 1) out float fragDepth;\n"
 "void main() {\n"
 "    fragColor = texture(ground_texture, texCoords);\n"
+"    float grey = 0.5 + depth / 8192.0;\n"
+"    fragColor = vec4(vec3(grey), 1.0);\n"
+"    fragDepth = depth;\n"
 "}\n";
 
 
@@ -198,12 +205,12 @@ int main(void) {
         "VERTEX_ARRAY"));
 
     bbVertex vertices[] = {
-        {0, 128, 0},
-        {128,    128, 64},
+        {0, 4096, 0},
+        {4096,    4096, 64},
         {   0,    0, 0},
         {   0,    0, 0},
-        {   128,    128, 64},
-        {   128, 0, 0},
+        {   4096,    4096, 64},
+        {   4096, 0, 0},
     };
 
     glNamedBufferSubData(
@@ -240,7 +247,7 @@ int main(void) {
 
     GLint camera_sub_square_id =
     glGetUniformLocation(shader_program, "camera_sub_square");
-    glProgramUniform3f(shader_program, camera_sub_square_id, 4096.0,4096.0,0);
+    glProgramUniform3f(shader_program, camera_sub_square_id, 6144.0,6144.0,0);
 
 
 
