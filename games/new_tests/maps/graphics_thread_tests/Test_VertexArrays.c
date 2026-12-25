@@ -54,12 +54,12 @@ char fragment_source[] =
 "in vec2 texCoords;\n"
 "in float depth;\n"
 "layout(binding = 0) uniform sampler2D ground_texture;\n"
-"layout(location = 1) out float fragDepth;\n"
+//"layout(location = 1) out float fragDepth;\n"
 "void main() {\n"
 "    fragColor = texture(ground_texture, texCoords);\n"
 "    float grey = 0.5 + depth / 8192.0;\n"
-"    fragColor = vec4(vec3(grey), 1.0);\n"
-"    fragDepth = depth;\n"
+"    fragColor = vec4(fragColor.xyz * grey, 1.0);\n"
+//"    fragDepth = depth;\n"
 "}\n";
 
 
@@ -173,11 +173,11 @@ int main(void) {
 
     bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
-    //bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 512, 512)");
-    //bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
+    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER1')");
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
+    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER2')");
 
     bbOffscreenBuffer* buffer2;
     bbHandle buffer2_handle;
