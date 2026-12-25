@@ -96,8 +96,8 @@ bbFlag bbDrawFunction_viewport(
     float u0 = 0.f;
     float u1 = 1.f;
 
-    float v0 = 0.f;
-    float v1 = 1.f;
+    float v0 = 1.f;
+    float v1 = 0.f;
 
 
     bbNormalisedRect widget_rect =

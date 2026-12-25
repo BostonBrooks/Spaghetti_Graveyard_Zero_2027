@@ -27,7 +27,11 @@ char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
 "void main() {\n"
-"    gl_Position = vec4(position, 1.0);\n"
+"vec2 screenPoints = vec2(\n"
+"    position.x + position.y,\n"
+"    0.5 * (position.x - position.y) - position.z\n"
+");\n"
+"    gl_Position = vec4(screenPoints.x / 8.0, screenPoints.y/ 8.0, 1.0, 1.0);\n"
 "}\n";
 
 char fragment_source[] =
@@ -143,13 +147,13 @@ int main(void) {
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-    bbLua_doFile(lua_app.L, "lua_scripts/load_offscreen.lua");
+    bbLua_doFile(lua_app.L, "lua_scripts/load_VertexArrays.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
     bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 512, 512)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
+    //bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 512, 512)");
+    //bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 512, 512)");
     bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
@@ -180,9 +184,10 @@ int main(void) {
         "VERTEX_ARRAY"));
 
     bbVertex vertices[] = {
-        {-0.8f, -0.8f, 0.0f},
-        { 0.8f, -0.8f, 0.0f},
-        { 0.0f,  0.8f, 0.0f}
+        {   0,    0, 0},
+        {1,    0, 0},
+        {   0, 1, 0},
+        {1, 1, 0}
     };
 
     glNamedBufferSubData(
@@ -206,7 +211,7 @@ int main(void) {
     glUseProgram(shader_program);
     glBindVertexArray(array->vao);
 
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 
     bbProfiling_stopClock(load_time);
 

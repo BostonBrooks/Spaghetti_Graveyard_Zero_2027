@@ -16,14 +16,14 @@ end
     gui.newEmpty('ROOT')
     gui.windowSetRoot("MAIN", "ROOT")
     gui.setColor('ROOT',Color.White)
-    gui.addTest('ROOT')
+    --gui.addTest('ROOT')
     gui.setRect('ROOT', 0, 0, 2048, 2048)
     --gui.addBatched('ROOT','default','TREE_SPRITE')
 
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
-    gui.addTest('CHILD')
-    gui.setRect('CHILD', 2048, 512, 2048, 2048)
+    --gui.addTest('CHILD')
+    gui.setRect('CHILD', 0, 0, 4096, 4096)
     --gui.addBatched('CHILD','default','CHERRY_SPRITE')
     --gui.addViewport('CHILD')
 
