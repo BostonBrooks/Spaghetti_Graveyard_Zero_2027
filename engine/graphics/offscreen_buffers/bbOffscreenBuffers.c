@@ -11,7 +11,7 @@ bbFlag bbOffscreenBuffers_init(bbOffscreenBuffers *offscreen_buffers) {
         &offscreen_buffers->pool,
         sizeof(bbOffscreenBuffer),
         alignof(bbOffscreenBuffer),
-        193,
+        256,
         33,
         NULL,
         NULL));
@@ -76,6 +76,9 @@ bbFlag bbOffscreenBuffer_new(
 
     glClearNamedFramebufferfv(
         framebuffer, GL_COLOR, 0, green);
+
+    bbDebug("Creating buffer texture texture %u\n",
+        texture);
 
     new_buffer->texture_id = texture;
     new_buffer->framebuffer_id = framebuffer;

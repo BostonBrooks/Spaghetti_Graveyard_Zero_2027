@@ -1,0 +1,45 @@
+#ifndef BB_VERTEX_ARRAY_H
+#define BB_VERTEX_ARRAY_H
+
+
+#include "engine/dependencies/CSFML.h"
+#include "engine/common/bbHandle.h"
+#include "engine/common/bbIntTypes.h"
+#include "engine/storage/dictionary/bbDictionary.h"
+#include "engine/storage/segmented/bbSegmentedPool.h"
+
+
+typedef struct bbGraphics_app bbGraphics_app;
+
+
+typedef struct {
+    GLfloat i, j, k;
+} bbVertex;
+
+typedef struct {
+    GLuint vao;
+    GLuint vbo;
+    U32 vertex_count;
+    U32 buffer_capacity;
+    GLenum primitive_type;
+    bbHandle dictionary_handle;
+} bbVertexArray;
+
+
+typedef struct {
+    bbSegmentedPool* pool;
+    bbDictionary* dict;
+} bbVertexArrays;
+
+
+bbFlag bbVertexArrays_init(bbVertexArrays* vertex_arrays);
+
+bbFlag bbVertexArray_new(
+    bbGraphics_app* graphics_app,//Not sure if i need this yet
+    bbVertexArrays* arrays,
+    bbVertexArray** array,
+    bbHandle* handle,
+    U32 buffer_capacity,
+    const char* key);
+
+#endif //BB_VERTEX_ARRAY_H

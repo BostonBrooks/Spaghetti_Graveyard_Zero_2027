@@ -4,28 +4,31 @@
 #include "engine/common/bbDiagnostics.h"
 
 
-bbFlag bbGraphics_init(bbGraphics_app* app,
+bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
                        U32 atlas_width,
                        U32 atlas_height,
                        U32 layers_per_segment) {
 
-    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+    bbAssert(graphics_app!=NULL, "passing null bbGraphics_app\n");
 
-    *app = (bbGraphics_app){0};
+    *graphics_app = (bbGraphics_app){0};
     bbFlag flag;
 
     sfContext* context = sfContext_create();
     bbAssert(context!= NULL);
     sfContext_setActive(context,sfTrue);
-    app->default_context = context;
+    graphics_app->default_context = context;
 
-    flag = bbTextureHeap_new(&app->heap,atlas_width,atlas_height,layers_per_segment);
+    flag = bbTextureHeap_new(&graphics_app->heap,atlas_width,atlas_height,layers_per_segment);
     bbAssert(flag == bbSuccess, "bbTextureHeap_new failed\n");
-    flag = bbDictionary_new(&app->textures_names,19,4);
+    flag = bbDictionary_new(&graphics_app->textures_names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
-    flag = bbDictionary_new(&app->widget_sprites_names,19,4);
+    flag = bbDictionary_new(&graphics_app->widget_sprites_names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
 
+
+
+    bbAssert(!bbVertexArrays_init(&graphics_app->vertex_arrays));
     return bbSuccess;
 }
 

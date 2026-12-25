@@ -128,6 +128,7 @@ add_library(bbGraphics STATIC
         engine/graphics/events/bbGraphicsEvent.c
         engine/graphics/windows/bbGraphicsWindow_resize.c
         engine/graphics/offscreen_buffers/bbOffscreenBuffers.c
+        engine/graphics/vertex_arrays/bbVertexArray.c
 )
 
 # Allow includes relative to the repository root
@@ -233,4 +234,22 @@ add_executable(Test_GUI
 target_link_libraries(Test_GUI PRIVATE
         bbGUI
         bbGraphics
+)
+
+###################################################
+
+
+add_executable(Test_VertexArrays
+        games/new_tests/maps/graphics_thread_tests/Test_VertexArrays.c
+)
+target_link_libraries(Test_VertexArrays PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_VertexArrays PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )

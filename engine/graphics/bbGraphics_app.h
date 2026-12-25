@@ -11,6 +11,7 @@
 #include "engine/graphics/windows/bbGraphicsWindow.h"
 #include "engine/common/bbDynamicArray.h"
 #include "offscreen_buffers/bbOffscreenBuffers.h"
+#include "vertex_arrays/bbVertexArray.h"
 
 typedef struct bbGUI_app bbGUI_app;
 
@@ -49,9 +50,11 @@ typedef struct bbGraphics_app{
 
     bbOffscreenBuffers offscreen_buffers;
 
+    bbVertexArrays vertex_arrays;
+
 } bbGraphics_app ;
 
-bbFlag bbGraphics_init(bbGraphics_app* app,
+bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     U32 atlas_width,
     U32 atlas_height,
     U32 layers_per_segment);

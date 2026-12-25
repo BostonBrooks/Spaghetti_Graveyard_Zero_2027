@@ -92,23 +92,6 @@ bbFlag bbDrawFunction_viewport(
 {
     bbGUI_app *app = target->gui_app;
     bbRenderingBuffers* rendering_buffers = &target->window->graphics_window->rendering_buffers;
-    //
-    // bbTextureRect texture_rect;
-    // bbFlag flag = bbWidgetSprite_getRect(&frame->widget_sprite, &texture_rect);
-    // if (flag != bbSuccess)
-    // {
-    //     bbNotHere();
-    //     return bbNotFound;
-    // }
-    //
-    //
-    // float u0 = (float) texture_rect.texture_left / texture_rect.atlas_width;
-    // float u1 = (float) texture_rect.texture_right / texture_rect.atlas_width;
-    //
-    // float v0 = (float) texture_rect.texture_top / texture_rect.atlas_height;
-    // float v1 = (float) texture_rect.texture_bottom / texture_rect.atlas_height;
-    //
-    //
 
     float u0 = 0.f;
     float u1 = 1.f;

@@ -44,7 +44,7 @@ static const char *viewport_renderer_fragmentSource =
         "}\n";
 
 
-GLuint compileShader(GLenum type, const char *source) {
+static GLuint compileShader(GLenum type, const char *source) {
     GLuint shader = glCreateShader(type);
 
     glShaderSource(shader, 1, &source, NULL);
