@@ -184,10 +184,12 @@ int main(void) {
         "VERTEX_ARRAY"));
 
     bbVertex vertices[] = {
+        {0, 1, 0},
+        {1,    1, 0},
         {   0,    0, 0},
-        {1,    0, 0},
-        {   0, 1, 0},
-        {1, 1, 0}
+        {   0,    0, 0},
+        {   1,    1, 0},
+        {   1, 0, 0},
     };
 
     glNamedBufferSubData(
@@ -211,7 +213,7 @@ int main(void) {
     glUseProgram(shader_program);
     glBindVertexArray(array->vao);
 
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
 
     bbProfiling_stopClock(load_time);
 
