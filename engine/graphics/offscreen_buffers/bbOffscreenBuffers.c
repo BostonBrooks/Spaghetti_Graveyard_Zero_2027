@@ -29,7 +29,10 @@ bbFlag bbOffscreenBuffer_new(
     bbOffscreenBuffer** buffer,
     bbHandle* handle,
     U32 width, U32 height,
-    const char* key) {
+    GLenum internal_format,
+    const char* key)
+
+{
     bbAssert(offscreen_buffers!= NULL, "Passing null offscreen buffers pointer\n");
     bbAssert(key != NULL, "Passing null key / buffer name\n");
     bbAssert(width > 0 && height > 0);
@@ -53,7 +56,7 @@ bbFlag bbOffscreenBuffer_new(
     glCreateTextures(GL_TEXTURE_2D, 1, &texture);
 
     glTextureStorage2D(
-        texture, 1, GL_RGBA8, width, height);
+        texture, 1, internal_format, width, height);
 
     glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
@@ -84,7 +87,7 @@ bbFlag bbOffscreenBuffer_new(
     new_buffer->framebuffer_id = framebuffer;
 
     //TODO internal format is hard coded
-    new_buffer->internal_format = GL_RGBA8;
+    new_buffer->internal_format = internal_format;
 
     ///////////////////////////////////////////////////////
 

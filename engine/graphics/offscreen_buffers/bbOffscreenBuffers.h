@@ -27,6 +27,7 @@ bbFlag bbOffscreenBuffer_new(
     bbOffscreenBuffer** buffer,
     bbHandle* handle,
     U32 width, U32 height,
+    GLenum internal_format,
     const char* key);
 
 #endif //BB_OFFSCREEN_BUFFERS_H

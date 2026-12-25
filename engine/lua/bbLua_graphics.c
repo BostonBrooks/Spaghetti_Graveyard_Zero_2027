@@ -406,7 +406,7 @@ static int bbLuaGraphics_newBuffer(lua_State* L) {
     lua_Integer height =  bbLua_checkU32(L, 3);
 
     bbAssert(!bbOffscreenBuffer_new(&graphics_app->offscreen_buffers,NULL,&buffer_handle,
-    width,height,key));
+    width,height,GL_RGBA8,key));
 
 
     //push buffer handle
