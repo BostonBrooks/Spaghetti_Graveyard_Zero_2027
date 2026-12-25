@@ -405,8 +405,20 @@ static int bbLuaGraphics_newBuffer(lua_State* L) {
     lua_Integer width = bbLua_checkU32(L, 2);
     lua_Integer height =  bbLua_checkU32(L, 3);
 
+    GLenum internal_format =
+    (GLenum)luaL_optinteger(L, 4, GL_RGBA8);
+
+    switch (internal_format) {
+        case GL_RGBA8:
+        case GL_R32F:
+            break;
+
+        default:
+            return luaL_error(L, "Unsupported buffer format");
+    }
+
     bbAssert(!bbOffscreenBuffer_new(&graphics_app->offscreen_buffers,NULL,&buffer_handle,
-    width,height,GL_RGBA8,key));
+    width,height,internal_format,key));
 
 
     //push buffer handle
@@ -437,6 +449,13 @@ bbFlag bbLuaGraphics_register(bbLua_app* lua_app)
     lua_newtable(L);
     lua_pushlightuserdata(L, lua_app);
     luaL_setfuncs(L,graphicsFunctions,1);
+
+    lua_pushinteger(L, GL_RGBA8);
+    lua_setfield(L, -2, "RGBA8");
+
+    lua_pushinteger(L, GL_R32F);
+    lua_setfield(L, -2, "R32F");
+
     lua_setglobal(L, "graphics");
 
     luaL_newmetatable(L, "bbTexture_ref");
