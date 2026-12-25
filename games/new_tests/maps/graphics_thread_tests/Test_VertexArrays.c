@@ -26,24 +26,33 @@
 char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
+"out vec2 texCoords;\n"
 "uniform vec2 buffer_size;\n"
 "uniform float scale;\n"
+"uniform vec3 camera_sub_square;\n"
+"uniform ivec2 delta_square;\n"
 "void main() {\n"
+"vec3 relative_position = position - camera_sub_square;\n"
+"const float POINTS_PER_SQUARE = 4096.0;\n"
+"relative_position.xy += vec2(delta_square) * POINTS_PER_SQUARE;\n"
 "vec2 screenPoints = vec2(\n"
-"    position.x + position.y,\n"
-"    0.5 * (position.x - position.y) - position.z\n"
+"    relative_position.x + relative_position.y,\n"
+"    0.5 * (relative_position.x - relative_position.y) - relative_position.z\n"
 ");\n"
 "vec2 pixels = scale * screenPoints / 8.0;\n"
 "vec2 ndc = 2.0 * pixels / buffer_size;\n"
 "ndc.y = -ndc.y;\n"
 "gl_Position = vec4(ndc, 0.0, 1.0);\n"
+"texCoords = position.xy / POINTS_PER_SQUARE;"
 "}\n";
 
 char fragment_source[] =
 "#version 460 core\n"
 "out vec4 fragColor;\n"
+"in vec2 texCoords;\n"
+"layout(binding = 0) uniform sampler2D ground_texture;\n"
 "void main() {\n"
-"    fragColor = vec4(1.0, 0.0, 0.0, 1.0);\n"
+"    fragColor = texture(ground_texture, texCoords);\n"
 "}\n";
 
 
@@ -190,10 +199,10 @@ int main(void) {
 
     bbVertex vertices[] = {
         {0, 128, 0},
-        {128,    128, 0},
+        {128,    128, 64},
         {   0,    0, 0},
         {   0,    0, 0},
-        {   128,    128, 0},
+        {   128,    128, 64},
         {   128, 0, 0},
     };
 
@@ -226,6 +235,49 @@ int main(void) {
     GLint viewport_scale_id =
     glGetUniformLocation(shader_program, "scale");
     glProgramUniform1f(shader_program, viewport_scale_id, 1.0f);
+
+
+
+    GLint camera_sub_square_id =
+    glGetUniformLocation(shader_program, "camera_sub_square");
+    glProgramUniform3f(shader_program, camera_sub_square_id, 4096.0,4096.0,0);
+
+
+
+    GLint delta_square_id =
+    glGetUniformLocation(shader_program, "delta_square");
+    glProgramUniform2i(shader_program, delta_square_id, 1,1);
+
+    sfImage* image = sfImage_createFromFile("graphics/Grass.png");
+
+    bbAssert(image != NULL);
+    sfVector2u size = sfImage_getSize(image);
+
+    GLuint texture;
+
+    glCreateTextures(GL_TEXTURE_2D, 1, &texture);
+
+    glTextureStorage2D(
+        texture, 1, GL_RGBA8, size.x, size.y
+    );
+
+    glTextureSubImage2D(
+        texture, 0,
+        0, 0, size.x, size.y,
+        GL_RGBA, GL_UNSIGNED_BYTE,
+        sfImage_getPixelsPtr(image)
+    );
+
+    glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    glTextureParameteri(texture, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTextureParameteri(texture, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+    sfImage_destroy(image);
+
+
+    glBindTextureUnit(0, texture);
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
 
