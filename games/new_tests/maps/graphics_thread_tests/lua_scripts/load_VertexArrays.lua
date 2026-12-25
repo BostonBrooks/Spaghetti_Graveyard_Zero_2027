@@ -23,9 +23,9 @@ end
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
     --gui.addTest('CHILD')
-    gui.setRect('CHILD', 0, 0, 4096, 4096)
+    gui.setRect('CHILD', 0, 0, 5760, 3840)
     --gui.addBatched('CHILD','default','CHERRY_SPRITE')
-    --gui.addViewport('CHILD')
+
 
     --gui.newEmpty('GRANDCHILD')
     --gui.setParent('GRANDCHILD', 'CHILD')

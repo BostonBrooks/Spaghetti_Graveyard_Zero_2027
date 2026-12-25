@@ -26,12 +26,17 @@
 char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
+"uniform vec2 buffer_size;\n"
+"uniform float scale;\n"
 "void main() {\n"
 "vec2 screenPoints = vec2(\n"
 "    position.x + position.y,\n"
 "    0.5 * (position.x - position.y) - position.z\n"
 ");\n"
-"    gl_Position = vec4(screenPoints.x / 8.0, screenPoints.y/ 8.0, 1.0, 1.0);\n"
+"vec2 pixels = scale * screenPoints / 8.0;\n"
+"vec2 ndc = 2.0 * pixels / buffer_size;\n"
+"ndc.y = -ndc.y;\n"
+"gl_Position = vec4(ndc, 0.0, 1.0);\n"
 "}\n";
 
 char fragment_source[] =
@@ -155,7 +160,7 @@ int main(void) {
     //bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 512, 512)");
     //bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 512, 512)");
+    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480)");
     bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
 
     bbOffscreenBuffer* buffer2;
@@ -184,12 +189,12 @@ int main(void) {
         "VERTEX_ARRAY"));
 
     bbVertex vertices[] = {
-        {0, 1, 0},
-        {1,    1, 0},
+        {0, 128, 0},
+        {128,    128, 0},
         {   0,    0, 0},
         {   0,    0, 0},
-        {   1,    1, 0},
-        {   1, 0, 0},
+        {   128,    128, 0},
+        {   128, 0, 0},
     };
 
     glNamedBufferSubData(
@@ -212,6 +217,15 @@ int main(void) {
 
     glUseProgram(shader_program);
     glBindVertexArray(array->vao);
+
+    GLint buffer_size_id =
+    glGetUniformLocation(shader_program, "buffer_size");
+    glProgramUniform2f(shader_program, buffer_size_id, 720.0f, 480.0f);
+
+
+    GLint viewport_scale_id =
+    glGetUniformLocation(shader_program, "scale");
+    glProgramUniform1f(shader_program, viewport_scale_id, 1.0f);
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
 
