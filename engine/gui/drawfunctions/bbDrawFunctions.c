@@ -6,6 +6,7 @@
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
 
+///Prints the name of the widget. rename to bbDrawfunction_printName
 bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
 
     char key[KEY_LENGTH];
@@ -19,7 +20,8 @@ bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* 
     return bbSuccess;
 }
 
-
+///Batches out widget sprites to be drawn to the window
+/// rename to bbDrawfunction_widgetSprite
 bbFlag bbDrawFunction_batched(
     bbWidget *widget,
     bbFrame *frame,
@@ -83,7 +85,8 @@ bbFlag bbDrawFunction_batched(
 
 }
 
-
+/// Submit an offscreen buffer for compositing into the render target.
+/// Rename to bbDrawfunction_offscreenBuffer
 bbFlag bbDrawFunction_viewport(
     bbWidget *widget,
     bbFrame *frame,
