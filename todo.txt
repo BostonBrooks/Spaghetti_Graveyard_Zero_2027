@@ -1,0 +1,55 @@
+Over the next week I am going to do some more thought out refactoring instead of blindly implementing new features. Here is the plan:
+
+## 1. Documentation and naming
+
+- [ ] Document that filename uniqueness is local to a single "bbTextures" collection.
+- [ ] Document that different collections may load the same source file independently.
+- [ ] Rename "bbDrawFunction_test" → "bbDrawFunction_printName".
+- [ ] Rename "bbDrawFunction_batched" → "bbDrawFunction_widgetSprite".
+- [ ] Rename "bbDrawFunction_viewport" → "bbDrawFunction_offscreenBuffer".
+- [ ] Rename "bbWindow" → "bbGUI_Window".
+- [ ] Rename "bbGraphicsWindow" → "bbGraphics_Window".
+
+## 2. Consolidate render targets
+
+- [ ] Merge "bbOffscreenBuffer" and "bbRenderTarget".
+- [ ] Rename "bbOffscreenBuffers" → "bbRenderTargets".
+- [ ] Retain the existing segmented pool and dictionary.
+- [ ] Include "sfWindow* window" and "GLuint local_fbo".
+- [ ] Implement creation and destruction of both window-backed and offscreen render targets.
+- [ ] Consolidate framebuffer binding, clearing and resizing.
+- [ ] Keep context switching specific to window presentation and local framebuffer management.
+
+## 3. Generalise the rendering pipeline
+
+- [ ] Extract "bbRenderingPipeline" from "bbGraphicsWindow".
+- [ ] Include "bbRenderingBuffers" and "bbRenderingEnvironment".
+- [ ] Reference the destination render target by handle.
+- [ ] Allow sprite batching to target any render target.
+- [ ] Test drawing to an offscreen target and subsequently compositing it to a window.
+- [ ] Verify existing multi-window rendering and profiling results.
+
+## Intended architecture
+
+
+bbGUI_Window
+    │
+    ▼
+bbRenderingPipeline
+    ├── bbRenderingBuffers
+    ├── bbRenderingEnvironment
+    └── bbHandle
+          │
+          ▼
+bbRenderTargets
+    ├── Segmented pool
+    └── Dictionary
+          │
+          ▼
+bbRenderTarget
+    ├── Texture
+    ├── Framebuffer
+    ├── Internal format
+    ├── Dimensions
+    ├── Optional sfWindow
+    └── Optional local framebuffer
