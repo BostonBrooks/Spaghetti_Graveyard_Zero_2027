@@ -12,8 +12,7 @@ typedef struct bbRenderingPipeline {
 
 
     char name[KEY_LENGTH];
-    U32 width;
-    U32 height;
+
 
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;

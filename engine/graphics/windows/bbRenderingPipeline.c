@@ -18,8 +18,8 @@ bbFlag bbRenderingPipeline_newWindow(
 
     bbAssert(window != NULL);
 
-    window->width = width;
-    window->height = height;
+    window->pixel_buffer.width = width;
+    window->pixel_buffer.height = height;
     bbStr_setStr(window->name, name, KEY_LENGTH);
 
 
@@ -118,7 +118,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
     glUseProgram(rendering_environment->program);
     glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
-    glViewport(0, 0, window->width, window->height);
+    glViewport(0, 0, window->pixel_buffer.width, window->pixel_buffer.height);
 
     // TODO clear the frame buffer?
     // glClearColor(0.2f, 0.2f, 0.2f, 1.f);
@@ -180,8 +180,8 @@ bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index)
 
     glBlitNamedFramebuffer(
     pixel_buffer->local_fbo, 0,
-    0, 0, window->width, window->height,
-    0, 0, window->width, window->height,
+    0, 0, window->pixel_buffer.width, window->pixel_buffer.height,
+    0, 0, window->pixel_buffer.width, window->pixel_buffer.height,
     GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
     sfWindow_display(window->pixel_buffer.window);
@@ -283,7 +283,7 @@ bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 in
 
     glUseProgram(window->rendering_environment.pixel_buffer_program);
     glBindFramebuffer(GL_FRAMEBUFFER, window->pixel_buffer.shared_fbo);
-    glViewport(0, 0, window->width, window->height);
+    glViewport(0, 0, window->pixel_buffer.width, window->pixel_buffer.height);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
