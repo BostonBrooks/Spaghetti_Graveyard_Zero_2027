@@ -69,7 +69,7 @@ int main(void) {
         720, 480,
         "MAIN"));
 
-    bbGraphicsWindow_setUnimited(&graphics_app, 0);
+    bbPixelBuffer_setUnimited(&graphics_app, 0);
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
@@ -105,20 +105,20 @@ int main(void) {
         bbProfiling_stopClock(draw_time);
 
 
-        bbGraphicsWindows_drawPixelBuffers(&graphics_app);
+        bbRenderingPipelines_drawPixelBuffers(&graphics_app);
 
 
         bbProfiling_startClock(batch_time);
-        bbGraphicsWindows_batch(&graphics_app);
+        bbRenderingPipelines_batchSprites(&graphics_app);
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbGraphicsWindows_render(&graphics_app);
+        bbRenderingPipleines_renderSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 
         bbProfiling_startClock(display_time);
-        bbGraphicsWindows_display(&graphics_app);
+        bbPixelBuffers_displayWindow(&graphics_app);
         bbProfiling_stopClock(display_time);
     }
 

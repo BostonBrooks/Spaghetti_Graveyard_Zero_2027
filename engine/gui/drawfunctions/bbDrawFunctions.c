@@ -1,7 +1,7 @@
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 
 #include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/windows/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
@@ -114,7 +114,7 @@ bbFlag bbDrawFunction_pixelBuffer(
 
 
 
-    bbViewportBuffer_element viewport_buffer_element;
+    bbPixelBuffer_element viewport_buffer_element;
     viewport_buffer_element.x0 = x0;
     viewport_buffer_element.y0 = y0;
     viewport_buffer_element.x1 = x1;

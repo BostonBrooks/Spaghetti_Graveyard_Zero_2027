@@ -6,7 +6,7 @@
 #include "engine/storage/tree/bbTree.h"
 #include "engine/common/bbString.h"
 typedef struct bbGUI_app bbGUI_app;
-typedef struct bbGraphicsWindow bbGraphicsWindow;
+typedef struct bbRenderingPipeline bbRenderingPipeline;
 
 typedef struct bbGUI_Window
 {
@@ -14,7 +14,7 @@ typedef struct bbGUI_Window
     U32 width;
     U32 height;
     bbTree widget_tree;
-    bbGraphicsWindow* graphics_window;
+    bbRenderingPipeline* graphics_window;
 
 } bbGUI_Window;
 

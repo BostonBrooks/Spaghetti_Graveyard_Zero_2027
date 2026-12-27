@@ -1,7 +1,7 @@
 #include "engine/gui/windows/bbGUI_Window.h"
 
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/windows/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbWidgets_draw.h"
 
@@ -28,7 +28,7 @@ bbFlag bbGUI_Window_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, co
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
 
-    bbTry(bbGraphicsWindow_new(
+    bbTry(bbRenderingPipeline_newWindow(
     gui_app->graphics_app,
     &window->graphics_window,
     index, width, height, name));

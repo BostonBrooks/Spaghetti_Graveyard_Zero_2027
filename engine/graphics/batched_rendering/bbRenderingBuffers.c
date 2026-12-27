@@ -6,7 +6,7 @@
 
 
 
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/windows/bbRenderingPipeline.h"
 
 
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers* rendering_buffers) {

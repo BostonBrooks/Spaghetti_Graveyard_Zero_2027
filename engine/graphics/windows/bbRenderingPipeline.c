@@ -1,11 +1,11 @@
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/windows/bbRenderingPipeline.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
-bbFlag bbGraphicsWindow_new(
+bbFlag bbRenderingPipeline_newWindow(
     bbGraphics_app* graphics_app,
-    bbGraphicsWindow** graphics_window,
+    bbRenderingPipeline** graphics_window,
     U32 index, U32 width, U32 height, char* name) {
 
     bbAssert(graphics_app != NULL);
@@ -13,8 +13,8 @@ bbFlag bbGraphicsWindow_new(
 
     bbAssert(graphics_app->windows[index] == NULL);
 
-    bbGraphicsWindow* window =
-        malloc(sizeof(bbGraphicsWindow));
+    bbRenderingPipeline* window =
+        malloc(sizeof(bbRenderingPipeline));
 
     bbAssert(window != NULL);
 
@@ -40,11 +40,11 @@ bbFlag bbGraphicsWindow_new(
     return bbSuccess;
 }
 
-typedef struct bbGraphicsWindow_batch_cl {
+typedef struct bbRenderingPipeline_batch_cl {
     bbRenderingBuffers *rendering_buffers;
-} bbGraphicsWindow_batch_cl;
+} bbRenderingPipeline_batch_cl;
 
-bbFlag bbGraphicsWindow_batch_fn (bbDrawBuffer_element* draw_buffer_element, bbGraphicsWindow_batch_cl* cl)
+bbFlag bbRenderingPipeline_batchSprites_fn (bbDrawBuffer_element* draw_buffer_element, bbRenderingPipeline_batch_cl* cl)
 {
 
     bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
@@ -70,17 +70,17 @@ bbFlag bbGraphicsWindow_batch_fn (bbDrawBuffer_element* draw_buffer_element, bbG
 }
 
 ///convert draw calls into vertex array in preparation for sending to gpu
-bbFlag bbGraphicsWindow_batch(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbRenderingPipeline_batchSprites(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingPipeline* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
 
 
-    bbGraphicsWindow_batch_cl batch_cl;
+    bbRenderingPipeline_batch_cl batch_cl;
     batch_cl.rendering_buffers = rendering_buffers;
 
-    bbArray_forEach(&rendering_buffers->draw_buffer_array, bbGraphicsWindow_batch_fn, &batch_cl);
+    bbArray_forEach(&rendering_buffers->draw_buffer_array, bbRenderingPipeline_batchSprites_fn, &batch_cl);
 
 
     //bbDebug("%u quads batched\n", rendering_buffers->vertex_buffer_array.length);
@@ -90,13 +90,13 @@ bbFlag bbGraphicsWindow_batch(bbGraphics_app* graphics_app, U32 index)
 
 
 
-bbFlag bbGraphicsWindows_batch(bbGraphics_app* graphics_app)
+bbFlag bbRenderingPipelines_batchSprites(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbGraphicsWindow_batch(graphics_app, i);
+            bbRenderingPipeline_batchSprites(graphics_app, i);
         }
     }
 
@@ -105,10 +105,10 @@ bbFlag bbGraphicsWindows_batch(bbGraphics_app* graphics_app)
 
 
 
-bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingPipeline* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
@@ -156,13 +156,13 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
 
 
 
-bbFlag bbGraphicsWindows_render(bbGraphics_app* graphics_app)
+bbFlag bbRenderingPipleines_renderSprites(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbGraphicsWindow_render(graphics_app, i);
+            bbRenderingPipeline_renderSprites(graphics_app, i);
         }
     }
 
@@ -170,10 +170,10 @@ bbFlag bbGraphicsWindows_render(bbGraphics_app* graphics_app)
 }
 
 
-bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingPipeline* window = graphics_app->windows[index];
     bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
 
     sfWindow_setActive(pixel_buffer->window, sfTrue);
@@ -193,13 +193,13 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
     return bbSuccess;
 
 }
-bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app)
+bbFlag bbPixelBuffers_displayWindow(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbGraphicsWindow_display(graphics_app, i);
+            bbPixelBuffer_displayWindow(graphics_app, i);
         }
     }
 
@@ -207,9 +207,9 @@ bbFlag bbGraphicsWindows_display(bbGraphics_app* graphics_app)
 }
 
 
-bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbPixelBuffer_setUnimited(bbGraphics_app* graphics_app, U32 index)
 {
-    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingPipeline* window = graphics_app->windows[index];
 
     sfWindow_setActive(window->pixel_buffer.window, sfTrue);
     sfWindow_setVerticalSyncEnabled(window->pixel_buffer.window, sfFalse);
@@ -221,15 +221,15 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
 }
 
 
-typedef struct bbGraphicsWindow_pixelbuffer_cl {
+typedef struct bbRenderingPipeline_drawPixelBuffer_cl {
     bbGraphics_app* graphics_app;
-    bbGraphicsWindow *window;
-} bbGraphicsWindow_pixelbuffer_cl;
+    bbRenderingPipeline *window;
+} bbRenderingPipeline_cl;
 
-bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphicsWindow_pixelbuffer_cl* cl) {
+bbFlag bbRenderingPipeline_drawPixelBuffer_fn (bbPixelBuffer_element* element, bbRenderingPipeline_cl* cl) {
 
 
-    bbGraphicsWindow* window = cl->window;
+    bbRenderingPipeline* window = cl->window;
     bbHandle pixel_buffer_handle = element->pixel_buffer;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
@@ -267,13 +267,13 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
     return bbSuccess;
 }
 
-bbFlag bbGraphicsWindow_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index)
 {
-    bbGraphicsWindow* window = graphics_app->windows[index];
+    bbRenderingPipeline* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
 
 
-    bbGraphicsWindow_pixelbuffer_cl batch_cl;
+    bbRenderingPipeline_cl batch_cl;
     batch_cl.window = window;
     batch_cl.graphics_app = graphics_app;
 
@@ -288,17 +288,17 @@ bbFlag bbGraphicsWindow_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     glBindVertexArray(window->rendering_environment.vao);
-    bbArray_forEach(&rendering_buffers->viewport_buffer_array, bbGraphicsWindow_viewport_fn, &batch_cl);
+    bbArray_forEach(&rendering_buffers->viewport_buffer_array, bbRenderingPipeline_drawPixelBuffer_fn, &batch_cl);
 
     return bbSuccess;
 }
-bbFlag bbGraphicsWindows_drawPixelBuffers(bbGraphics_app* graphics_app)
+bbFlag bbRenderingPipelines_drawPixelBuffers(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbGraphicsWindow_drawPixelBuffers(graphics_app, i);
+            bbRenderingPipeline_drawPixelBuffers(graphics_app, i);
         }
     }
 
