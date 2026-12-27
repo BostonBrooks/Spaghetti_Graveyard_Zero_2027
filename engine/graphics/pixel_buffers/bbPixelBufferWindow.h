@@ -8,11 +8,7 @@
 
 typedef struct bbGraphics_app bbGraphics_app;
 
-
-
 bbFlag bbPixelBuffer_initWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height, char* name);
-
-
 bbFlag bbPixelBuffer_resizeWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height);
 
 
