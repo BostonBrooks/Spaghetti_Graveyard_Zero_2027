@@ -1,8 +1,8 @@
 #include "engine/common/bbFlag.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/bbGraphics_app.h"
-#include "engine/graphics/batched_rendering/bbRenderTarget.h"
-bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name) {
+#include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
+bbFlag bbPixelBuffer_initWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height, char* name) {
 
     sfVideoMode mode;
 
@@ -30,7 +30,7 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
     settings.minorVersion = 6;
     settings.attributeFlags = sfContextDefault;
 
-    window = sfWindow_create(mode, "name", sfResize | sfClose, &settings);
+    window = sfWindow_create(mode, name, sfResize | sfClose, &settings);
 #endif //BB_CSFML3
     sfContext* context = graphics_app->default_context;
 
@@ -78,22 +78,22 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target,
 
     sfContext_setActive(context, sfTrue);
 
-    target->shared_texture = texture;
-    target->shared_fbo = fbo;
-    target->local_fbo = fbo2;
-    target->window = window;
-
+    buffer->shared_texture = texture;
+    buffer->shared_fbo = fbo;
+    buffer->local_fbo = fbo2;
+    buffer->window = window;
+    buffer->internal_format = GL_RGBA8;
     return bbSuccess;
 
 }
 
-bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height)
+bbFlag bbPixelBuffer_resizeWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height)
 {
     sfContext* context = graphics_app->default_context;
-        GLuint old_texture = target->shared_texture;
-    GLuint old_shared_fbo = target->shared_fbo;
-    GLuint old_local_fbo = target->local_fbo;
-    sfWindow* window = target->window;
+        GLuint old_texture = buffer->shared_texture;
+    GLuint old_shared_fbo = buffer->shared_fbo;
+    GLuint old_local_fbo = buffer->local_fbo;
+    sfWindow* window = buffer->window;
 
 
     sfContext_setActive(context, sfTrue);
@@ -118,7 +118,7 @@ bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* targe
 
     sfContext_setActive(context, sfTrue);
 
-    target->shared_texture = new_texture;
+    buffer->shared_texture = new_texture;
 
     return bbSuccess;
 }

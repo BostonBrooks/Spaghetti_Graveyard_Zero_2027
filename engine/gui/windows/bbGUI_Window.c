@@ -1,21 +1,21 @@
-#include "engine/gui/windows/bbWindow.h"
+#include "engine/gui/windows/bbGUI_Window.h"
 
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbWidgets_draw.h"
 
 
-bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const char* name) {
+bbFlag bbGUI_Window_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const char* name) {
 
 
     bbAssert(gui_app != NULL);
     bbAssert(gui_app->windows[index] == NULL);
-    bbAssert(index < BB_MAX_WINDOWS, "I've only allocated space for 4 windows!\n");
+    bbAssert(index < BB_MAX_WINDOWS, "I've only allocated space for 4 rendering_pipelines!\n");
 
 
-    bbWindow* window =
-        malloc(sizeof(bbWindow));
+    bbGUI_Window* window =
+        malloc(sizeof(bbGUI_Window));
 
     bbAssert(window != NULL);
 
@@ -28,9 +28,9 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const 
     bbAssert(flag == bbSuccess, "bbTree_init() failed\n");
 
 
-    bbTry(bbGraphicsWindow_new(
+    bbTry(bbRenderingPipeline_newWindow(
     gui_app->graphics_app,
-    &window->graphics_window,
+    &window->rendering_pipeline,
     index, width, height, name));
 
     gui_app->windows[index] = window;
@@ -40,22 +40,22 @@ bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const 
 }
 
 
-bbFlag bbWindows_draw(bbGUI_app *gui_app)
+bbFlag bbGUI_Windows_draw(bbGUI_app *gui_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (gui_app->windows[i] != NULL)
         {
-            bbWindow_draw(gui_app, i);
+            bbGUI_Window_draw(gui_app, i);
         }
     }
 
     return bbSuccess;
 }
 
-bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
+bbFlag bbGUI_Window_draw(bbGUI_app* gui_app, U32 index)
 {
-    bbWindow* window = gui_app->windows[index];
+    bbGUI_Window* window = gui_app->windows[index];
 
     bbDrawFunction_cl draw_cl;
 
@@ -69,7 +69,7 @@ bbFlag bbWindow_draw(bbGUI_app* gui_app, U32 index)
         &draw_cl);
 }
 
-bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
+bbFlag bbGUI_Window_lookup(bbGUI_app *gui_app, U32* index, const char* window_key) {
 
     for (U32 i = 0; i < BB_MAX_WINDOWS; i++) {
         if (gui_app->windows[i] == NULL) {continue;}

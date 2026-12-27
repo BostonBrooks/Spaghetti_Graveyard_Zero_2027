@@ -8,15 +8,15 @@
 #define NO_INDEX UINT32_MAX
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/common/bbDynamicArray.h"
-#include "offscreen_buffers/bbOffscreenBuffers.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "vertex_arrays/bbVertexArray.h"
 
 typedef struct bbGUI_app bbGUI_app;
 
 typedef struct bbLua_app bbLua_app;
-typedef struct bbGraphicsWindow bbGraphicsWindow;
+typedef struct bbRenderingPipeline bbRenderingPipeline;
 
 #define BB_MAX_WINDOWS 4
 
@@ -46,9 +46,9 @@ typedef struct bbGraphics_app{
     //each lookup table has a name
     bbDictionary* widget_sprites_names;
 
-    bbGraphicsWindow* windows[BB_MAX_WINDOWS];
+    bbRenderingPipeline* windows[BB_MAX_WINDOWS];
 
-    bbOffscreenBuffers offscreen_buffers;
+    bbPixelBuffers pixel_buffers;
 
     bbVertexArrays vertex_arrays;
 

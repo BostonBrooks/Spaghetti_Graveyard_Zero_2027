@@ -33,7 +33,7 @@ static const char *renderer_fragmentSource =
         "    fragColour = texture(textures, vec3(UV, float(layer)));\n"
         "}\n";
 
-static const char *viewport_renderer_fragmentSource =
+static const char *pixel_buffer_renderer_fragmentSource =
         "#version 450 core\n"
         "in vec2 UV;\n"
         "layout(binding = 0) uniform sampler2D textures;\n"
@@ -99,29 +99,29 @@ GLuint createProgram(void) {
     return program;
 }
 
-static GLuint viewport_program;
+static GLuint pixel_buffer_program;
 
-GLuint createViewportProgram(void) {
+GLuint createPixelBufferProgram(void) {
     GLuint vertex = compileShader(
         GL_VERTEX_SHADER, renderer_vertexSource);
 
     GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, viewport_renderer_fragmentSource);
+        GL_FRAGMENT_SHADER, pixel_buffer_renderer_fragmentSource);
 
-    viewport_program = glCreateProgram();
+    pixel_buffer_program = glCreateProgram();
 
-    glAttachShader(viewport_program, vertex);
-    glAttachShader(viewport_program, fragment);
+    glAttachShader(pixel_buffer_program, vertex);
+    glAttachShader(pixel_buffer_program, fragment);
 
-    glLinkProgram(viewport_program);
+    glLinkProgram(pixel_buffer_program);
 
     GLint success;
-    glGetProgramiv(viewport_program, GL_LINK_STATUS, &success);
+    glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
 
     if (!success) {
         char log[4096];
 
-        glGetProgramInfoLog(viewport_program, sizeof(log), NULL, log);
+        glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
 
         bbDebug( "Program linking failed:\n%s\n", log);
         exit(EXIT_FAILURE);
@@ -130,7 +130,7 @@ GLuint createViewportProgram(void) {
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 
-    return viewport_program;
+    return pixel_buffer_program;
 }
 
 
@@ -138,7 +138,7 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
     rendering_environment->program = createProgram();
-    rendering_environment->viewport_program = createViewportProgram();
+    rendering_environment->pixel_buffer_program = createPixelBufferProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->vao);

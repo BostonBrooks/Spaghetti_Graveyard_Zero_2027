@@ -26,7 +26,7 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     flag = bbDictionary_new(&graphics_app->widget_sprites_names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
 
-
+    bbAssert(!bbPixelBuffers_init(&graphics_app->pixel_buffers));
 
     bbAssert(!bbVertexArrays_init(&graphics_app->vertex_arrays));
     return bbSuccess;

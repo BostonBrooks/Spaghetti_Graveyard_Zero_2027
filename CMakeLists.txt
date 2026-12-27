@@ -122,12 +122,12 @@ add_library(bbGraphics STATIC
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
-        engine/graphics/batched_rendering/bbRenderTarget.c
-        engine/graphics/windows/bbGraphicsWindow.c
+        engine/graphics/pixel_buffers/bbPixelBufferWindow.c
+        engine/graphics/rendering_pipelines/bbRenderingPipeline.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c
-        engine/graphics/windows/bbGraphicsWindow_resize.c
-        engine/graphics/offscreen_buffers/bbOffscreenBuffers.c
+        engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
+        engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
 )
 
@@ -148,14 +148,14 @@ add_library(bbGUI STATIC
 
         engine/gui/bbGUI_app.c
         engine/gui/widgets/bbWidgets.c
-        engine/gui/windows/bbWindow.c
+        engine/gui/windows/bbGUI_Window.c
 
         engine/gui/bbScreenCoords.c
         engine/gui/drawfunctions/bbDrawFunctions.c
         engine/gui/widgets/bbWidget_addDrawFunction.c
         engine/gui/widgets/bbWidgets_draw.c
         engine/gui/events/bbGUI_Event.c
-        engine/gui/windows/bbWindow_resize.c
+        engine/gui/windows/bbGUI_Window_resize.c
 
 )
 
@@ -250,6 +250,43 @@ target_link_libraries(Test_VertexArrays PRIVATE
         OpenGL::GL
 )
 set_target_properties(Test_VertexArrays PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+
+###################################################
+
+
+add_executable(Test_Benchmark
+        games/new_tests/maps/graphics_thread_tests/Test_Benchmark.c
+)
+target_link_libraries(Test_Benchmark PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_Benchmark PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+###################################################
+
+
+add_executable(Test_PixelBuffers
+        games/new_tests/maps/graphics_thread_tests/Test_PixelBuffers.c
+)
+target_link_libraries(Test_PixelBuffers PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_PixelBuffers PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )

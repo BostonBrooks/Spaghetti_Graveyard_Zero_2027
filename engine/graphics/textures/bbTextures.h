@@ -28,6 +28,9 @@ typedef struct bbTexture {
     bbList_element cleanup_list;
 } bbTexture;
 
+
+/// Filename uniqueness is local to a single bbTextures collection.
+/// Different collections may load the same source file independently.
 typedef struct bbTextures {
     struct bbTextures* parent;
     bbTextureHeap* texture_heap;

@@ -10,7 +10,7 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
-#include "engine/graphics/batched_rendering/bbRenderTarget.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/gui/events/bbGUI_Event.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
@@ -21,7 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
-#include "engine/graphics/offscreen_buffers/bbOffscreenBuffers.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 int main(void) {
 
@@ -64,25 +64,25 @@ int main(void) {
     printf("Lua initialised successfully\n");
 
 
-    bbAssert(!bbWindow_new(
+    bbAssert(!bbGUI_Window_new(
         &gui_app,0,
         720, 480,
         "MAIN"));
 
-    bbGraphicsWindow_setUnimited(&graphics_app, 0);
+    bbPixelBuffer_setUnlimited(&graphics_app, 0);
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 64, 64)");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER1')");
+
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 64, 64)");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER2')");
 
 
     printf("Widget successfully spawned\n");
@@ -101,24 +101,24 @@ int main(void) {
 
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
         bbProfiling_startClock(draw_time);
-        bbWindows_draw(&gui_app);
+        bbGUI_Windows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);
 
 
-        bbGraphicsWindows_drawViewport(&graphics_app);
+        bbRenderingPipelines_drawPixelBuffers(&graphics_app);
 
 
         bbProfiling_startClock(batch_time);
-        bbGraphicsWindows_batch(&graphics_app);
+        bbRenderingPipelines_batchSprites(&graphics_app);
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbGraphicsWindows_render(&graphics_app);
+        bbRenderingPipelines_renderSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 
         bbProfiling_startClock(display_time);
-        bbGraphicsWindows_display(&graphics_app);
+        bbPixelBuffers_displayWindow(&graphics_app);
         bbProfiling_stopClock(display_time);
     }
 

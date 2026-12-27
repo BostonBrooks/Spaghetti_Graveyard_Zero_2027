@@ -1,12 +1,13 @@
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 
 #include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
-#include "engine/graphics/windows/bbGraphicsWindow.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
 
-bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
+///Prints the name of the widget
+bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
 
     char key[KEY_LENGTH];
     bbTry(bbDictionary_getKeyN(
@@ -20,14 +21,15 @@ bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* 
 }
 
 
-bbFlag bbDrawFunction_batched(
+/// Submit a sprite to be drawn using the rendering pipeline
+bbFlag bbDrawFunction_sprite(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
 
 {
     bbGUI_app *app = target->gui_app;
-    bbRenderingBuffers* rendering_buffers = &target->window->graphics_window->rendering_buffers;
+    bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbWidgetSprite_getRect(&frame->widget_sprite, &texture_rect);
@@ -83,15 +85,15 @@ bbFlag bbDrawFunction_batched(
 
 }
 
-
-bbFlag bbDrawFunction_viewport(
+/// Submit the contents of a pixel buffer to the rendering pipeline.
+bbFlag bbDrawFunction_pixelBuffer(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
 
 {
     bbGUI_app *app = target->gui_app;
-    bbRenderingBuffers* rendering_buffers = &target->window->graphics_window->rendering_buffers;
+    bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
     float u0 = 0.f;
     float u1 = 1.f;
@@ -112,19 +114,19 @@ bbFlag bbDrawFunction_viewport(
 
 
 
-    bbViewportBuffer_element viewport_buffer_element;
-    viewport_buffer_element.x0 = x0;
-    viewport_buffer_element.y0 = y0;
-    viewport_buffer_element.x1 = x1;
-    viewport_buffer_element.y1 = y1;
+    bbPixelBuffer_element pixel_buffer_element;
+    pixel_buffer_element.x0 = x0;
+    pixel_buffer_element.y0 = y0;
+    pixel_buffer_element.x1 = x1;
+    pixel_buffer_element.y1 = y1;
 
-    viewport_buffer_element.u0 = u0;
-    viewport_buffer_element.v0 = v0;
-    viewport_buffer_element.u1 = u1;
-    viewport_buffer_element.v1 = v1;
+    pixel_buffer_element.u0 = u0;
+    pixel_buffer_element.v0 = v0;
+    pixel_buffer_element.u1 = u1;
+    pixel_buffer_element.v1 = v1;
 
-    viewport_buffer_element.offscreen_buffer = frame->offscreen_buffer;
-    bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
+    pixel_buffer_element.pixel_buffer = frame->pixel_buffer;
+    bbTry(bbArray_push(&rendering_buffers->pixel_buffer_array,pixel_buffer_element));
     return bbSuccess;
 
 }
@@ -143,17 +145,17 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     draw_functions->functions = functions;
     draw_functions->function_capacity = 8;
 
-    draw_functions->functions[0] = bbDrawFunction_test;
+    draw_functions->functions[0] = bbDrawFunction_printName;
     bbHandle drawfunction_handle = {.u64 = 0};
-    flag = bbDictionary_add(dict,"TEST",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"PRINT_NAME",drawfunction_handle,NULL);
 
-    draw_functions->functions[1] = bbDrawFunction_batched;
+    draw_functions->functions[1] = bbDrawFunction_sprite;
     drawfunction_handle = (bbHandle){.u64 = 1};
-    flag = bbDictionary_add(dict,"BATCHED",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
 
-    draw_functions->functions[2] = bbDrawFunction_viewport;
+    draw_functions->functions[2] = bbDrawFunction_pixelBuffer;
     drawfunction_handle = (bbHandle){.u64 = 2};
-    flag = bbDictionary_add(dict,"VIEWPORT",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"PIXEL_BUFFER",drawfunction_handle,NULL);
 
     draw_functions->used_functions = 3;
 

@@ -394,7 +394,7 @@ static int bbLuaGraphics_registerWidgetSprite(lua_State* L) {
 
 
 
-static int bbLuaGraphics_newBuffer(lua_State* L) {
+static int bbLuaGraphics_newPixelBuffer(lua_State* L) {
 
     bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
     bbGraphics_app* graphics_app = lua_app->graphics_app;
@@ -417,7 +417,7 @@ static int bbLuaGraphics_newBuffer(lua_State* L) {
             return luaL_error(L, "Unsupported buffer format");
     }
 
-    bbAssert(!bbOffscreenBuffer_new(&graphics_app->offscreen_buffers,NULL,&buffer_handle,
+    bbAssert(!bbPixelBuffer_new(&graphics_app->pixel_buffers,NULL,&buffer_handle,
     width,height,internal_format,key));
 
 
@@ -436,7 +436,7 @@ static const luaL_Reg graphicsFunctions[] =
     {"acquireTexture", bbLuaGraphics_acquireTexture},
     {"releaseTexture", bbLuaGraphics_releaseTexture},
     {"registerWidgetSprite", bbLuaGraphics_registerWidgetSprite},
-    {"newBuffer", bbLuaGraphics_newBuffer},
+    {"newPixelBuffer", bbLuaGraphics_newPixelBuffer},
     {NULL, NULL}
 };
 

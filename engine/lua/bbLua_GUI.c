@@ -59,7 +59,7 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
 }
 
 
-///Take the Lua argument ans convert to a handle to an offscreen buffer
+///Take the Lua argument and convert to a handle to a render target
 static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandle* out_handle)
 {
     bbLua_app* lua_app =
@@ -70,20 +70,20 @@ static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandl
     switch (lua_type(L, argument_index)) {
         case LUA_TSTRING: {
 
-            const char* buffer_name = luaL_checkstring(L, argument_index);
+            const char* pixel_buffer = luaL_checkstring(L, argument_index);
 
 
-            bbHandle buffer_handle;
+            bbHandle pixel_buffer_handle;
             bbTry(
                 bbDictionary_lookup(
-                    graphics_app->offscreen_buffers.dict,
-                    buffer_name,
-                    &buffer_handle,
+                    graphics_app->pixel_buffers.dict,
+                    pixel_buffer,
+                    &pixel_buffer_handle,
                     NULL)
             );
 
 
-            *out_handle = buffer_handle;
+            *out_handle = pixel_buffer_handle;
             return bbSuccess;
         }
         case LUA_TNUMBER:
@@ -138,7 +138,7 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
 
     U32 index;
     //bbNotHere("Window lookup not implemented");
-    flag = (bbWindow_lookup(gui_app, &index, window_key));
+    flag = (bbGUI_Window_lookup(gui_app, &index, window_key));
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to lookup window '%s'", window_key);
 
@@ -243,7 +243,7 @@ static int bbLuaGui_setColor(lua_State* L)
 
 
 
-static int bbLuaGui_addBatched(lua_State* L)
+static int bbLuaGui_addSprite(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -274,7 +274,7 @@ static int bbLuaGui_addBatched(lua_State* L)
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
-    bbWidget_addDrawFunction_batched(
+    bbWidget_addDrawFunction_sprite(
         &gui_app->draw_functions,
         widget,
         sprite_ref);
@@ -284,7 +284,7 @@ static int bbLuaGui_addBatched(lua_State* L)
 
 
 
-static int bbLuaGui_addViewport(lua_State* L)
+static int bbLuaGui_addPixelBuffer(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -299,17 +299,17 @@ static int bbLuaGui_addViewport(lua_State* L)
     bbWidget* widget;
     bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
 
-    bbHandle offscreen_buffer_handle;
-    bbLuaGui_getBufferHandle(L, 2, &offscreen_buffer_handle);
+    bbHandle  pixel_buffer_handle;
+    bbAssert(!bbLuaGui_getBufferHandle(L, 2, & pixel_buffer_handle));
 
-    bbWidget_addDrawFunction_viewport(
+    bbWidget_addDrawFunction_pixelBuffer(
         &gui_app->draw_functions,
-        widget, offscreen_buffer_handle);
+        widget,  pixel_buffer_handle);
 
     return 0;
 }
 
-static int bbLuaGui_addTest(lua_State* L)
+static int bbLuaGui_addPrintName(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -327,7 +327,7 @@ static int bbLuaGui_addTest(lua_State* L)
     if (flag != bbSuccess)
         return luaL_error(L,"Failed to lookup widget");
 
-    flag = bbWidget_addDrawFunction_test(widget);
+    flag = bbWidget_addDrawFunction_printName(widget);
     if (flag != bbSuccess)
         return luaL_error(L,"Failed to set widget draw function");
     return 0;
@@ -345,7 +345,7 @@ static int bbLuaGui_initWindow(lua_State* L)
     const char* name = luaL_checkstring(L, 4);
 
     bbFlag flag =
-        bbWindow_new(gui_app, index, width, height, name);
+        bbGUI_Window_new(gui_app, index, width, height, name);
 
 
     if (flag != bbSuccess)
@@ -364,9 +364,9 @@ static const luaL_Reg guiFunctions[] =
     {"setColor", bbLuaGui_setColor},
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
-    {"addBatched", bbLuaGui_addBatched},
-    {"addTest", bbLuaGui_addTest},
-    {"addViewport", bbLuaGui_addViewport},
+    {"addSprite", bbLuaGui_addSprite},
+    {"addPrintName", bbLuaGui_addPrintName},
+    {"addPixelBuffer", bbLuaGui_addPixelBuffer},
     {NULL, NULL}
 };
 

@@ -6,17 +6,17 @@
 #include "engine/common/bbFlag.h"
 #include "engine/graphics/sprites/bbWidgetSprite.h"
 
-bbFlag bbWidget_addDrawFunction_batched(
+bbFlag bbWidget_addDrawFunction_sprite(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
     bbWidgetSprite_ref sprite_ref);
 
-bbFlag bbWidget_addDrawFunction_test(
+bbFlag bbWidget_addDrawFunction_printName(
     bbWidget* widget);
 
 
-bbFlag bbWidget_addDrawFunction_viewport(
+bbFlag bbWidget_addDrawFunction_pixelBuffer(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    bbHandle offscreen_buffer);
+    bbHandle pixel_buffer);
 #endif // BBWIDGET_

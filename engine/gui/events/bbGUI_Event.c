@@ -1,7 +1,7 @@
 #include "engine/gui/events/bbGUI_Event.h"
 
-#include "engine/graphics/windows/bbGraphicsWindow_resize.h"
-#include "engine/gui/windows/bbWindow_resize.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.h"
+#include "engine/gui/windows/bbGUI_Window_resize.h"
 
 
 bbFlag bbGUI_handleEvent(
@@ -31,9 +31,9 @@ bbFlag bbGUI_handleEvent(
                 (float)new_height
             };
 
-            bbGraphicsWindow_resize(gui_app->graphics_app, event->window_index, new_width, new_height);
-            bbWindow_resize(gui_app, event->window_index, new_width, new_height);
-            bbWindow_resizeWidgets(gui_app, event->window_index, new_width, new_height);
+            bbRenderingPipeline_resizeWindow(gui_app->graphics_app, event->window_index, new_width, new_height);
+            bbGUI_Window_resize(gui_app, event->window_index, new_width, new_height);
+            bbGUI_Window_resizeWidgets(gui_app, event->window_index, new_width, new_height);
             break;
         }
     }
