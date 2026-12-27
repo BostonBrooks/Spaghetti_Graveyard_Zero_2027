@@ -19,12 +19,31 @@ typedef struct bbSquareCoords {
 typedef struct bbSubSquareCoords {
     I16 i;
     I16 j;
-    I16 k;
+    I32 k;
 } bbSubSquareCoords;
 
 typedef struct {
     bbSquareCoords square;
     bbSubSquareCoords sub_square;
 } bbMapCoords;
+
+typedef struct {
+    I32 i;
+    I32 j;
+} bbTileCoords;
+
+static bbTileCoords bbMapCoords_getTileCoords(bbMapCoords coords) {
+
+    bbTileCoords tile;
+
+    tile.i = TILES_PER_SQUARE * coords.square.i
+    + bbArith_div(coords.sub_square.i, POINTS_PER_TILE);
+
+    tile.j = TILES_PER_SQUARE * coords.square.j
+    + bbArith_div(coords.sub_square.j, POINTS_PER_TILE);
+
+    return tile;
+}
+
 
 #endif

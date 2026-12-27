@@ -200,7 +200,7 @@ int main(void) {
         &graphics_app.vertex_arrays,
         &array,
         &array_handle,
-        24,
+        6,
         "VERTEX_ARRAY"));
 
     bbVertex vertices[] = {
