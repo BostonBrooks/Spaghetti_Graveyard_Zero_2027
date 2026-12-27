@@ -6,7 +6,7 @@
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
 
-///Prints the name of the widget. rename to bbDrawfunction_printName
+///Prints the name of the widget
 bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
 
     char key[KEY_LENGTH];
@@ -22,7 +22,7 @@ bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction
 
 ///Batches out widget sprites to be drawn to the window
 /// rename to bbDrawfunction_widgetSprite
-bbFlag bbDrawFunction_batched(
+bbFlag bbDrawFunction_sprite(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
@@ -150,9 +150,9 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     bbHandle drawfunction_handle = {.u64 = 0};
     flag = bbDictionary_add(dict,"PRINT_NAME",drawfunction_handle,NULL);
 
-    draw_functions->functions[1] = bbDrawFunction_batched;
+    draw_functions->functions[1] = bbDrawFunction_sprite;
     drawfunction_handle = (bbHandle){.u64 = 1};
-    flag = bbDictionary_add(dict,"BATCHED",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
 
     draw_functions->functions[2] = bbDrawFunction_viewport;
     drawfunction_handle = (bbHandle){.u64 = 2};

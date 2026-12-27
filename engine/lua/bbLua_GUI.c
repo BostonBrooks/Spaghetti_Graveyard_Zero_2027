@@ -243,7 +243,7 @@ static int bbLuaGui_setColor(lua_State* L)
 
 
 
-static int bbLuaGui_addBatched(lua_State* L)
+static int bbLuaGui_addSprite(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -364,7 +364,7 @@ static const luaL_Reg guiFunctions[] =
     {"setColor", bbLuaGui_setColor},
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
-    {"addBatched", bbLuaGui_addBatched},
+    {"addSprite", bbLuaGui_addSprite},
     {"addPrintName", bbLuaGui_addPrintName},
     {"addViewport", bbLuaGui_addViewport},
     {NULL, NULL}

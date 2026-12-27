@@ -18,17 +18,17 @@ end
     gui.setColor('ROOT',Color.White)
     --gui.addPrintName('ROOT')
     gui.setRect('ROOT', 0, 0, 5760, 3840)
-    --gui.addBatched('ROOT','default','TREE_SPRITE')
+    --gui.addSprite('ROOT','default','TREE_SPRITE')
 
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
     --gui.addPrintName('CHILD')
     gui.setRect('CHILD', 0, 0, 1125, 768)
-    --gui.addBatched('CHILD','default','CHERRY_SPRITE')
+    --gui.addSprite('CHILD','default','CHERRY_SPRITE')
 
 
     --gui.newEmpty('GRANDCHILD')
     --gui.setParent('GRANDCHILD', 'CHILD')
     --gui.addPrintName('GRANDCHILD')
     --gui.setRect('GRANDCHILD', 512, 512, 256, 256)
-    --gui.addBatched('GRANDCHILD','default','CHERRY_SPRITE')
+    --gui.addSprite('GRANDCHILD','default','CHERRY_SPRITE')
