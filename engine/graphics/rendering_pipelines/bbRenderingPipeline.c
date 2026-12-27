@@ -17,10 +17,6 @@ bbFlag bbRenderingPipeline_newWindow(
 
     bbAssert(pipeline != NULL);
 
-    bbStr_setStr(pipeline->name, name, KEY_LENGTH);
-
-
-
     bbTry( bbRenderingBuffers_init(&pipeline->rendering_buffers));
     bbTry(bbRenderingEnvironment_init(graphics_app, &pipeline->rendering_environment));
     bbTry(

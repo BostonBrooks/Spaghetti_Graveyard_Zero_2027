@@ -10,10 +10,6 @@ typedef struct bbGraphics_app bbGraphics_app;
 
 typedef struct bbRenderingPipeline {
 
-
-    char name[KEY_LENGTH];
-
-
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;
     bbHandle pixel_buffer;
