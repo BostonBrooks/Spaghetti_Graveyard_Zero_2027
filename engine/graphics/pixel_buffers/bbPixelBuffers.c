@@ -48,6 +48,8 @@ bbFlag bbPixelBuffer_new(
 
     new_buffer->width = width;
     new_buffer->height = height;
+    new_buffer->window = NULL;
+    new_buffer->local_fbo = 0;
 
     ////// Create texture, framebuffer ///////////////////
 
