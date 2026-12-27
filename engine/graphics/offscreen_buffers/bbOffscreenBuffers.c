@@ -6,11 +6,11 @@
 #include "engine/common/bbDiagnostics.h"
 
 
-bbFlag bbOffscreenBuffers_init(bbOffscreenBuffers *offscreen_buffers) {
+bbFlag bbOffscreenBuffers_init(bbRenderTargets *offscreen_buffers) {
     bbTry(bbSegmentedPool_new(
         &offscreen_buffers->pool,
-        sizeof(bbOffscreenBuffer),
-        alignof(bbOffscreenBuffer),
+        sizeof(bbRenderTarget),
+        alignof(bbRenderTarget),
         256,
         33,
         NULL,
@@ -25,8 +25,8 @@ bbFlag bbOffscreenBuffers_init(bbOffscreenBuffers *offscreen_buffers) {
 
 ///current context should be graphics_app.default_context
 bbFlag bbOffscreenBuffer_new(
-    bbOffscreenBuffers* offscreen_buffers,
-    bbOffscreenBuffer** buffer,
+    bbRenderTargets* offscreen_buffers,
+    bbRenderTarget** buffer,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,
@@ -38,7 +38,7 @@ bbFlag bbOffscreenBuffer_new(
     bbAssert(width > 0 && height > 0);
 
     bbHandle new_handle;
-    bbOffscreenBuffer* new_buffer;
+    bbRenderTarget* new_buffer;
 
     bbTry(bbSegmentedPool_alloc(
         offscreen_buffers->pool,

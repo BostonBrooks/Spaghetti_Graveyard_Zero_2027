@@ -2,7 +2,7 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/graphics/batched_rendering/bbRenderTarget.h"
-bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbOffscreenBuffer* target, U32 width, U32 height, char* name) {
+bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name) {
 
     sfVideoMode mode;
 
@@ -87,7 +87,7 @@ bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbOffscreenBuffer* targ
 
 }
 
-bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbOffscreenBuffer* target, U32 width, U32 height)
+bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height)
 {
     sfContext* context = graphics_app->default_context;
         GLuint old_texture = target->shared_texture;

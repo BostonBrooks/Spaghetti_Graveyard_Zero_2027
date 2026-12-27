@@ -179,7 +179,7 @@ int main(void) {
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER2')");
 
-    bbOffscreenBuffer* buffer2;
+    bbRenderTarget* buffer2;
     bbHandle buffer2_handle;
 
     bbDictionary_lookup(graphics_app.offscreen_buffers.dict,

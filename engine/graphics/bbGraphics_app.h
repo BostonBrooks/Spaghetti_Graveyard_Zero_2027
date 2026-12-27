@@ -48,7 +48,7 @@ typedef struct bbGraphics_app{
 
     bbGraphicsWindow* windows[BB_MAX_WINDOWS];
 
-    bbOffscreenBuffers offscreen_buffers;
+    bbRenderTargets offscreen_buffers;
 
     bbVertexArrays vertex_arrays;
 

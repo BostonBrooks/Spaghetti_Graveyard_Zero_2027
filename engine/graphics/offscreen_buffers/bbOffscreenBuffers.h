@@ -19,18 +19,18 @@ typedef struct {
     //Optional window presentation
     sfWindow* window;
     GLuint local_fbo;
-} bbOffscreenBuffer;
+} bbRenderTarget;
 
 typedef struct {
     bbSegmentedPool* pool;
     bbDictionary* dict;
-} bbOffscreenBuffers;
+} bbRenderTargets;
 
-bbFlag bbOffscreenBuffers_init(bbOffscreenBuffers* offscreen_buffers);
+bbFlag bbOffscreenBuffers_init(bbRenderTargets* offscreen_buffers);
 
 bbFlag bbOffscreenBuffer_new(
-    bbOffscreenBuffers* offscreen_buffers,
-    bbOffscreenBuffer** buffer,
+    bbRenderTargets* offscreen_buffers,
+    bbRenderTarget** buffer,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,

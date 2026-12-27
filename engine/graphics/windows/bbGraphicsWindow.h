@@ -17,7 +17,7 @@ typedef struct bbGraphicsWindow {
 
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;
-    bbOffscreenBuffer render_target;
+    bbRenderTarget render_target;
 
 } bbGraphicsWindow;
 

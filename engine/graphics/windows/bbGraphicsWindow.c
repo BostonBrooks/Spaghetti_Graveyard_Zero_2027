@@ -111,7 +111,7 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
     bbGraphicsWindow* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
-    bbOffscreenBuffer* target = &window->render_target;
+    bbRenderTarget* target = &window->render_target;
 
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
@@ -174,7 +174,7 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbGraphicsWindow* window = graphics_app->windows[index];
-    bbOffscreenBuffer* target = &window->render_target;
+    bbRenderTarget* target = &window->render_target;
 
     sfWindow_setActive(target->window, sfTrue);
 
@@ -234,7 +234,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 
-    bbOffscreenBuffer* offscreen_buffer;
+    bbRenderTarget* offscreen_buffer;
     bbTry(bbSegmentedPool_lookup(
         graphics_app->offscreen_buffers.pool,
         offscreen_buffer_handle,
