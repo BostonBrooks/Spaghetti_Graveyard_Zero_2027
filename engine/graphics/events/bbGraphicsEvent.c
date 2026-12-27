@@ -9,7 +9,12 @@ bbFlag bbGraphics_pollEvent(bbGraphics_app* graphics_app, bbGraphicsEvent* event
         while (1)
         {
             if (graphics_app->windows[i] == NULL) break;
-            sfWindow* window = graphics_app->windows[i]->pixel_buffer.window;
+
+            bbPixelBuffer* pixel_buffer;
+            bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+                graphics_app->windows[i]->pixel_buffer, (void**)&pixel_buffer);
+
+            sfWindow* window = pixel_buffer->window;
             sfBool outcome = sfWindow_pollEvent(window, &poll_event);
             if (outcome == sfFalse) break;
 

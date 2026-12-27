@@ -31,7 +31,7 @@ bbFlag bbGUI_handleEvent(
                 (float)new_height
             };
 
-            bbRenderingPipeline_resize(gui_app->graphics_app, event->window_index, new_width, new_height);
+            bbRenderingPipeline_resizeWindow(gui_app->graphics_app, event->window_index, new_width, new_height);
             bbGUI_Window_resize(gui_app, event->window_index, new_width, new_height);
             bbGUI_Window_resizeWidgets(gui_app, event->window_index, new_width, new_height);
             break;

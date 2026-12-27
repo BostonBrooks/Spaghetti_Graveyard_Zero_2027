@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "engine/common/bbDiagnostics.h"
+#include "engine/graphics/bbGraphics_app.h"
 
 
 bbFlag bbPixelBuffers_init(bbPixelBuffers *pixel_buffers) {
@@ -105,4 +106,121 @@ bbFlag bbPixelBuffer_new(
 
     return bbSuccess;
 
+}
+
+
+
+bbFlag bbPixelBuffer_newWindow(bbGraphics_app* graphics_app, bbHandle* handle, U32 width, U32 height, char* key)
+{
+    bbAssert(graphics_app != NULL);
+    bbAssert(handle != NULL);
+    bbAssert(key != NULL, "Passing null key / buffer name\n");
+    bbAssert(width > 0 && height > 0);
+
+    bbPixelBuffers* pixel_buffers = &graphics_app->pixel_buffers;
+    bbHandle new_handle;
+    bbPixelBuffer* new_buffer;
+
+    bbTry(bbSegmentedPool_alloc(
+        pixel_buffers->pool,
+        &new_handle,
+        (void**)&new_buffer));
+
+
+
+    sfVideoMode mode;
+
+#ifdef BB_CSFML3
+    mode.size.x = width;
+    mode.size.y = height;
+    mode.bitsPerPixel = 32;
+#endif
+#ifndef BB_CSFML3
+    mode.width = width;
+    mode.height = height;
+    mode.bitsPerPixel = 32;
+#endif
+
+    sfWindow* window;
+#ifdef BB_CSFML3
+    window = sfWindow_create(mode, key, sfResize | sfClose,sfWindowed, NULL);
+#endif
+#ifndef BB_CSFML3
+    sfContextSettings settings = {0};
+
+    settings.depthBits = 24;
+    settings.stencilBits = 8;
+    settings.majorVersion = 4;
+    settings.minorVersion = 6;
+    settings.attributeFlags = sfContextDefault;
+
+    window = sfWindow_create(mode, key, sfResize | sfClose, &settings);
+#endif //BB_CSFML3
+
+    bbAssert(window != NULL);
+    sfContext* context = graphics_app->default_context;
+
+    sfContext_setActive(context, sfTrue);
+    bbDebug("OpenGL version: %s\n", glGetString(GL_VERSION));
+    GLuint texture;
+    glCreateTextures(GL_TEXTURE_2D, 1, &texture);
+
+    glTextureStorage2D(
+        texture,1,GL_RGBA8,width,height);
+
+    GLuint fbo;
+    glCreateFramebuffers(1, &fbo);
+
+    glNamedFramebufferTexture(
+        fbo, GL_COLOR_ATTACHMENT0, texture, 0);
+
+    bbAssert(glCheckNamedFramebufferStatus(
+    fbo, GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    glClearColor(1.f, 0.f, 1.f, 1.f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glFinish();
+
+    sfWindow_setActive(window, sfTrue);
+
+    GLuint fbo2;
+    glCreateFramebuffers(1, &fbo2);
+
+    glNamedFramebufferTexture(
+        fbo2, GL_COLOR_ATTACHMENT0, texture, 0);
+    bbAssert(glCheckNamedFramebufferStatus(
+    fbo2, GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE);
+
+    glBlitNamedFramebuffer(
+        fbo2, 0,
+        0, 0, width, height,
+        0, 0, width, height,
+        GL_COLOR_BUFFER_BIT, GL_NEAREST);
+
+    sfWindow_display(window);
+
+    sfContext_setActive(context, sfTrue);
+
+    bbHandle dict_handle = {0};
+    if (strcmp(key, "ANON") != 0) {
+        //A good candidate for bbTryGoto - free the allocated buffer
+        bbTry(bbDictionary_add(pixel_buffers->dict,
+            key, new_handle,&dict_handle));
+    }
+
+    new_buffer->dictionary_handle = dict_handle;
+
+    new_buffer->shared_texture = texture;
+    new_buffer->shared_fbo = fbo;
+    new_buffer->local_fbo = fbo2;
+    new_buffer->window = window;
+    new_buffer->width = width;
+    new_buffer->height = height;
+    new_buffer->internal_format = GL_RGBA8;
+
+    *handle = new_handle;
+    return bbSuccess;
 }

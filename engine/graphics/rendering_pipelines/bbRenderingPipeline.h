@@ -16,7 +16,7 @@ typedef struct bbRenderingPipeline {
 
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;
-    bbPixelBuffer pixel_buffer;
+    bbHandle pixel_buffer;
 
 } bbRenderingPipeline;
 

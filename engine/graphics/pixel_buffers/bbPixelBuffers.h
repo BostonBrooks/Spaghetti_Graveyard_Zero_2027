@@ -6,6 +6,8 @@
 #include "engine/storage/dictionary/bbDictionary.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
+typedef struct bbGraphics_app bbGraphics_app;
+
 typedef struct {
     GLuint shared_texture;
     GLuint shared_fbo;
@@ -35,5 +37,7 @@ bbFlag bbPixelBuffer_new(
     U32 width, U32 height,
     GLenum internal_format,
     const char* key);
+
+bbFlag bbPixelBuffer_newWindow(bbGraphics_app* graphics_app, bbHandle* handle, U32 width, U32 height, char* key);
 
 #endif //BB_PIXEL_BUFFERS_H

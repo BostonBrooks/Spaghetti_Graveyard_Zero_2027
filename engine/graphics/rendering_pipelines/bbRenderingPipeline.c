@@ -18,8 +18,6 @@ bbFlag bbRenderingPipeline_newWindow(
 
     bbAssert(pipeline != NULL);
 
-    pipeline->pixel_buffer.width = width;
-    pipeline->pixel_buffer.height = height;
     bbStr_setStr(pipeline->name, name, KEY_LENGTH);
 
 
@@ -27,13 +25,20 @@ bbFlag bbRenderingPipeline_newWindow(
     bbTry( bbRenderingBuffers_init(&pipeline->rendering_buffers));
     bbTry(bbRenderingEnvironment_init(graphics_app, &pipeline->rendering_environment));
     bbTry(
-        bbPixelBuffer_initWindow(
+        bbPixelBuffer_newWindow(
             graphics_app,
             &pipeline->pixel_buffer,
             width,
             height,
             name)
         );
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
+
+    pixel_buffer->width = width;
+    pixel_buffer->height = height;
 
     graphics_app->windows[index] = pipeline;
     if (rendering_pipeline != NULL) {*rendering_pipeline = pipeline;}
@@ -111,14 +116,19 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
-    bbPixelBuffer* pixel_buffer = &pipeline->pixel_buffer;
+
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
+
 
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
 
     glUseProgram(rendering_environment->program);
     glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
-    glViewport(0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height);
+    glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
 
     // TODO clear the frame buffer?
     // glClearColor(0.2f, 0.2f, 0.2f, 1.f);
@@ -174,17 +184,21 @@ bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
-    bbPixelBuffer* pixel_buffer = &pipeline->pixel_buffer;
+
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
 
     sfWindow_setActive(pixel_buffer->window, sfTrue);
 
     glBlitNamedFramebuffer(
     pixel_buffer->local_fbo, 0,
-    0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height,
-    0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height,
+    0, 0, pixel_buffer->width, pixel_buffer->height,
+    0, 0, pixel_buffer->width, pixel_buffer->height,
     GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
-    sfWindow_display(pipeline->pixel_buffer.window);
+    sfWindow_display(pixel_buffer->window);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -206,14 +220,20 @@ bbFlag bbPixelBuffers_displayWindow(bbGraphics_app* graphics_app)
     return bbSuccess;
 }
 
-
+///Set unlimited framerate for a windowed pixel buffer
 bbFlag bbPixelBuffer_setUnlimited(bbGraphics_app* graphics_app, U32 index)
 {
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
 
-    sfWindow_setActive(pipeline->pixel_buffer.window, sfTrue);
-    sfWindow_setVerticalSyncEnabled(pipeline->pixel_buffer.window, sfFalse);
-    sfWindow_setFramerateLimit(pipeline->pixel_buffer.window,0);
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
+
+
+    sfWindow_setActive(pixel_buffer->window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(pixel_buffer->window, sfFalse);
+    sfWindow_setFramerateLimit(pixel_buffer->window,0);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -278,12 +298,17 @@ bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 in
     batch_cl.graphics_app = graphics_app;
 
 
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
+
     bbAssert(sfContext_setActive(graphics_app->default_context, sfTrue));
 
 
     glUseProgram(pipeline->rendering_environment.pixel_buffer_program);
-    glBindFramebuffer(GL_FRAMEBUFFER, pipeline->pixel_buffer.shared_fbo);
-    glViewport(0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height);
+    glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
+    glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
