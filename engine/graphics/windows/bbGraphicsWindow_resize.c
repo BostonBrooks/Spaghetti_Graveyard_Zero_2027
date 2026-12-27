@@ -10,7 +10,7 @@ bbFlag bbGraphicsWindow_resize(bbGraphics_app* graphics_app, U32 i, U32 width, U
     window->height = height;
 
 
-    bbTry(bbRenderTarget_resize(graphics_app, &window->render_target, width, height));
+    bbTry(bbRenderTarget_resizeWindow(graphics_app, &window->render_target, width, height));
 
     return bbSuccess;
 }

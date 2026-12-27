@@ -76,7 +76,7 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
+    bbRenderTargets_init(&graphics_app.offscreen_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
     bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER1')");

@@ -10,10 +10,10 @@ typedef struct bbGraphics_app bbGraphics_app;
 
 
 
-bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name);
+bbFlag bbRenderTarget_initWindow(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name);
 
 
-bbFlag bbRenderTarget_resize(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height);
+bbFlag bbRenderTarget_resizeWindow(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height);
 
 
 #endif //BB_RENDER_ENVIRONMENT_H

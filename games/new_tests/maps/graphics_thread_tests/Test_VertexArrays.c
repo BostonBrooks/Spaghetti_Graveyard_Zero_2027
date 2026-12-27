@@ -171,7 +171,7 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_VertexArrays.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
+    bbRenderTargets_init(&graphics_app.offscreen_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER1')");

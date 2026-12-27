@@ -26,11 +26,11 @@ typedef struct {
     bbDictionary* dict;
 } bbRenderTargets;
 
-bbFlag bbOffscreenBuffers_init(bbRenderTargets* offscreen_buffers);
+bbFlag bbRenderTargets_init(bbRenderTargets* offscreen_buffers);
 
-bbFlag bbOffscreenBuffer_new(
-    bbRenderTargets* offscreen_buffers,
-    bbRenderTarget** buffer,
+bbFlag bbRenderTarget_new(
+    bbRenderTargets* render_targets,
+    bbRenderTarget** render_target,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,

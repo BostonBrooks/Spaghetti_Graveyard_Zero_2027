@@ -27,7 +27,7 @@ bbFlag bbGraphicsWindow_new(
     bbTry( bbRenderingBuffers_init(&window->rendering_buffers));
     bbTry(bbRenderingEnvironment_init(graphics_app, &window->rendering_environment));
     bbTry(
-        bbRenderTarget_init(
+        bbRenderTarget_initWindow(
             graphics_app,
             &window->render_target,
             width,

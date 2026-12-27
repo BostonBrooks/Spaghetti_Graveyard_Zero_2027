@@ -6,7 +6,7 @@
 #include "engine/common/bbDiagnostics.h"
 
 
-bbFlag bbOffscreenBuffers_init(bbRenderTargets *offscreen_buffers) {
+bbFlag bbRenderTargets_init(bbRenderTargets *offscreen_buffers) {
     bbTry(bbSegmentedPool_new(
         &offscreen_buffers->pool,
         sizeof(bbRenderTarget),
@@ -24,16 +24,16 @@ bbFlag bbOffscreenBuffers_init(bbRenderTargets *offscreen_buffers) {
 }
 
 ///current context should be graphics_app.default_context
-bbFlag bbOffscreenBuffer_new(
-    bbRenderTargets* offscreen_buffers,
-    bbRenderTarget** buffer,
+bbFlag bbRenderTarget_new(
+    bbRenderTargets* render_targets,
+    bbRenderTarget** render_target,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,
     const char* key)
 
 {
-    bbAssert(offscreen_buffers!= NULL, "Passing null offscreen buffers pointer\n");
+    bbAssert(render_targets!= NULL, "Passing null offscreen buffers pointer\n");
     bbAssert(key != NULL, "Passing null key / buffer name\n");
     bbAssert(width > 0 && height > 0);
 
@@ -41,7 +41,7 @@ bbFlag bbOffscreenBuffer_new(
     bbRenderTarget* new_buffer;
 
     bbTry(bbSegmentedPool_alloc(
-        offscreen_buffers->pool,
+        render_targets->pool,
         &new_handle,
         (void**)&new_buffer));
 
@@ -94,13 +94,13 @@ bbFlag bbOffscreenBuffer_new(
     bbHandle dict_handle = {0};
     if (strcmp(key, "ANON") != 0) {
         //A good candidate for bbTryGoto - free the allocated buffer
-        bbTry(bbDictionary_add(offscreen_buffers->dict,
+        bbTry(bbDictionary_add(render_targets->dict,
             key, new_handle,&dict_handle));
     }
 
     new_buffer->dictionary_handle = dict_handle;
 
-    if (buffer != NULL) {*buffer = new_buffer;}
+    if (render_target != NULL) {*render_target = new_buffer;}
     if (handle != NULL) {*handle = new_handle;}
 
     return bbSuccess;
