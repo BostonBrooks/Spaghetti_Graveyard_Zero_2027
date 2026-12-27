@@ -18,7 +18,7 @@ bbFlag bbRenderingPipeline_resizeWindow(bbGraphics_app* graphics_app, U32 i, U32
     pixel_buffer->height = height;
 
 
-    bbTry(bbPixelBuffer_resizeWindow(graphics_app, pixel_buffer, width, height));
+    bbTry(bbPixelBuffer_resize(graphics_app, pixel_buffer, width, height));
 
     return bbSuccess;
 }

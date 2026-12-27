@@ -224,3 +224,33 @@ bbFlag bbPixelBuffer_newWindow(bbGraphics_app* graphics_app, bbHandle* handle, U
     *handle = new_handle;
     return bbSuccess;
 }
+
+bbFlag bbPixelBuffer_resize(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height)
+{
+    bbAssert(graphics_app != NULL);
+    bbAssert(buffer != NULL);
+    bbAssert(width > 0 && height > 0);
+
+    if (buffer->window != NULL) {
+        sfContext* context = graphics_app->default_context;
+        GLuint old_texture = buffer->shared_texture;
+        GLuint old_shared_fbo = buffer->shared_fbo;
+        GLuint old_local_fbo = buffer->local_fbo;
+        sfWindow* window = buffer->window;
+        sfContext_setActive(context, sfTrue);
+        GLuint new_texture;
+        glCreateTextures(GL_TEXTURE_2D, 1, &new_texture);
+        glTextureStorage2D(
+            new_texture,1,GL_RGBA8,width,height);
+        glNamedFramebufferTexture(
+        old_shared_fbo, GL_COLOR_ATTACHMENT0, new_texture, 0);
+        sfWindow_setActive(window, sfTrue);
+        glNamedFramebufferTexture(
+            old_local_fbo , GL_COLOR_ATTACHMENT0, new_texture, 0);
+        glDeleteTextures(1, &old_texture);
+        sfContext_setActive(context, sfTrue);
+        buffer->shared_texture = new_texture;
+    }
+
+    return bbSuccess;
+}

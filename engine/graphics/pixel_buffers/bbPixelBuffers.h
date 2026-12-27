@@ -40,4 +40,6 @@ bbFlag bbPixelBuffer_new(
 
 bbFlag bbPixelBuffer_newWindow(bbGraphics_app* graphics_app, bbHandle* handle, U32 width, U32 height, char* key);
 
+bbFlag bbPixelBuffer_resize(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height);
+
 #endif //BB_PIXEL_BUFFERS_H
