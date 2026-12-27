@@ -125,7 +125,7 @@ bbFlag bbDrawFunction_renderTarget(
     viewport_buffer_element.u1 = u1;
     viewport_buffer_element.v1 = v1;
 
-    viewport_buffer_element.source_render_target = frame->offscreen_buffer;
+    viewport_buffer_element.source_render_target = frame->render_target;
     bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
     return bbSuccess;
 

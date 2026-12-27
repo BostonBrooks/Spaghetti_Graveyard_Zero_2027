@@ -1,6 +1,6 @@
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
-bbFlag bbWidget_addDrawFunction_test(
+bbFlag bbWidget_addDrawFunction_printName(
     bbWidget* widget)  {
     bbFrame frame;
     bbHack("Drawfunction is hard coded\n");
@@ -11,7 +11,7 @@ bbFlag bbWidget_addDrawFunction_test(
     return bbSuccess;
 }
 
-bbFlag bbWidget_addDrawFunction_batched(
+bbFlag bbWidget_addDrawFunction_sprite(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
     bbWidgetSprite_ref sprite_ref) {
@@ -29,17 +29,17 @@ bbFlag bbWidget_addDrawFunction_batched(
 }
 
 
-bbFlag bbWidget_addDrawFunction_viewport(
+bbFlag bbWidget_addDrawFunction_renderTarget(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    bbHandle offscreen_buffer){
+    bbHandle render_target){
 
     bbAssert(widget!=NULL);
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded\n");
     frame.draw_function = 2;
-    frame.offscreen_buffer = offscreen_buffer;
+    frame.render_target = render_target;
     bbArray_push(&widget->frames,frame);
 
     return bbSuccess;

@@ -33,7 +33,7 @@ bbFlag bbRenderTarget_new(
     const char* key)
 
 {
-    bbAssert(render_targets!= NULL, "Passing null offscreen buffers pointer\n");
+    bbAssert(render_targets!= NULL);
     bbAssert(key != NULL, "Passing null key / buffer name\n");
     bbAssert(width > 0 && height > 0);
 

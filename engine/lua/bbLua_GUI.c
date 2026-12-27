@@ -59,7 +59,7 @@ static bbFlag bbLuaGui_getWidgetHandle(lua_State* L, int argument_index, bbHandl
 }
 
 
-///Take the Lua argument ans convert to a handle to an offscreen buffer
+///Take the Lua argument and convert to a handle to a render target
 static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandle* out_handle)
 {
     bbLua_app* lua_app =
@@ -70,20 +70,20 @@ static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandl
     switch (lua_type(L, argument_index)) {
         case LUA_TSTRING: {
 
-            const char* buffer_name = luaL_checkstring(L, argument_index);
+            const char* render_target = luaL_checkstring(L, argument_index);
 
 
-            bbHandle buffer_handle;
+            bbHandle render_target_handle;
             bbTry(
                 bbDictionary_lookup(
-                    graphics_app->offscreen_buffers.dict,
-                    buffer_name,
-                    &buffer_handle,
+                    graphics_app->render_targets.dict,
+                    render_target,
+                    &render_target_handle,
                     NULL)
             );
 
 
-            *out_handle = buffer_handle;
+            *out_handle = render_target_handle;
             return bbSuccess;
         }
         case LUA_TNUMBER:
@@ -274,7 +274,7 @@ static int bbLuaGui_addSprite(lua_State* L)
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
-    bbWidget_addDrawFunction_batched(
+    bbWidget_addDrawFunction_sprite(
         &gui_app->draw_functions,
         widget,
         sprite_ref);
@@ -299,12 +299,12 @@ static int bbLuaGui_addRenderTarget(lua_State* L)
     bbWidget* widget;
     bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
 
-    bbHandle offscreen_buffer_handle;
-    bbLuaGui_getBufferHandle(L, 2, &offscreen_buffer_handle);
+    bbHandle render_target_handle;
+    bbLuaGui_getBufferHandle(L, 2, &render_target_handle);
 
-    bbWidget_addDrawFunction_viewport(
+    bbWidget_addDrawFunction_renderTarget(
         &gui_app->draw_functions,
-        widget, offscreen_buffer_handle);
+        widget, render_target_handle);
 
     return 0;
 }
@@ -327,7 +327,7 @@ static int bbLuaGui_addPrintName(lua_State* L)
     if (flag != bbSuccess)
         return luaL_error(L,"Failed to lookup widget");
 
-    flag = bbWidget_addDrawFunction_test(widget);
+    flag = bbWidget_addDrawFunction_printName(widget);
     if (flag != bbSuccess)
         return luaL_error(L,"Failed to set widget draw function");
     return 0;

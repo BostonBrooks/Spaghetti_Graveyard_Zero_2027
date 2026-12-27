@@ -230,15 +230,15 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     bbGraphicsWindow* window = cl->window;
-    bbHandle offscreen_buffer_handle = element->source_render_target;
+    bbHandle render_target_handle = element->source_render_target;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 
-    bbRenderTarget* offscreen_buffer;
+    bbRenderTarget* render_target;
     bbTry(bbSegmentedPool_lookup(
-        graphics_app->offscreen_buffers.pool,
-        offscreen_buffer_handle,
-        (void**)&offscreen_buffer));
+        graphics_app->render_targets.pool,
+        render_target_handle,
+        (void**)&render_target));
 
     float vertices[] = {
         // Position   // UV
@@ -254,7 +254,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     //bbHack("Program is expecting a texture array\n");
-    glBindTextureUnit(0, offscreen_buffer->shared_texture);
+    glBindTextureUnit(0, render_target->shared_texture);
 
     glNamedBufferSubData(
     rendering_environment->vbo,

@@ -417,7 +417,7 @@ static int bbLuaGraphics_newBuffer(lua_State* L) {
             return luaL_error(L, "Unsupported buffer format");
     }
 
-    bbAssert(!bbRenderTarget_new(&graphics_app->offscreen_buffers,NULL,&buffer_handle,
+    bbAssert(!bbRenderTarget_new(&graphics_app->render_targets,NULL,&buffer_handle,
     width,height,internal_format,key));
 
 

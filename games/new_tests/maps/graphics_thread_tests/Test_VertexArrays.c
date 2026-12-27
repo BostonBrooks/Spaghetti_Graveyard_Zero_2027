@@ -171,7 +171,7 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_VertexArrays.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbRenderTargets_init(&graphics_app.offscreen_buffers);
+    bbRenderTargets_init(&graphics_app.render_targets);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER1')");
@@ -182,10 +182,10 @@ int main(void) {
     bbRenderTarget* buffer2;
     bbHandle buffer2_handle;
 
-    bbDictionary_lookup(graphics_app.offscreen_buffers.dict,
+    bbDictionary_lookup(graphics_app.render_targets.dict,
         "BUFFER2", &buffer2_handle,NULL);
 
-    bbSegmentedPool_lookup(graphics_app.offscreen_buffers.pool,
+    bbSegmentedPool_lookup(graphics_app.render_targets.pool,
         buffer2_handle,(void**)&buffer2);
 
     printf("Widget successfully spawned\n");

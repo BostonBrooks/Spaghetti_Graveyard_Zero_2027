@@ -1,5 +1,5 @@
-#ifndef BB_OFFSCREEN_BUFFERS_H
-#define BB_OFFSCREEN_BUFFERS_H
+#ifndef BB_RENDER_TARGETS_H
+#define BB_RENDER_TARGETS_H
 
 #include "engine/common/bbIntTypes.h"
 #include "engine/dependencies/CSFML.h"
@@ -36,4 +36,4 @@ bbFlag bbRenderTarget_new(
     GLenum internal_format,
     const char* key);
 
-#endif //BB_OFFSCREEN_BUFFERS_H
+#endif //BB_RENDER_TARGETS_H
