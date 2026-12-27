@@ -1,7 +1,7 @@
 #include "engine/graphics/windows/bbGraphicsWindow.h"
-
+#include "engine/graphics/render_targets/bbRenderTargets.h"
 #include "engine/graphics/bbGraphics_app.h"
-
+#include "engine/graphics/render_targets/bbRenderTargetWindow.h"
 
 bbFlag bbGraphicsWindow_new(
     bbGraphics_app* graphics_app,
@@ -230,7 +230,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     bbGraphicsWindow* window = cl->window;
-    bbHandle offscreen_buffer_handle = element->offscreen_buffer;
+    bbHandle offscreen_buffer_handle = element->source_render_target;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 

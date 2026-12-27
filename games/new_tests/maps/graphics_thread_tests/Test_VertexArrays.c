@@ -10,7 +10,7 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
-#include "engine/graphics/batched_rendering/bbRenderTarget.h"
+#include "engine/graphics/render_targets/bbRenderTargets.h"
 #include "engine/gui/events/bbGUI_Event.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
@@ -21,7 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
-#include "engine/graphics/offscreen_buffers/bbOffscreenBuffers.h"
+#include "engine/graphics/render_targets/bbRenderTargets.h"
 
 char vertex_source[] =
 "#version 460 core\n"

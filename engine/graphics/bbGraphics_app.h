@@ -10,7 +10,7 @@
 #include "texture_heap/bbTextureHeap.h"
 #include "engine/graphics/windows/bbGraphicsWindow.h"
 #include "engine/common/bbDynamicArray.h"
-#include "offscreen_buffers/bbOffscreenBuffers.h"
+#include "engine/graphics/render_targets/bbRenderTargets.h"
 #include "vertex_arrays/bbVertexArray.h"
 
 typedef struct bbGUI_app bbGUI_app;

@@ -1,7 +1,7 @@
 #include "engine/common/bbFlag.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/bbGraphics_app.h"
-#include "engine/graphics/batched_rendering/bbRenderTarget.h"
+#include "engine/graphics/render_targets/bbRenderTargetWindow.h"
 bbFlag bbRenderTarget_initWindow(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name) {
 
     sfVideoMode mode;

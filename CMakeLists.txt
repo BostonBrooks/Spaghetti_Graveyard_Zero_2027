@@ -122,12 +122,12 @@ add_library(bbGraphics STATIC
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
-        engine/graphics/batched_rendering/bbRenderTarget.c
+        engine/graphics/render_targets/bbRenderTargetWindow.c
         engine/graphics/windows/bbGraphicsWindow.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c
         engine/graphics/windows/bbGraphicsWindow_resize.c
-        engine/graphics/offscreen_buffers/bbOffscreenBuffers.c
+        engine/graphics/render_targets/bbRenderTargets.c
         engine/graphics/vertex_arrays/bbVertexArray.c
 )
 

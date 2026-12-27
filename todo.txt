@@ -12,10 +12,10 @@ Over the next week I am going to do some more thought out refactoring instead of
 
 ## 2. Consolidate render targets
 
-- [ ] Merge "bbOffscreenBuffer" and "bbRenderTarget".
-- [ ] Rename "bbOffscreenBuffers" → "bbRenderTargets".
+- [X] Merge "bbOffscreenBuffer" and "bbRenderTarget".
+- [X] Rename "bbOffscreenBuffers" → "bbRenderTargets".
 - [ ] Retain the existing segmented pool and dictionary.
-- [ ] Include "sfWindow* window" and "GLuint local_fbo".
+- [X] Include "sfWindow* window" and "GLuint local_fbo".
 - [ ] Implement creation and destruction of both window-backed and offscreen render targets.
 - [ ] Consolidate framebuffer binding, clearing and resizing.
 - [ ] Keep context switching specific to window presentation and local framebuffer management.

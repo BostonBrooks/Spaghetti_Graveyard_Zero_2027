@@ -26,7 +26,7 @@ typedef struct {
     bbDictionary* dict;
 } bbRenderTargets;
 
-bbFlag bbRenderTargets_init(bbRenderTargets* offscreen_buffers);
+bbFlag bbRenderTargets_init(bbRenderTargets* render_targets);
 
 bbFlag bbRenderTarget_new(
     bbRenderTargets* render_targets,

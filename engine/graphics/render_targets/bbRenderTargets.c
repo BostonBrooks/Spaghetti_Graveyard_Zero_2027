@@ -1,4 +1,4 @@
-#include "engine/graphics/offscreen_buffers/bbOffscreenBuffers.h"
+#include "engine/graphics/render_targets/bbRenderTargets.h"
 
 #include <stdalign.h>
 #include <string.h>
@@ -6,9 +6,9 @@
 #include "engine/common/bbDiagnostics.h"
 
 
-bbFlag bbRenderTargets_init(bbRenderTargets *offscreen_buffers) {
+bbFlag bbRenderTargets_init(bbRenderTargets *render_targets) {
     bbTry(bbSegmentedPool_new(
-        &offscreen_buffers->pool,
+        &render_targets->pool,
         sizeof(bbRenderTarget),
         alignof(bbRenderTarget),
         256,
@@ -17,7 +17,7 @@ bbFlag bbRenderTargets_init(bbRenderTargets *offscreen_buffers) {
         NULL));
 
     bbTry(bbDictionary_new(
-        &offscreen_buffers->dict, 193, 8));
+        &render_targets->dict, 193, 8));
 
 
     return bbSuccess;
