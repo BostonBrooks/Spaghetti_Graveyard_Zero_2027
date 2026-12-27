@@ -7,12 +7,18 @@
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
 typedef struct {
-    GLuint texture_id;
-    GLuint framebuffer_id;
+    GLuint shared_texture;
+    GLuint shared_fbo;
     GLenum internal_format;
+
     U32 width;
     U32 height;
+
     bbHandle dictionary_handle;
+
+    //Optional window presentation
+    sfWindow* window;
+    GLuint local_fbo;
 } bbOffscreenBuffer;
 
 typedef struct {

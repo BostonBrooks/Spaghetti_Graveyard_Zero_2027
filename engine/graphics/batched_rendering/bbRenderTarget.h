@@ -10,8 +10,16 @@ typedef struct bbGraphics_app bbGraphics_app;
 typedef struct bbRenderTarget {
     GLuint shared_texture;
     GLuint shared_fbo;
+    GLenum internal_format;
+
+    U32 width;
+    U32 height;
+
+    bbHandle dictionary_handle;
+
+    //Optional window presentation
+    sfWindow* window;
     GLuint local_fbo;
-    sfWindow *window;
 } bbRenderTarget;
 
 bbFlag bbRenderTarget_init(bbGraphics_app* graphics_app, bbRenderTarget* target, U32 width, U32 height, char* name);

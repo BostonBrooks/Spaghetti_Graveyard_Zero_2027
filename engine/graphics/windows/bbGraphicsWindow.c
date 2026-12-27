@@ -254,7 +254,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     //bbHack("Program is expecting a texture array\n");
-    glBindTextureUnit(0, offscreen_buffer->texture_id);
+    glBindTextureUnit(0, offscreen_buffer->shared_texture);
 
     glNamedBufferSubData(
     rendering_environment->vbo,

@@ -83,8 +83,8 @@ bbFlag bbOffscreenBuffer_new(
     bbDebug("Creating buffer texture texture %u\n",
         texture);
 
-    new_buffer->texture_id = texture;
-    new_buffer->framebuffer_id = framebuffer;
+    new_buffer->shared_texture = texture;
+    new_buffer->shared_fbo = framebuffer;
 
     //TODO internal format is hard coded
     new_buffer->internal_format = internal_format;

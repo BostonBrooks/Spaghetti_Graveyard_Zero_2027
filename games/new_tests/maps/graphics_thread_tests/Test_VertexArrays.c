@@ -219,7 +219,7 @@ int main(void) {
         sizeof(vertices),
         vertices);
 
-    glBindFramebuffer(GL_FRAMEBUFFER, buffer2->framebuffer_id);
+    glBindFramebuffer(GL_FRAMEBUFFER, buffer2->shared_fbo);
 
     glViewport(0, 0, buffer2->width, buffer2->height);
 
@@ -229,7 +229,7 @@ int main(void) {
 
     const GLfloat green[] = {0, 1, 0, 1};
     glClearNamedFramebufferfv(
-        buffer2->framebuffer_id, GL_COLOR, 0, green);
+        buffer2->shared_fbo, GL_COLOR, 0, green);
 
     glUseProgram(shader_program);
     glBindVertexArray(array->vao);
