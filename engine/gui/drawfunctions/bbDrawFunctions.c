@@ -7,7 +7,7 @@
 #include "engine/gui/widgets/bbWidgets.h"
 
 ///Prints the name of the widget. rename to bbDrawfunction_printName
-bbFlag bbDrawFunction_test(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
+bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* target) {
 
     char key[KEY_LENGTH];
     bbTry(bbDictionary_getKeyN(
@@ -146,9 +146,9 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     draw_functions->functions = functions;
     draw_functions->function_capacity = 8;
 
-    draw_functions->functions[0] = bbDrawFunction_test;
+    draw_functions->functions[0] = bbDrawFunction_printName;
     bbHandle drawfunction_handle = {.u64 = 0};
-    flag = bbDictionary_add(dict,"TEST",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"PRINT_NAME",drawfunction_handle,NULL);
 
     draw_functions->functions[1] = bbDrawFunction_batched;
     drawfunction_handle = (bbHandle){.u64 = 1};

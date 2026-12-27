@@ -309,7 +309,7 @@ static int bbLuaGui_addViewport(lua_State* L)
     return 0;
 }
 
-static int bbLuaGui_addTest(lua_State* L)
+static int bbLuaGui_addPrintName(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -365,7 +365,7 @@ static const luaL_Reg guiFunctions[] =
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addBatched", bbLuaGui_addBatched},
-    {"addTest", bbLuaGui_addTest},
+    {"addPrintName", bbLuaGui_addPrintName},
     {"addViewport", bbLuaGui_addViewport},
     {NULL, NULL}
 };
