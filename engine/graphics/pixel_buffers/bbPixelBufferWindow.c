@@ -82,7 +82,7 @@ bbFlag bbPixelBuffer_initWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buf
     buffer->shared_fbo = fbo;
     buffer->local_fbo = fbo2;
     buffer->window = window;
-
+    buffer->internal_format = GL_RGBA8;
     return bbSuccess;
 
 }

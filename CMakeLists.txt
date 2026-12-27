@@ -253,3 +253,40 @@ set_target_properties(Test_VertexArrays PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
+
+
+###################################################
+
+
+add_executable(Test_Benchmark
+        games/new_tests/maps/graphics_thread_tests/Test_Benchmark.c
+)
+target_link_libraries(Test_Benchmark PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_Benchmark PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+###################################################
+
+
+add_executable(Test_PixelBuffers
+        games/new_tests/maps/graphics_thread_tests/Test_PixelBuffers.c
+)
+target_link_libraries(Test_PixelBuffers PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_PixelBuffers PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
