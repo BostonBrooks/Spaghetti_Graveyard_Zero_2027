@@ -2,7 +2,6 @@
 
 #include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.h"
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
 ///set the resolution for a rendering pipeline that has a windowed pixel buffer
 bbFlag bbRenderingPipeline_resizeWindow(bbGraphics_app* graphics_app, U32 i, U32 width, U32 height)

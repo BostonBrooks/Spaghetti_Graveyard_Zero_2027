@@ -1,7 +1,6 @@
 #include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/bbGraphics_app.h"
-#include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
 bbFlag bbRenderingPipeline_newWindow(
     bbGraphics_app* graphics_app,

@@ -122,7 +122,6 @@ add_library(bbGraphics STATIC
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
-        engine/graphics/pixel_buffers/bbPixelBufferWindow.c
         engine/graphics/rendering_pipelines/bbRenderingPipeline.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c

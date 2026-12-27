@@ -250,6 +250,8 @@ bbFlag bbPixelBuffer_resize(bbGraphics_app* graphics_app, bbPixelBuffer* buffer,
         glDeleteTextures(1, &old_texture);
         sfContext_setActive(context, sfTrue);
         buffer->shared_texture = new_texture;
+    } else {
+        bbNotImplemented();
     }
 
     return bbSuccess;
