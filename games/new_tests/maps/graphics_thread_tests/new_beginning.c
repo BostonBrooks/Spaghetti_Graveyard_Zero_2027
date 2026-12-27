@@ -79,10 +79,10 @@ int main(void) {
     bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER2')");
 
 
     printf("Widget successfully spawned\n");

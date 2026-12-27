@@ -284,7 +284,7 @@ static int bbLuaGui_addSprite(lua_State* L)
 
 
 
-static int bbLuaGui_addViewport(lua_State* L)
+static int bbLuaGui_addRenderTarget(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -366,7 +366,7 @@ static const luaL_Reg guiFunctions[] =
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addSprite", bbLuaGui_addSprite},
     {"addPrintName", bbLuaGui_addPrintName},
-    {"addViewport", bbLuaGui_addViewport},
+    {"addRenderTarget", bbLuaGui_addRenderTarget},
     {NULL, NULL}
 };
 

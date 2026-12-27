@@ -20,8 +20,8 @@ bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction
     return bbSuccess;
 }
 
-///Batches out widget sprites to be drawn to the window
-/// rename to bbDrawfunction_widgetSprite
+
+/// Submit a sprite to be drawn using the rendering pipeline
 bbFlag bbDrawFunction_sprite(
     bbWidget *widget,
     bbFrame *frame,
@@ -85,9 +85,8 @@ bbFlag bbDrawFunction_sprite(
 
 }
 
-/// Submit an offscreen buffer for compositing into the render target.
-/// Rename to bbDrawfunction_offscreenBuffer
-bbFlag bbDrawFunction_viewport(
+/// Submit the contents of a render target to the rendering pipeline.
+bbFlag bbDrawFunction_renderTarget(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
@@ -154,9 +153,9 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     drawfunction_handle = (bbHandle){.u64 = 1};
     flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
 
-    draw_functions->functions[2] = bbDrawFunction_viewport;
+    draw_functions->functions[2] = bbDrawFunction_renderTarget;
     drawfunction_handle = (bbHandle){.u64 = 2};
-    flag = bbDictionary_add(dict,"VIEWPORT",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"RENDER_TARGET",drawfunction_handle,NULL);
 
     draw_functions->used_functions = 3;
 

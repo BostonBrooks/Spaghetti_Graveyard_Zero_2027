@@ -25,7 +25,7 @@ end
     gui.addPrintName('CHILD')
     gui.setRect('CHILD', 512, 512, 1500, 2048)
     gui.addSprite('CHILD','default','CHERRY_SPRITE')
-    --gui.addViewport('CHILD')
+    --gui.addRenderTarget('CHILD')
 
     --gui.newEmpty('GRANDCHILD')
     --gui.setParent('GRANDCHILD', 'CHILD')

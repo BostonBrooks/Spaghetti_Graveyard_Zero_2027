@@ -174,10 +174,10 @@ int main(void) {
     bbOffscreenBuffers_init(&graphics_app.offscreen_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('CHILD', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addViewport('ROOT', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER2')");
 
     bbOffscreenBuffer* buffer2;
     bbHandle buffer2_handle;
