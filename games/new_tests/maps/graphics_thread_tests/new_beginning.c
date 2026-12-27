@@ -105,7 +105,7 @@ int main(void) {
         bbProfiling_stopClock(draw_time);
 
 
-        bbGraphicsWindows_drawViewport(&graphics_app);
+        bbGraphicsWindows_drawPixelBuffers(&graphics_app);
 
 
         bbProfiling_startClock(batch_time);

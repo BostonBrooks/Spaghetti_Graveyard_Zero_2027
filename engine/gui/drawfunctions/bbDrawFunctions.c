@@ -85,7 +85,7 @@ bbFlag bbDrawFunction_sprite(
 
 }
 
-/// Submit the contents of a render target to the rendering pipeline.
+/// Submit the contents of a pixel buffer to the rendering pipeline.
 bbFlag bbDrawFunction_pixelBuffer(
     bbWidget *widget,
     bbFrame *frame,

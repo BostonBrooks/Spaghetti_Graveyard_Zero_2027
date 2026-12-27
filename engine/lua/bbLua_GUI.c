@@ -70,20 +70,20 @@ static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandl
     switch (lua_type(L, argument_index)) {
         case LUA_TSTRING: {
 
-            const char* render_target = luaL_checkstring(L, argument_index);
+            const char* pixel_buffer = luaL_checkstring(L, argument_index);
 
 
-            bbHandle render_target_handle;
+            bbHandle pixel_buffer_handle;
             bbTry(
                 bbDictionary_lookup(
                     graphics_app->pixel_buffers.dict,
-                    render_target,
-                    &render_target_handle,
+                    pixel_buffer,
+                    &pixel_buffer_handle,
                     NULL)
             );
 
 
-            *out_handle = render_target_handle;
+            *out_handle = pixel_buffer_handle;
             return bbSuccess;
         }
         case LUA_TNUMBER:
@@ -299,12 +299,12 @@ static int bbLuaGui_addPixelBuffer(lua_State* L)
     bbWidget* widget;
     bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
 
-    bbHandle render_target_handle;
-    bbLuaGui_getBufferHandle(L, 2, &render_target_handle);
+    bbHandle  pixel_buffer_handle;
+    bbLuaGui_getBufferHandle(L, 2, & pixel_buffer_handle);
 
     bbWidget_addDrawFunction_pixelBuffer(
         &gui_app->draw_functions,
-        widget, render_target_handle);
+        widget,  pixel_buffer_handle);
 
     return 0;
 }

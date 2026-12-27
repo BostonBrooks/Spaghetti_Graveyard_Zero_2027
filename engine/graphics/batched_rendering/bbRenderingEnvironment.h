@@ -11,7 +11,7 @@ typedef struct {
     GLuint vbo;
     GLuint program;
     GLint layer_location;
-    GLuint viewport_program;
+    GLuint pixel_buffer_program;
 } bbRenderingEnvironment;
 
 bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvironment *rendering_environment);

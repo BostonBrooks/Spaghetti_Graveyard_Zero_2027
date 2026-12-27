@@ -138,7 +138,7 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
     rendering_environment->program = createProgram();
-    rendering_environment->viewport_program = createViewportProgram();
+    rendering_environment->pixel_buffer_program = createViewportProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->vao);

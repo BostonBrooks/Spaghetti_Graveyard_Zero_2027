@@ -111,13 +111,13 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
     bbGraphicsWindow* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
-    bbPixelBuffer* target = &window->pixel_buffer;
+    bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
 
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
 
     glUseProgram(rendering_environment->program);
-    glBindFramebuffer(GL_FRAMEBUFFER, target->shared_fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
     glViewport(0, 0, window->width, window->height);
 
     // TODO clear the frame buffer?
@@ -174,12 +174,12 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbGraphicsWindow* window = graphics_app->windows[index];
-    bbPixelBuffer* target = &window->pixel_buffer;
+    bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
 
-    sfWindow_setActive(target->window, sfTrue);
+    sfWindow_setActive(pixel_buffer->window, sfTrue);
 
     glBlitNamedFramebuffer(
-    target->local_fbo, 0,
+    pixel_buffer->local_fbo, 0,
     0, 0, window->width, window->height,
     0, 0, window->width, window->height,
     GL_COLOR_BUFFER_BIT, GL_NEAREST);
@@ -221,24 +221,24 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
 }
 
 
-typedef struct bbGraphicsWindow_viewport_cl {
+typedef struct bbGraphicsWindow_pixelbuffer_cl {
     bbGraphics_app* graphics_app;
     bbGraphicsWindow *window;
-} bbGraphicsWindow_viewport_cl;
+} bbGraphicsWindow_pixelbuffer_cl;
 
-bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphicsWindow_viewport_cl* cl) {
+bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphicsWindow_pixelbuffer_cl* cl) {
 
 
     bbGraphicsWindow* window = cl->window;
-    bbHandle render_target_handle = element->pixel_buffer;
+    bbHandle pixel_buffer_handle = element->pixel_buffer;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 
-    bbPixelBuffer* render_target;
+    bbPixelBuffer* pixel_buffer;
     bbTry(bbSegmentedPool_lookup(
         graphics_app->pixel_buffers.pool,
-        render_target_handle,
-        (void**)&render_target));
+        pixel_buffer_handle,
+        (void**)&pixel_buffer));
 
     float vertices[] = {
         // Position   // UV
@@ -254,7 +254,7 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     //bbHack("Program is expecting a texture array\n");
-    glBindTextureUnit(0, render_target->shared_texture);
+    glBindTextureUnit(0, pixel_buffer->shared_texture);
 
     glNamedBufferSubData(
     rendering_environment->vbo,
@@ -267,13 +267,13 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
     return bbSuccess;
 }
 
-bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbGraphicsWindow_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index)
 {
     bbGraphicsWindow* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
 
 
-    bbGraphicsWindow_viewport_cl batch_cl;
+    bbGraphicsWindow_pixelbuffer_cl batch_cl;
     batch_cl.window = window;
     batch_cl.graphics_app = graphics_app;
 
@@ -281,7 +281,7 @@ bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
     bbAssert(sfContext_setActive(graphics_app->default_context, sfTrue));
 
 
-    glUseProgram(window->rendering_environment.viewport_program);
+    glUseProgram(window->rendering_environment.pixel_buffer_program);
     glBindFramebuffer(GL_FRAMEBUFFER, window->pixel_buffer.shared_fbo);
     glViewport(0, 0, window->width, window->height);
     glEnable(GL_BLEND);
@@ -292,13 +292,13 @@ bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
 
     return bbSuccess;
 }
-bbFlag bbGraphicsWindows_drawViewport(bbGraphics_app* graphics_app)
+bbFlag bbGraphicsWindows_drawPixelBuffers(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbGraphicsWindow_drawViewport(graphics_app, i);
+            bbGraphicsWindow_drawPixelBuffers(graphics_app, i);
         }
     }
 
