@@ -1,6 +1,6 @@
 #include "engine/gui/events/bbGUI_Event.h"
 
-#include "engine/graphics/windows/bbRenderingPipeline_resize.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.h"
 #include "engine/gui/windows/bbGUI_Window_resize.h"
 
 

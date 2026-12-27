@@ -97,7 +97,7 @@ bbFlag bbWidgetHandle_setParent(bbGUI_app* gui_app, bbHandle widget_handle, bbHa
     bbWidget *parent_widget;
     bbTry(bbSegmentedPool_lookup(gui_app->widgets.pool,parent_handle,(void**)&parent_widget));
 
-    //bbHack("gui_app->windows[0]->widget_tree is hard coded, it works for other windows anyway");
+    //bbHack("gui_app->rendering_pipelines[0]->widget_tree is hard coded, it works for other rendering_pipelines anyway");
     bbTry(bbTreeNode_setParent(&gui_app->windows[0]->widget_tree,widget,parent_widget));
 
     return bbSuccess;

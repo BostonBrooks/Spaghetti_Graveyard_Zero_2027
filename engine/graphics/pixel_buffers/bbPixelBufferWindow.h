@@ -1,5 +1,5 @@
-#ifndef BB_RENDER_ENVIRONMENT_H
-#define BB_RENDER_ENVIRONMENT_H
+#ifndef BB_PIXEL_BUFFER_WINDOW_H
+#define BB_PIXEL_BUFFER_WINDOW_H
 
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbIntTypes.h"
@@ -16,4 +16,4 @@ bbFlag bbPixelBuffer_initWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buf
 bbFlag bbPixelBuffer_resizeWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height);
 
 
-#endif //BB_RENDER_ENVIRONMENT_H
+#endif //BB_PIXEL_BUFFER_WINDOW_H

@@ -83,7 +83,7 @@ GLuint compileShader(GLenum type, const char *source) {
 
     return shader;
 }
-static GLuint viewport_program;
+static GLuint pixel_buffer_program;
 
 static GLuint createProgram(void) {
     GLuint vertex = compileShader(
@@ -92,20 +92,20 @@ static GLuint createProgram(void) {
     GLuint fragment = compileShader(
         GL_FRAGMENT_SHADER, fragment_source);
 
-    viewport_program = glCreateProgram();
+    pixel_buffer_program = glCreateProgram();
 
-    glAttachShader(viewport_program, vertex);
-    glAttachShader(viewport_program, fragment);
+    glAttachShader(pixel_buffer_program, vertex);
+    glAttachShader(pixel_buffer_program, fragment);
 
-    glLinkProgram(viewport_program);
+    glLinkProgram(pixel_buffer_program);
 
     GLint success;
-    glGetProgramiv(viewport_program, GL_LINK_STATUS, &success);
+    glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
 
     if (!success) {
         char log[4096];
 
-        glGetProgramInfoLog(viewport_program, sizeof(log), NULL, log);
+        glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
 
         bbDebug( "Program linking failed:\n%s\n", log);
         exit(EXIT_FAILURE);
@@ -114,7 +114,7 @@ static GLuint createProgram(void) {
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 
-    return viewport_program;
+    return pixel_buffer_program;
 }
 
 
@@ -164,19 +164,18 @@ int main(void) {
         720, 480,
         "MAIN"));
 
-    bbPixelBuffer_setUnimited(&graphics_app, 0);
+    bbPixelBuffer_setUnlimited(&graphics_app, 0);
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
     bbLua_doFile(lua_app.L, "lua_scripts/load_VertexArrays.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbPixelBuffers_init(&graphics_app.pixel_buffers);
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
 
     bbPixelBuffer* buffer2;
@@ -313,7 +312,7 @@ int main(void) {
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbRenderingPipleines_renderSprites(&graphics_app);
+        bbRenderingPipelines_renderSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 

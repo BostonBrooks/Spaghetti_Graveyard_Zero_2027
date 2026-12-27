@@ -8,7 +8,7 @@
 #define NO_INDEX UINT32_MAX
 #include "sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
-#include "engine/graphics/windows/bbRenderingPipeline.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/common/bbDynamicArray.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "vertex_arrays/bbVertexArray.h"

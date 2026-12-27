@@ -4,7 +4,7 @@
 #include "engine/dependencies/CSFML.h"
 
 #include "bbWidgets.h"
-#include "engine/graphics/windows/bbRenderingPipeline.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 #include "engine/storage/tree/bbTree.h"

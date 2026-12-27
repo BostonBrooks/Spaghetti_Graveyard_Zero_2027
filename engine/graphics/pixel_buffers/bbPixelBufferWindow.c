@@ -30,7 +30,7 @@ bbFlag bbPixelBuffer_initWindow(bbGraphics_app* graphics_app, bbPixelBuffer* buf
     settings.minorVersion = 6;
     settings.attributeFlags = sfContextDefault;
 
-    window = sfWindow_create(mode, "name", sfResize | sfClose, &settings);
+    window = sfWindow_create(mode, name, sfResize | sfClose, &settings);
 #endif //BB_CSFML3
     sfContext* context = graphics_app->default_context;
 

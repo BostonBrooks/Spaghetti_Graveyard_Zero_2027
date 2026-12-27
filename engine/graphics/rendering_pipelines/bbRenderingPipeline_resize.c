@@ -1,6 +1,6 @@
 
 
-#include "engine/graphics/windows/bbRenderingPipeline_resize.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 

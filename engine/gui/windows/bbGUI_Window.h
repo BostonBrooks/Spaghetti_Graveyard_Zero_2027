@@ -14,7 +14,7 @@ typedef struct bbGUI_Window
     U32 width;
     U32 height;
     bbTree widget_tree;
-    bbRenderingPipeline* graphics_window;
+    bbRenderingPipeline* rendering_pipeline;
 
 } bbGUI_Window;
 

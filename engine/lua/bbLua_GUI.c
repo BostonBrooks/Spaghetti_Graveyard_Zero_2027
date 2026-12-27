@@ -300,7 +300,7 @@ static int bbLuaGui_addPixelBuffer(lua_State* L)
     bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
 
     bbHandle  pixel_buffer_handle;
-    bbLuaGui_getBufferHandle(L, 2, & pixel_buffer_handle);
+    bbAssert(!bbLuaGui_getBufferHandle(L, 2, & pixel_buffer_handle));
 
     bbWidget_addDrawFunction_pixelBuffer(
         &gui_app->draw_functions,

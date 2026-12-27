@@ -69,19 +69,19 @@ int main(void) {
         720, 480,
         "MAIN"));
 
-    bbPixelBuffer_setUnimited(&graphics_app, 0);
+    bbPixelBuffer_setUnlimited(&graphics_app, 0);
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbPixelBuffers_init(&graphics_app.pixel_buffers);
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
+
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 64, 64)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER1')");
 
-    bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 64, 64)");
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 64, 64)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER2')");
 
 
@@ -113,7 +113,7 @@ int main(void) {
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbRenderingPipleines_renderSprites(&graphics_app);
+        bbRenderingPipelines_renderSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 

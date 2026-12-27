@@ -123,10 +123,10 @@ add_library(bbGraphics STATIC
         engine/graphics/sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
         engine/graphics/pixel_buffers/bbPixelBufferWindow.c
-        engine/graphics/windows/bbRenderingPipeline.c
+        engine/graphics/rendering_pipelines/bbRenderingPipeline.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c
-        engine/graphics/windows/bbRenderingPipeline_resize.c
+        engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
 )

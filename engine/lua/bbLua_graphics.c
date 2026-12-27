@@ -436,7 +436,7 @@ static const luaL_Reg graphicsFunctions[] =
     {"acquireTexture", bbLuaGraphics_acquireTexture},
     {"releaseTexture", bbLuaGraphics_releaseTexture},
     {"registerWidgetSprite", bbLuaGraphics_registerWidgetSprite},
-    {"newBuffer", bbLuaGraphics_newPixelBuffer},
+    {"newPixelBuffer", bbLuaGraphics_newPixelBuffer},
     {NULL, NULL}
 };
 

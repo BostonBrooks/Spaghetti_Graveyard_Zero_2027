@@ -1,7 +1,7 @@
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 
 #include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
-#include "engine/graphics/windows/bbRenderingPipeline.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
@@ -29,7 +29,7 @@ bbFlag bbDrawFunction_sprite(
 
 {
     bbGUI_app *app = target->gui_app;
-    bbRenderingBuffers* rendering_buffers = &target->window->graphics_window->rendering_buffers;
+    bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbWidgetSprite_getRect(&frame->widget_sprite, &texture_rect);
@@ -93,7 +93,7 @@ bbFlag bbDrawFunction_pixelBuffer(
 
 {
     bbGUI_app *app = target->gui_app;
-    bbRenderingBuffers* rendering_buffers = &target->window->graphics_window->rendering_buffers;
+    bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
     float u0 = 0.f;
     float u1 = 1.f;
@@ -114,19 +114,19 @@ bbFlag bbDrawFunction_pixelBuffer(
 
 
 
-    bbPixelBuffer_element viewport_buffer_element;
-    viewport_buffer_element.x0 = x0;
-    viewport_buffer_element.y0 = y0;
-    viewport_buffer_element.x1 = x1;
-    viewport_buffer_element.y1 = y1;
+    bbPixelBuffer_element pixel_buffer_element;
+    pixel_buffer_element.x0 = x0;
+    pixel_buffer_element.y0 = y0;
+    pixel_buffer_element.x1 = x1;
+    pixel_buffer_element.y1 = y1;
 
-    viewport_buffer_element.u0 = u0;
-    viewport_buffer_element.v0 = v0;
-    viewport_buffer_element.u1 = u1;
-    viewport_buffer_element.v1 = v1;
+    pixel_buffer_element.u0 = u0;
+    pixel_buffer_element.v0 = v0;
+    pixel_buffer_element.u1 = u1;
+    pixel_buffer_element.v1 = v1;
 
-    viewport_buffer_element.pixel_buffer = frame->pixel_buffer;
-    bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
+    pixel_buffer_element.pixel_buffer = frame->pixel_buffer;
+    bbTry(bbArray_push(&rendering_buffers->pixel_buffer_array,pixel_buffer_element));
     return bbSuccess;
 
 }

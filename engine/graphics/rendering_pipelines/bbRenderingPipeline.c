@@ -1,11 +1,11 @@
-#include "engine/graphics/windows/bbRenderingPipeline.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
 bbFlag bbRenderingPipeline_newWindow(
     bbGraphics_app* graphics_app,
-    bbRenderingPipeline** graphics_window,
+    bbRenderingPipeline** rendering_pipeline,
     U32 index, U32 width, U32 height, char* name) {
 
     bbAssert(graphics_app != NULL);
@@ -13,30 +13,30 @@ bbFlag bbRenderingPipeline_newWindow(
 
     bbAssert(graphics_app->windows[index] == NULL);
 
-    bbRenderingPipeline* window =
+    bbRenderingPipeline* pipeline =
         malloc(sizeof(bbRenderingPipeline));
 
-    bbAssert(window != NULL);
+    bbAssert(pipeline != NULL);
 
-    window->pixel_buffer.width = width;
-    window->pixel_buffer.height = height;
-    bbStr_setStr(window->name, name, KEY_LENGTH);
+    pipeline->pixel_buffer.width = width;
+    pipeline->pixel_buffer.height = height;
+    bbStr_setStr(pipeline->name, name, KEY_LENGTH);
 
 
 
-    bbTry( bbRenderingBuffers_init(&window->rendering_buffers));
-    bbTry(bbRenderingEnvironment_init(graphics_app, &window->rendering_environment));
+    bbTry( bbRenderingBuffers_init(&pipeline->rendering_buffers));
+    bbTry(bbRenderingEnvironment_init(graphics_app, &pipeline->rendering_environment));
     bbTry(
         bbPixelBuffer_initWindow(
             graphics_app,
-            &window->pixel_buffer,
+            &pipeline->pixel_buffer,
             width,
             height,
             name)
         );
 
-    graphics_app->windows[index] = window;
-    if (graphics_window != NULL) {*graphics_window = window;}
+    graphics_app->windows[index] = pipeline;
+    if (rendering_pipeline != NULL) {*rendering_pipeline = pipeline;}
     return bbSuccess;
 }
 
@@ -73,8 +73,8 @@ bbFlag bbRenderingPipeline_batchSprites_fn (bbDrawBuffer_element* draw_buffer_el
 bbFlag bbRenderingPipeline_batchSprites(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbRenderingPipeline* window = graphics_app->windows[index];
-    bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
+    bbRenderingPipeline* pipeline = graphics_app->windows[index];
+    bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
 
 
     bbRenderingPipeline_batch_cl batch_cl;
@@ -108,17 +108,17 @@ bbFlag bbRenderingPipelines_batchSprites(bbGraphics_app* graphics_app)
 bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbRenderingPipeline* window = graphics_app->windows[index];
-    bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
-    bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
-    bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
+    bbRenderingPipeline* pipeline = graphics_app->windows[index];
+    bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
+    bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
+    bbPixelBuffer* pixel_buffer = &pipeline->pixel_buffer;
 
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
 
     glUseProgram(rendering_environment->program);
     glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
-    glViewport(0, 0, window->pixel_buffer.width, window->pixel_buffer.height);
+    glViewport(0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height);
 
     // TODO clear the frame buffer?
     // glClearColor(0.2f, 0.2f, 0.2f, 1.f);
@@ -156,7 +156,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
 
 
-bbFlag bbRenderingPipleines_renderSprites(bbGraphics_app* graphics_app)
+bbFlag bbRenderingPipelines_renderSprites(bbGraphics_app* graphics_app)
 {
     for(U32 i = 0; i < BB_MAX_WINDOWS; i++)
     {
@@ -173,18 +173,18 @@ bbFlag bbRenderingPipleines_renderSprites(bbGraphics_app* graphics_app)
 bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index)
 {
 
-    bbRenderingPipeline* window = graphics_app->windows[index];
-    bbPixelBuffer* pixel_buffer = &window->pixel_buffer;
+    bbRenderingPipeline* pipeline = graphics_app->windows[index];
+    bbPixelBuffer* pixel_buffer = &pipeline->pixel_buffer;
 
     sfWindow_setActive(pixel_buffer->window, sfTrue);
 
     glBlitNamedFramebuffer(
     pixel_buffer->local_fbo, 0,
-    0, 0, window->pixel_buffer.width, window->pixel_buffer.height,
-    0, 0, window->pixel_buffer.width, window->pixel_buffer.height,
+    0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height,
+    0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height,
     GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
-    sfWindow_display(window->pixel_buffer.window);
+    sfWindow_display(pipeline->pixel_buffer.window);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -207,13 +207,13 @@ bbFlag bbPixelBuffers_displayWindow(bbGraphics_app* graphics_app)
 }
 
 
-bbFlag bbPixelBuffer_setUnimited(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbPixelBuffer_setUnlimited(bbGraphics_app* graphics_app, U32 index)
 {
-    bbRenderingPipeline* window = graphics_app->windows[index];
+    bbRenderingPipeline* pipeline = graphics_app->windows[index];
 
-    sfWindow_setActive(window->pixel_buffer.window, sfTrue);
-    sfWindow_setVerticalSyncEnabled(window->pixel_buffer.window, sfFalse);
-    sfWindow_setFramerateLimit(window->pixel_buffer.window,0);
+    sfWindow_setActive(pipeline->pixel_buffer.window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(pipeline->pixel_buffer.window, sfFalse);
+    sfWindow_setFramerateLimit(pipeline->pixel_buffer.window,0);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -223,15 +223,15 @@ bbFlag bbPixelBuffer_setUnimited(bbGraphics_app* graphics_app, U32 index)
 
 typedef struct bbRenderingPipeline_drawPixelBuffer_cl {
     bbGraphics_app* graphics_app;
-    bbRenderingPipeline *window;
+    bbRenderingPipeline *pipeline;
 } bbRenderingPipeline_cl;
 
 bbFlag bbRenderingPipeline_drawPixelBuffer_fn (bbPixelBuffer_element* element, bbRenderingPipeline_cl* cl) {
 
 
-    bbRenderingPipeline* window = cl->window;
+    bbRenderingPipeline* pipeline = cl->pipeline;
     bbHandle pixel_buffer_handle = element->pixel_buffer;
-    bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
+    bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 
     bbPixelBuffer* pixel_buffer;
@@ -269,26 +269,26 @@ bbFlag bbRenderingPipeline_drawPixelBuffer_fn (bbPixelBuffer_element* element, b
 
 bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index)
 {
-    bbRenderingPipeline* window = graphics_app->windows[index];
-    bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
+    bbRenderingPipeline* pipeline = graphics_app->windows[index];
+    bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
 
 
     bbRenderingPipeline_cl batch_cl;
-    batch_cl.window = window;
+    batch_cl.pipeline = pipeline;
     batch_cl.graphics_app = graphics_app;
 
 
     bbAssert(sfContext_setActive(graphics_app->default_context, sfTrue));
 
 
-    glUseProgram(window->rendering_environment.pixel_buffer_program);
-    glBindFramebuffer(GL_FRAMEBUFFER, window->pixel_buffer.shared_fbo);
-    glViewport(0, 0, window->pixel_buffer.width, window->pixel_buffer.height);
+    glUseProgram(pipeline->rendering_environment.pixel_buffer_program);
+    glBindFramebuffer(GL_FRAMEBUFFER, pipeline->pixel_buffer.shared_fbo);
+    glViewport(0, 0, pipeline->pixel_buffer.width, pipeline->pixel_buffer.height);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    glBindVertexArray(window->rendering_environment.vao);
-    bbArray_forEach(&rendering_buffers->viewport_buffer_array, bbRenderingPipeline_drawPixelBuffer_fn, &batch_cl);
+    glBindVertexArray(pipeline->rendering_environment.vao);
+    bbArray_forEach(&rendering_buffers->pixel_buffer_array, bbRenderingPipeline_drawPixelBuffer_fn, &batch_cl);
 
     return bbSuccess;
 }

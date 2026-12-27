@@ -1,7 +1,7 @@
 #include "engine/gui/windows/bbGUI_Window.h"
 
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/windows/bbRenderingPipeline.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbWidgets_draw.h"
 
@@ -11,7 +11,7 @@ bbFlag bbGUI_Window_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, co
 
     bbAssert(gui_app != NULL);
     bbAssert(gui_app->windows[index] == NULL);
-    bbAssert(index < BB_MAX_WINDOWS, "I've only allocated space for 4 windows!\n");
+    bbAssert(index < BB_MAX_WINDOWS, "I've only allocated space for 4 rendering_pipelines!\n");
 
 
     bbGUI_Window* window =
@@ -30,7 +30,7 @@ bbFlag bbGUI_Window_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, co
 
     bbTry(bbRenderingPipeline_newWindow(
     gui_app->graphics_app,
-    &window->graphics_window,
+    &window->rendering_pipeline,
     index, width, height, name));
 
     gui_app->windows[index] = window;

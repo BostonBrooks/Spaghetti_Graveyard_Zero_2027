@@ -87,8 +87,6 @@ bbFlag bbPixelBuffer_new(
 
     new_buffer->shared_texture = texture;
     new_buffer->shared_fbo = framebuffer;
-
-    //TODO internal format is hard coded
     new_buffer->internal_format = internal_format;
 
     ///////////////////////////////////////////////////////
