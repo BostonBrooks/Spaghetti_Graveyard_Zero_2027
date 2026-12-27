@@ -148,14 +148,14 @@ add_library(bbGUI STATIC
 
         engine/gui/bbGUI_app.c
         engine/gui/widgets/bbWidgets.c
-        engine/gui/windows/bbWindow.c
+        engine/gui/windows/bbGUI_Window.c
 
         engine/gui/bbScreenCoords.c
         engine/gui/drawfunctions/bbDrawFunctions.c
         engine/gui/widgets/bbWidget_addDrawFunction.c
         engine/gui/widgets/bbWidgets_draw.c
         engine/gui/events/bbGUI_Event.c
-        engine/gui/windows/bbWindow_resize.c
+        engine/gui/windows/bbGUI_Window_resize.c
 
 )
 

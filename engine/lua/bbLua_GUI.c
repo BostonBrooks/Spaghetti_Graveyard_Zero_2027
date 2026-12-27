@@ -138,7 +138,7 @@ static int bbLuaGui_windowSetRoot(lua_State* L)
 
     U32 index;
     //bbNotHere("Window lookup not implemented");
-    flag = (bbWindow_lookup(gui_app, &index, window_key));
+    flag = (bbGUI_Window_lookup(gui_app, &index, window_key));
     if (flag != bbSuccess)
         return luaL_error(L, "Failed to lookup window '%s'", window_key);
 
@@ -345,7 +345,7 @@ static int bbLuaGui_initWindow(lua_State* L)
     const char* name = luaL_checkstring(L, 4);
 
     bbFlag flag =
-        bbWindow_new(gui_app, index, width, height, name);
+        bbGUI_Window_new(gui_app, index, width, height, name);
 
 
     if (flag != bbSuccess)

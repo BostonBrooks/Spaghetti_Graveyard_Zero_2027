@@ -1,14 +1,14 @@
 #ifndef BB_DRAWFUNCTIONS_H
 #define BB_DRAWFUNCTIONS_H
 #include "engine/gui/widgets/bbWidgets.h"
-#include "engine/gui/windows/bbWindow.h"
+#include "engine/gui/windows/bbGUI_Window.h"
 
 
 typedef struct bbDrawTarget bbDrawTarget;
 
 typedef struct bbDrawFunction_cl {
     bbGUI_app* gui_app;
-    bbWindow* window;
+    bbGUI_Window* window;
 } bbDrawFunction_cl ;
 
 typedef bbFlag bbDrawFunction(bbWidget* widget, bbFrame* frame, bbDrawFunction_cl* cl);

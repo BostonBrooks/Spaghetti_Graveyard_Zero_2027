@@ -8,7 +8,7 @@
 typedef struct bbGUI_app bbGUI_app;
 typedef struct bbGraphicsWindow bbGraphicsWindow;
 
-typedef struct bbWindow
+typedef struct bbGUI_Window
 {
     char name[KEY_LENGTH];
     U32 width;
@@ -16,16 +16,16 @@ typedef struct bbWindow
     bbTree widget_tree;
     bbGraphicsWindow* graphics_window;
 
-} bbWindow;
+} bbGUI_Window;
 
 
-bbFlag bbWindow_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const char* name);
+bbFlag bbGUI_Window_new(bbGUI_app *gui_app, U32 index, U32 width, U32 height, const char* name);
 
-bbFlag bbWindow_lookup(bbGUI_app *gui_app, U32* index, const char* window_key);
-bbFlag bbWindow_draw(bbGUI_app *gui_app, U32 index);
-bbFlag bbWindows_draw(bbGUI_app *gui_app);
+bbFlag bbGUI_Window_lookup(bbGUI_app *gui_app, U32* index, const char* window_key);
+bbFlag bbGUI_Window_draw(bbGUI_app *gui_app, U32 index);
+bbFlag bbGUI_Windows_draw(bbGUI_app *gui_app);
 
-bbFlag bbWindow_resizeWidgets(bbGUI_app *gui_app, U32 index, U32 width, U32 height);
+bbFlag bbGUI_Window_resizeWidgets(bbGUI_app *gui_app, U32 index, U32 width, U32 height);
 
 
 #endif //BB_WINDOW_H

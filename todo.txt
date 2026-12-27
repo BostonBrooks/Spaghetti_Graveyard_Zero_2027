@@ -2,13 +2,13 @@ Over the next week I am going to do some more thought out refactoring instead of
 
 ## 1. Documentation and naming
 
-- [ ] Document that filename uniqueness is local to a single "bbTextures" collection.
-- [ ] Document that different collections may load the same source file independently.
-- [ ] Rename "bbDrawFunction_test" → "bbDrawFunction_printName".
-- [ ] Rename "bbDrawFunction_batched" → "bbDrawFunction_widgetSprite".
-- [ ] Rename "bbDrawFunction_viewport" → "bbDrawFunction_offscreenBuffer".
-- [ ] Rename "bbWindow" → "bbGUI_Window".
-- [ ] Rename "bbGraphicsWindow" → "bbGraphics_Window".
+- [X] Document that filename uniqueness is local to a single "bbTextures" collection.
+- [X] Document that different collections may load the same source file independently.
+- [X] Rename "bbDrawFunction_test" → "bbDrawFunction_printName".
+- [X] Rename "bbDrawFunction_batched" → "bbDrawFunction_widgetSprite".
+- [X] Rename "bbDrawFunction_viewport" → "bbDrawFunction_offscreenBuffer".
+- [X] Rename "bbWindow" → "bbGUI_Window".
+- [/] Rename "bbGraphicsWindow" → "bbGraphics_Window".
 
 ## 2. Consolidate render targets
 

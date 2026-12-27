@@ -56,7 +56,7 @@ int main(void) {
     printf("Lua initialised successfully\n");
 
 
-    bbAssert(!bbWindow_new(
+    bbAssert(!bbGUI_Window_new(
         &gui_app,0,
         720, 480,
         "MAIN"));
@@ -79,7 +79,7 @@ int main(void) {
 
         bbProfiling_accumulateCounter(sprites_drawn, 10000);
         bbProfiling_startClock(draw_time);
-        bbWindows_draw(&gui_app);
+        bbGUI_Windows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);
 
 

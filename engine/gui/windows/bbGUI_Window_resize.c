@@ -1,9 +1,9 @@
-#include "engine/gui/windows/bbWindow_resize.h"
+#include "engine/gui/windows/bbGUI_Window_resize.h"
 #include "engine/lua/bbLuaHelpers.h"
 #include "engine/lua/bbLua_app.h"
 #include "engine/lua/bbLua_GUI.h"
 
-bbFlag bbWindow_resize(bbGUI_app* gui_app, U32 i, U32 width, U32 height)
+bbFlag bbGUI_Window_resize(bbGUI_app* gui_app, U32 i, U32 width, U32 height)
 {
 //Not much to do here...
     gui_app->windows[i]->width = width;
@@ -13,7 +13,7 @@ bbFlag bbWindow_resize(bbGUI_app* gui_app, U32 i, U32 width, U32 height)
 }
 
 
-bbFlag bbWindow_resizeWidgets(bbGUI_app* gui_app, U32 i, U32 width, U32 height)
+bbFlag bbGUI_Window_resizeWidgets(bbGUI_app* gui_app, U32 i, U32 width, U32 height)
 {
     resize_callback_context context;
     context.gui_app = gui_app;
