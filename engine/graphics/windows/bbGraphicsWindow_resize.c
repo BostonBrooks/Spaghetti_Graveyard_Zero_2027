@@ -2,7 +2,7 @@
 
 #include "engine/graphics/windows/bbGraphicsWindow_resize.h"
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/render_targets/bbRenderTargetWindow.h"
+#include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
 bbFlag bbGraphicsWindow_resize(bbGraphics_app* graphics_app, U32 i, U32 width, U32 height)
 {
@@ -11,7 +11,7 @@ bbFlag bbGraphicsWindow_resize(bbGraphics_app* graphics_app, U32 i, U32 width, U
     window->height = height;
 
 
-    bbTry(bbRenderTarget_resizeWindow(graphics_app, &window->render_target, width, height));
+    bbTry(bbPixelBuffer_resizeWindow(graphics_app, &window->pixel_buffer, width, height));
 
     return bbSuccess;
 }

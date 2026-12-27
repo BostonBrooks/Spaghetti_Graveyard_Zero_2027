@@ -86,7 +86,7 @@ bbFlag bbDrawFunction_sprite(
 }
 
 /// Submit the contents of a render target to the rendering pipeline.
-bbFlag bbDrawFunction_renderTarget(
+bbFlag bbDrawFunction_pixelBuffer(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
@@ -125,7 +125,7 @@ bbFlag bbDrawFunction_renderTarget(
     viewport_buffer_element.u1 = u1;
     viewport_buffer_element.v1 = v1;
 
-    viewport_buffer_element.source_render_target = frame->render_target;
+    viewport_buffer_element.pixel_buffer = frame->pixel_buffer;
     bbTry(bbArray_push(&rendering_buffers->viewport_buffer_array,viewport_buffer_element));
     return bbSuccess;
 
@@ -153,9 +153,9 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     drawfunction_handle = (bbHandle){.u64 = 1};
     flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
 
-    draw_functions->functions[2] = bbDrawFunction_renderTarget;
+    draw_functions->functions[2] = bbDrawFunction_pixelBuffer;
     drawfunction_handle = (bbHandle){.u64 = 2};
-    flag = bbDictionary_add(dict,"RENDER_TARGET",drawfunction_handle,NULL);
+    flag = bbDictionary_add(dict,"PIXEL_BUFFER",drawfunction_handle,NULL);
 
     draw_functions->used_functions = 3;
 

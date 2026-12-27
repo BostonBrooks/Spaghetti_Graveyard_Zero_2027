@@ -1,4 +1,4 @@
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 #include <stdalign.h>
 #include <string.h>
@@ -6,42 +6,42 @@
 #include "engine/common/bbDiagnostics.h"
 
 
-bbFlag bbRenderTargets_init(bbRenderTargets *render_targets) {
+bbFlag bbPixelBuffers_init(bbPixelBuffers *pixel_buffers) {
     bbTry(bbSegmentedPool_new(
-        &render_targets->pool,
-        sizeof(bbRenderTarget),
-        alignof(bbRenderTarget),
+        &pixel_buffers->pool,
+        sizeof(bbPixelBuffer),
+        alignof(bbPixelBuffer),
         256,
         33,
         NULL,
         NULL));
 
     bbTry(bbDictionary_new(
-        &render_targets->dict, 193, 8));
+        &pixel_buffers->dict, 193, 8));
 
 
     return bbSuccess;
 }
 
 ///current context should be graphics_app.default_context
-bbFlag bbRenderTarget_new(
-    bbRenderTargets* render_targets,
-    bbRenderTarget** render_target,
+bbFlag bbPixelBuffer_new(
+    bbPixelBuffers* pixel_buffers,
+    bbPixelBuffer** pixel_buffer,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,
     const char* key)
 
 {
-    bbAssert(render_targets!= NULL);
+    bbAssert(pixel_buffers!= NULL);
     bbAssert(key != NULL, "Passing null key / buffer name\n");
     bbAssert(width > 0 && height > 0);
 
     bbHandle new_handle;
-    bbRenderTarget* new_buffer;
+    bbPixelBuffer* new_buffer;
 
     bbTry(bbSegmentedPool_alloc(
-        render_targets->pool,
+        pixel_buffers->pool,
         &new_handle,
         (void**)&new_buffer));
 
@@ -94,13 +94,13 @@ bbFlag bbRenderTarget_new(
     bbHandle dict_handle = {0};
     if (strcmp(key, "ANON") != 0) {
         //A good candidate for bbTryGoto - free the allocated buffer
-        bbTry(bbDictionary_add(render_targets->dict,
+        bbTry(bbDictionary_add(pixel_buffers->dict,
             key, new_handle,&dict_handle));
     }
 
     new_buffer->dictionary_handle = dict_handle;
 
-    if (render_target != NULL) {*render_target = new_buffer;}
+    if (pixel_buffer != NULL) {*pixel_buffer = new_buffer;}
     if (handle != NULL) {*handle = new_handle;}
 
     return bbSuccess;

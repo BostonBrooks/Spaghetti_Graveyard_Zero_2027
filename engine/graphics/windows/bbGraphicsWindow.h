@@ -4,7 +4,7 @@
 #include "engine/common/bbIntTypes.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 typedef struct bbGraphics_app bbGraphics_app;
 
@@ -17,7 +17,7 @@ typedef struct bbGraphicsWindow {
 
     bbRenderingBuffers rendering_buffers;
     bbRenderingEnvironment rendering_environment;
-    bbRenderTarget render_target;
+    bbPixelBuffer pixel_buffer;
 
 } bbGraphicsWindow;
 

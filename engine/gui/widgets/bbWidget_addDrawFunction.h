@@ -15,8 +15,8 @@ bbFlag bbWidget_addDrawFunction_printName(
     bbWidget* widget);
 
 
-bbFlag bbWidget_addDrawFunction_renderTarget(
+bbFlag bbWidget_addDrawFunction_pixelBuffer(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    bbHandle render_target);
+    bbHandle pixel_buffer);
 #endif // BBWIDGET_

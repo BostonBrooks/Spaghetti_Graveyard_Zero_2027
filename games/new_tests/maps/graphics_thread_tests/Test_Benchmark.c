@@ -10,7 +10,6 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
-#include "engine/graphics/batched_rendering/bbRenderTargetWindow.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 #include "engine/lua/bbLuaHelpers.h"

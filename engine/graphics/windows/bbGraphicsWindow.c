@@ -1,7 +1,7 @@
 #include "engine/graphics/windows/bbGraphicsWindow.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/bbGraphics_app.h"
-#include "engine/graphics/render_targets/bbRenderTargetWindow.h"
+#include "engine/graphics/pixel_buffers/bbPixelBufferWindow.h"
 
 bbFlag bbGraphicsWindow_new(
     bbGraphics_app* graphics_app,
@@ -27,9 +27,9 @@ bbFlag bbGraphicsWindow_new(
     bbTry( bbRenderingBuffers_init(&window->rendering_buffers));
     bbTry(bbRenderingEnvironment_init(graphics_app, &window->rendering_environment));
     bbTry(
-        bbRenderTarget_initWindow(
+        bbPixelBuffer_initWindow(
             graphics_app,
-            &window->render_target,
+            &window->pixel_buffer,
             width,
             height,
             name)
@@ -111,7 +111,7 @@ bbFlag bbGraphicsWindow_render(bbGraphics_app* graphics_app, U32 index)
     bbGraphicsWindow* window = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &window->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
-    bbRenderTarget* target = &window->render_target;
+    bbPixelBuffer* target = &window->pixel_buffer;
 
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
@@ -174,7 +174,7 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbGraphicsWindow* window = graphics_app->windows[index];
-    bbRenderTarget* target = &window->render_target;
+    bbPixelBuffer* target = &window->pixel_buffer;
 
     sfWindow_setActive(target->window, sfTrue);
 
@@ -184,7 +184,7 @@ bbFlag bbGraphicsWindow_display(bbGraphics_app* graphics_app, U32 index)
     0, 0, window->width, window->height,
     GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
-    sfWindow_display(window->render_target.window);
+    sfWindow_display(window->pixel_buffer.window);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -211,9 +211,9 @@ bbFlag bbGraphicsWindow_setUnimited(bbGraphics_app* graphics_app, U32 index)
 {
     bbGraphicsWindow* window = graphics_app->windows[index];
 
-    sfWindow_setActive(window->render_target.window, sfTrue);
-    sfWindow_setVerticalSyncEnabled(window->render_target.window, sfFalse);
-    sfWindow_setFramerateLimit(window->render_target.window,0);
+    sfWindow_setActive(window->pixel_buffer.window, sfTrue);
+    sfWindow_setVerticalSyncEnabled(window->pixel_buffer.window, sfFalse);
+    sfWindow_setFramerateLimit(window->pixel_buffer.window,0);
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
@@ -230,13 +230,13 @@ bbFlag bbGraphicsWindow_viewport_fn (bbViewportBuffer_element* element, bbGraphi
 
 
     bbGraphicsWindow* window = cl->window;
-    bbHandle render_target_handle = element->source_render_target;
+    bbHandle render_target_handle = element->pixel_buffer;
     bbRenderingEnvironment* rendering_environment = &window->rendering_environment;
     bbGraphics_app* graphics_app = cl->graphics_app;
 
-    bbRenderTarget* render_target;
+    bbPixelBuffer* render_target;
     bbTry(bbSegmentedPool_lookup(
-        graphics_app->render_targets.pool,
+        graphics_app->pixel_buffers.pool,
         render_target_handle,
         (void**)&render_target));
 
@@ -282,7 +282,7 @@ bbFlag bbGraphicsWindow_drawViewport(bbGraphics_app* graphics_app, U32 index)
 
 
     glUseProgram(window->rendering_environment.viewport_program);
-    glBindFramebuffer(GL_FRAMEBUFFER, window->render_target.shared_fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, window->pixel_buffer.shared_fbo);
     glViewport(0, 0, window->width, window->height);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

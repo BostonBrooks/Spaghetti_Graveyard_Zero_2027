@@ -1,5 +1,5 @@
-#ifndef BB_BATCHED_RENDERER_H
-#define BB_BATCHED_RENDERER_H
+#ifndef BB_RENDERING_ENVIRONMENT_H
+#define BB_RENDERING_ENVIRONMENT_H
 
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
@@ -18,4 +18,4 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
 
 
 
-#endif //BB_BATCHED_RENDERER_H
+#endif //BB_RENDERING_ENVIRONMENT_H

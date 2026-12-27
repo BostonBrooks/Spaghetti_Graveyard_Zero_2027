@@ -10,7 +10,7 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/gui/events/bbGUI_Event.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
@@ -21,7 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 char vertex_source[] =
 "#version 460 core\n"
@@ -171,21 +171,21 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_VertexArrays.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbRenderTargets_init(&graphics_app.render_targets);
+    bbPixelBuffers_init(&graphics_app.pixel_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
 
-    bbRenderTarget* buffer2;
+    bbPixelBuffer* buffer2;
     bbHandle buffer2_handle;
 
-    bbDictionary_lookup(graphics_app.render_targets.dict,
+    bbDictionary_lookup(graphics_app.pixel_buffers.dict,
         "BUFFER2", &buffer2_handle,NULL);
 
-    bbSegmentedPool_lookup(graphics_app.render_targets.pool,
+    bbSegmentedPool_lookup(graphics_app.pixel_buffers.pool,
         buffer2_handle,(void**)&buffer2);
 
     printf("Widget successfully spawned\n");

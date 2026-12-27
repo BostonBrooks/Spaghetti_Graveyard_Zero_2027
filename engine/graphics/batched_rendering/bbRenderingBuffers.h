@@ -14,7 +14,7 @@ typedef struct {
 typedef struct {
     float x0, y0, x1, y1;
     float u0, v0, u1, v1;
-    bbHandle source_render_target;
+    bbHandle pixel_buffer;
 } bbViewportBuffer_element;
 
 // typedef struct {

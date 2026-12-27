@@ -1,5 +1,5 @@
-#ifndef BB_RENDER_TARGETS_H
-#define BB_RENDER_TARGETS_H
+#ifndef BB_PIXEL_BUFFERS_H
+#define BB_PIXEL_BUFFERS_H
 
 #include "engine/common/bbIntTypes.h"
 #include "engine/dependencies/CSFML.h"
@@ -19,21 +19,21 @@ typedef struct {
     //Optional window presentation
     sfWindow* window;
     GLuint local_fbo;
-} bbRenderTarget;
+} bbPixelBuffer;
 
 typedef struct {
     bbSegmentedPool* pool;
     bbDictionary* dict;
-} bbRenderTargets;
+} bbPixelBuffers;
 
-bbFlag bbRenderTargets_init(bbRenderTargets* render_targets);
+bbFlag bbPixelBuffers_init(bbPixelBuffers* pixel_buffers);
 
-bbFlag bbRenderTarget_new(
-    bbRenderTargets* render_targets,
-    bbRenderTarget** render_target,
+bbFlag bbPixelBuffer_new(
+    bbPixelBuffers* pixel_buffers,
+    bbPixelBuffer** pixel_buffer,
     bbHandle* handle,
     U32 width, U32 height,
     GLenum internal_format,
     const char* key);
 
-#endif //BB_RENDER_TARGETS_H
+#endif //BB_PIXEL_BUFFERS_H

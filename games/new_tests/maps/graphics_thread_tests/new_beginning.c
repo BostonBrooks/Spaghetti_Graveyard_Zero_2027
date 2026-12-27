@@ -10,7 +10,7 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/gui/events/bbGUI_Event.h"
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
@@ -21,7 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 int main(void) {
 
@@ -76,13 +76,13 @@ int main(void) {
     bbLua_doFile(lua_app.L, "lua_scripts/load_viewport.lua");
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
-    bbRenderTargets_init(&graphics_app.render_targets);
+    bbPixelBuffers_init(&graphics_app.pixel_buffers);
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER1', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addRenderTarget('ROOT', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newBuffer('BUFFER2', 64, 64)");
-    bbLua_dostring(lua_app.L, "gui.addRenderTarget('CHILD', 'BUFFER2')");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER2')");
 
 
     printf("Widget successfully spawned\n");

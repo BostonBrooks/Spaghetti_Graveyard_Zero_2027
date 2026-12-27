@@ -29,17 +29,17 @@ bbFlag bbWidget_addDrawFunction_sprite(
 }
 
 
-bbFlag bbWidget_addDrawFunction_renderTarget(
+bbFlag bbWidget_addDrawFunction_pixelBuffer(
     bbDrawFunctions* draw_functions,
     bbWidget* widget,
-    bbHandle render_target){
+    bbHandle pixel_buffer){
 
     bbAssert(widget!=NULL);
 
     bbFrame frame;
     bbHack("Drawfunction is hard coded\n");
     frame.draw_function = 2;
-    frame.render_target = render_target;
+    frame.pixel_buffer = pixel_buffer;
     bbArray_push(&widget->frames,frame);
 
     return bbSuccess;

@@ -7,7 +7,7 @@
 #include "engine/common/bbHandle.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
-#include "engine/graphics/render_targets/bbRenderTargets.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #define BB_POOL_IN_USE UINT32_MAX
 #define BB_POOL_END_OF_LIST (UINT32_MAX-1)
 #define BB_POOL_NULL_GENERATION 0

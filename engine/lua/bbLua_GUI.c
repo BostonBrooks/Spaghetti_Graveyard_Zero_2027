@@ -76,7 +76,7 @@ static bbFlag bbLuaGui_getBufferHandle(lua_State* L, int argument_index, bbHandl
             bbHandle render_target_handle;
             bbTry(
                 bbDictionary_lookup(
-                    graphics_app->render_targets.dict,
+                    graphics_app->pixel_buffers.dict,
                     render_target,
                     &render_target_handle,
                     NULL)
@@ -284,7 +284,7 @@ static int bbLuaGui_addSprite(lua_State* L)
 
 
 
-static int bbLuaGui_addRenderTarget(lua_State* L)
+static int bbLuaGui_addPixelBuffer(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -302,7 +302,7 @@ static int bbLuaGui_addRenderTarget(lua_State* L)
     bbHandle render_target_handle;
     bbLuaGui_getBufferHandle(L, 2, &render_target_handle);
 
-    bbWidget_addDrawFunction_renderTarget(
+    bbWidget_addDrawFunction_pixelBuffer(
         &gui_app->draw_functions,
         widget, render_target_handle);
 
@@ -366,7 +366,7 @@ static const luaL_Reg guiFunctions[] =
     {"windowSetRoot", bbLuaGui_windowSetRoot},
     {"addSprite", bbLuaGui_addSprite},
     {"addPrintName", bbLuaGui_addPrintName},
-    {"addRenderTarget", bbLuaGui_addRenderTarget},
+    {"addPixelBuffer", bbLuaGui_addPixelBuffer},
     {NULL, NULL}
 };
 
