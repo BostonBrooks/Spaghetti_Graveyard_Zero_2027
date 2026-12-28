@@ -22,10 +22,13 @@
 #include "engine/lua/bbLua_GUI.h"
 
 #define BB_CALLBACK_IMPLEMENTATION
+#include <float.h>
+
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/compositor/HeightMap_to_Hillshading.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 /*
 char vertex_source[] =
@@ -231,9 +234,7 @@ int main(void) {
     bbPixelBuffer_new(&graphics_app.pixel_buffers,
         &float_buffer,NULL,720,480,GL_R32F,"GL_R32F" );
 
-    // TODO: bbPixelBuffer_clear()
-    // Support RGBA8 and R32F pixel buffers.
-    // Clear terrain depth to FLT_MAX.
+    bbPixelBuffer_clear(float_buffer, FLT_MAX, 0, 0, 0);
 
 
     bbVertexArray_project_params params;
