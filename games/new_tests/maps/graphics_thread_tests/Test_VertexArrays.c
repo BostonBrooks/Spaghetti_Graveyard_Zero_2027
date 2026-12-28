@@ -202,32 +202,6 @@ int main(void) {
 
     GLuint shader_program = createProgram();
 
-    bbVertexArray* array;
-    bbHandle array_handle;
-
-    bbAssert(!bbVertexArray_new(
-        &graphics_app,//Not sure if i need this yet
-        &graphics_app.vertex_arrays,
-        &array,
-        &array_handle,
-        6,
-        "VERTEX_ARRAY"));
-
-    bbVertex vertices[] = {
-        {0, 4096, 0},
-        {4096,    4096, 64},
-        {   0,    0, 0},
-        {   0,    0, 0},
-        {   4096,    4096, 64},
-        {   4096, 0, 0},
-    };
-
-    glNamedBufferSubData(
-        array->vbo,
-        0,
-        sizeof(vertices),
-        vertices);
-
     glBindFramebuffer(GL_FRAMEBUFFER, buffer2->shared_fbo);
 
     glViewport(0, 0, buffer2->width, buffer2->height);
