@@ -38,8 +38,19 @@ bbFlag bbPixelBuffer_new(
     GLenum internal_format,
     const char* key);
 
-bbFlag bbPixelBuffer_newWindow(bbGraphics_app* graphics_app, bbHandle* handle, U32 width, U32 height, char* key);
+bbFlag bbPixelBuffer_newWindow(
+    bbGraphics_app* graphics_app,
+    bbHandle* handle, U32 width, U32 height, char* key);
 
-bbFlag bbPixelBuffer_resize(bbGraphics_app* graphics_app, bbPixelBuffer* buffer, U32 width, U32 height);
+bbFlag bbPixelBuffer_resize(
+    bbGraphics_app* graphics_app,
+    bbPixelBuffer* buffer, U32 width, U32 height);
+
+bbFlag bbPixelBuffer_newFromFile(
+    bbPixelBuffers* pixel_buffers,
+    const char* file_name,
+    const char* key,
+    bbPixelBuffer** buffer,
+    bbHandle* handle);
 
 #endif //BB_PIXEL_BUFFERS_H

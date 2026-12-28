@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "engine/common/bbDiagnostics.h"
+#include "engine/dependencies/stb_image.h"
 #include "engine/graphics/bbGraphics_app.h"
 
 
@@ -253,6 +254,56 @@ bbFlag bbPixelBuffer_resize(bbGraphics_app* graphics_app, bbPixelBuffer* buffer,
     } else {
         bbNotImplemented();
     }
+
+    return bbSuccess;
+}
+
+
+bbFlag bbPixelBuffer_newFromFile(
+    bbPixelBuffers* pixel_buffers,
+    const char* file_name,
+    const char* key,
+    bbPixelBuffer** buffer,
+    bbHandle* handle) {
+
+    int width, height, channels;
+
+    stbi_uc* pixels = stbi_load(
+        file_name,
+        &width,
+        &height,
+        &channels,
+        STBI_rgb_alpha);
+
+    if (pixels == NULL) {
+        bbDebug("Image loading failed: %s\n", stbi_failure_reason());
+    }
+    bbPixelBuffer* pixel_buffer;
+    bbHandle pixel_buffer_handle;
+    bbPixelBuffer_new(
+        pixel_buffers,
+        &pixel_buffer,
+        &pixel_buffer_handle,
+        width, height,
+        GL_RGBA8,
+        key);
+
+    glTextureSubImage2D(
+        pixel_buffer->shared_texture,  // Texture handle
+        0,                       // Mipmap level
+        0,                       // X offset
+        0,                       // Y offset
+        width,                   // Image width
+        height,                  // Image height
+        GL_RGBA,                 // Source pixel format
+        GL_UNSIGNED_BYTE,        // Source component type
+        pixels                   // Pointer to image data
+    );
+
+    stbi_image_free(pixels);
+
+    if (buffer != NULL) {*buffer = pixel_buffer;}
+    if (handle != NULL) {*handle = pixel_buffer_handle;}
 
     return bbSuccess;
 }

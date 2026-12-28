@@ -207,7 +207,50 @@ int main(void) {
 
 
     bbPixelBuffer* grass_buffer;
-    bbPixelBuffer_new(&graphics_app.pixel_buffers, &grass_buffer, NULL,512,512,GL_RGBA8,"GRASS");
+
+
+    bbPixelBuffer_newFromFile(
+        &graphics_app.pixel_buffers,
+        "graphics/Grass.png",
+        "GRASS",
+        &grass_buffer,
+        NULL);
+
+    bbVertexArray_project_params params;
+    params.scale = 0.4;
+    params.camera_sub_square.i = 6144;
+    params.camera_sub_square.j = 6144;
+    params.camera_sub_square.k = 0;
+    params.delta_square_i = 0;
+    params.delta_square_j = 1;
+
+    bbVertexArray_projection_setParams(
+        &vertex_array_projection,
+        &params);
+
+    bbVertexArray_project(
+        &vertex_array_projection,
+        array2,
+        grass_buffer,
+        buffer2);
+
+
+    bbVertexArray_projection_setDeltaSquare(
+        &vertex_array_projection,
+        1,
+        1);
+
+    bbVertexArray_project(
+        &vertex_array_projection,
+        array2,
+        grass_buffer,
+        buffer2);
+
+
+    bbVertexArray_projection_setDeltaSquare(
+        &vertex_array_projection,
+        1,
+        0);
 
     bbVertexArray_project(
         &vertex_array_projection,

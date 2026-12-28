@@ -3,7 +3,7 @@
 
 
 
-static char vertex_source[] =
+static const char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
 "out vec2 texCoords;\n"
@@ -28,7 +28,7 @@ static char vertex_source[] =
 "depth = relative_position.y - relative_position.x;\n"
 "}\n";
 
-static char fragment_source[] =
+static const char fragment_source[] =
 "#version 460 core\n"
 "out vec4 fragColor;\n"
 "in vec2 texCoords;\n"
@@ -37,12 +37,20 @@ static char fragment_source[] =
 //"layout(location = 1) out float fragDepth;\n"
 "void main() {\n"
 "    fragColor = texture(ground_texture, texCoords);\n"
-"    float grey = 0.5 + depth / 8192.0;\n"
-"    fragColor = vec4( grey,  grey,  grey, 1.0);\n"
+//"    float grey = 0.5 + depth / 8192.0;\n"
+//"    fragColor = vec4( grey,  grey,  grey, 1.0);\n"
 //"    fragColor = vec4(fragColor.xyz * grey, 1.0);\n"
 //"    fragDepth = depth;\n"
 "}\n";
 
+
+static const char fragment_depth_source[] =
+    "#version 460 core\n"
+    "layout(location = 0) out float fragDepth;\n"
+    "in float depth;\n"
+    "void main() {\n"
+    "    fragDepth = depth;\n"
+    "}\n";
 
 static GLuint compileShader(GLenum type, const char *source) {
     GLuint shader = glCreateShader(type);
@@ -99,6 +107,63 @@ static GLuint createProgram(void) {
 }
 
 
+static GLuint depth_buffer_program;
+
+static GLuint createDepthProgram(void) {
+    GLuint vertex = compileShader(
+        GL_VERTEX_SHADER, vertex_source);
+
+    GLuint fragment = compileShader(
+        GL_FRAGMENT_SHADER, fragment_depth_source);
+
+    pixel_buffer_program = glCreateProgram();
+
+    glAttachShader(pixel_buffer_program, vertex);
+    glAttachShader(pixel_buffer_program, fragment);
+
+    glLinkProgram(pixel_buffer_program);
+
+    GLint success;
+    glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
+
+    if (!success) {
+        char log[4096];
+
+        glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
+
+        bbDebug( "Program linking failed:\n%s\n", log);
+        exit(EXIT_FAILURE);
+    }
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
+
+    return pixel_buffer_program;
+}
+
+bbFlag bbVertexArray_depth_init(
+bbVertexArray_projection *projection) {
+
+    GLuint shader_program = createDepthProgram();
+    projection->shader_program = shader_program;
+
+    projection->buffer_size_id =
+        glGetUniformLocation(shader_program, "buffer_size");
+    projection->viewport_scale_id =
+        glGetUniformLocation(shader_program, "scale");
+    projection->camera_sub_square_id =
+        glGetUniformLocation(shader_program, "camera_sub_square");
+    projection->delta_square_id =
+        glGetUniformLocation(shader_program, "delta_square");
+
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_SCISSOR_TEST);
+
+    return bbSuccess;
+
+}
+
 bbFlag bbVertexArray_projection_init(
     bbVertexArray_projection *projection) {
 
@@ -122,6 +187,42 @@ bbFlag bbVertexArray_projection_init(
 }
 
 
+bbFlag bbVertexArray_projection_setParams(
+    bbVertexArray_projection *projection,
+    bbVertexArray_project_params *params) {
+    projection->params = *params;
+
+
+    GLuint shader_program = projection->shader_program;
+
+
+    glProgramUniform1f(shader_program, projection->viewport_scale_id, params->scale);
+    glProgramUniform3f(shader_program, projection->camera_sub_square_id,
+        params->camera_sub_square.i, params->camera_sub_square.j, params->camera_sub_square.k);
+
+    glProgramUniform2i(shader_program, projection->delta_square_id,
+        params->delta_square_i,params->delta_square_j);
+
+    return bbSuccess;
+}
+
+
+bbFlag bbVertexArray_projection_setDeltaSquare(
+    bbVertexArray_projection *projection,
+    I32 delta_square_i,
+    I32 delta_square_j) {
+    projection->params.delta_square_i = delta_square_i;
+    projection->params.delta_square_j = delta_square_j;
+
+    GLuint shader_program = projection->shader_program;
+
+    glProgramUniform2i(shader_program, projection->delta_square_id,
+    delta_square_i,delta_square_j);
+
+    return bbSuccess;
+}
+
+
 bbFlag bbVertexArray_project(
     bbVertexArray_projection* projection,
     bbVertexArray* vertex_array,
@@ -134,9 +235,7 @@ bbFlag bbVertexArray_project(
 
     glProgramUniform2f(shader_program, projection->buffer_size_id, out_buffer->width , out_buffer->height);
     glViewport(0, 0, out_buffer->width, out_buffer->height);
-    glProgramUniform1f(shader_program, projection->viewport_scale_id, 0.5f);
-    glProgramUniform3f(shader_program, projection->camera_sub_square_id, 6144.0,6144.0,0);
-    glProgramUniform2i(shader_program, projection->delta_square_id, 1,1);
+
 
 
     glBindVertexArray(vertex_array->vao);
