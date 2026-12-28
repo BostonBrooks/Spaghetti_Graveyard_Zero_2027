@@ -105,6 +105,14 @@ bbFlag bbVertexArray_projection_init(
     GLuint shader_program = createProgram();
     projection->shader_program = shader_program;
 
+    projection->buffer_size_id =
+        glGetUniformLocation(shader_program, "buffer_size");
+    projection->viewport_scale_id =
+        glGetUniformLocation(shader_program, "scale");
+    projection->camera_sub_square_id =
+        glGetUniformLocation(shader_program, "camera_sub_square");
+    projection->delta_square_id =
+        glGetUniformLocation(shader_program, "delta_square");
 
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);
@@ -120,33 +128,15 @@ bbFlag bbVertexArray_project(
     bbPixelBuffer* in_buffer,
     bbPixelBuffer* out_buffer) {
 
-
-
     GLuint shader_program = projection->shader_program;
 
     glUseProgram(shader_program);
 
-    GLint buffer_size_id =
-    glGetUniformLocation(shader_program, "buffer_size");
-    glProgramUniform2f(shader_program, buffer_size_id, out_buffer->width , out_buffer->height);
-
+    glProgramUniform2f(shader_program, projection->buffer_size_id, out_buffer->width , out_buffer->height);
     glViewport(0, 0, out_buffer->width, out_buffer->height);
-
-    GLint viewport_scale_id =
-    glGetUniformLocation(shader_program, "scale");
-    glProgramUniform1f(shader_program, viewport_scale_id, 0.5f);
-
-
-
-    GLint camera_sub_square_id =
-    glGetUniformLocation(shader_program, "camera_sub_square");
-    glProgramUniform3f(shader_program, camera_sub_square_id, 6144.0,6144.0,0);
-
-
-
-    GLint delta_square_id =
-    glGetUniformLocation(shader_program, "delta_square");
-    glProgramUniform2i(shader_program, delta_square_id, 1,1);
+    glProgramUniform1f(shader_program, projection->viewport_scale_id, 0.5f);
+    glProgramUniform3f(shader_program, projection->camera_sub_square_id, 6144.0,6144.0,0);
+    glProgramUniform2i(shader_program, projection->delta_square_id, 1,1);
 
 
     glBindVertexArray(vertex_array->vao);

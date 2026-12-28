@@ -6,7 +6,10 @@
 
 typedef struct {
     GLuint shader_program;
-
+    GLint buffer_size_id;
+    GLint viewport_scale_id;
+    GLint camera_sub_square_id;
+    GLint delta_square_id;
 } bbVertexArray_projection;
 
 bbFlag bbVertexArray_projection_init(
