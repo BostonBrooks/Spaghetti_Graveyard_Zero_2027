@@ -130,6 +130,7 @@ add_library(bbGraphics STATIC
         engine/graphics/vertex_arrays/bbVertexArray.c
         engine/graphics/vertex_arrays/bbVertexArray_project.c
         engine/graphics/compositor/R32F_to_RGBA8.c
+        engine/graphics/compositor/HeightMap_to_Hillshading.c
 )
 
 # Allow includes relative to the repository root
@@ -289,6 +290,25 @@ target_link_libraries(Test_PixelBuffers PRIVATE
         OpenGL::GL
 )
 set_target_properties(Test_PixelBuffers PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+###################################################
+
+
+add_executable(Test_Hillshading
+        games/new_tests/maps/graphics_thread_tests/Test_Hillshading.c
+        engine/geometry/bbHeightMap.c
+)
+target_link_libraries(Test_Hillshading PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_Hillshading PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )

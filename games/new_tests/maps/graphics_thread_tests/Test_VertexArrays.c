@@ -24,6 +24,7 @@
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
+#include "engine/graphics/compositor/HeightMap_to_Hillshading.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 /*
@@ -178,7 +179,7 @@ int main(void) {
 
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
+    //bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
@@ -277,10 +278,36 @@ int main(void) {
         grass_buffer,
         float_buffer);
 
+/*
+    bbCompositor_HeightMap_to_Hillshading hillshading_compositor;
+    bbCompositor_HeightMap_to_Hillshading_init(
+        &hillshading_compositor,
+        POINTS_PER_PIXEL,
+        PIXELS_PER_TILE,
+        TILES_PER_SQUARE,
+        HEIGHT_MAP_PADDING
+        );
+
+    bbPixelBuffer* heightmap_buffer;
+    bbPixelBuffer_newFromFile(
+    &graphics_app.pixel_buffers,
+    "graphics/Test_HeightMap.png",
+    "ANON",
+    &heightmap_buffer,
+    NULL);
+
+    bbCompose_HeightMap_to_Hillshading(
+        &hillshading_compositor,
+        heightmap_buffer,
+        float_buffer,
+        1,1);
+*/
     bbCompositor_R32F_to_RGBA8 compositor;
 
     bbCompositor_R32F_to_RGBA8_init(
-    &compositor,-8192.f, 8192.f);
+    &compositor,-8000.f, 8000.f);
+
+
 
     bbCompose_R32F_to_RGBA8(
     &compositor,
