@@ -119,3 +119,54 @@ I32 bbHeightMap_getElevation(const bbHeightMap* height_map, bbMapCoords coords) 
     }
 }
 
+void bbHeightMap_getTileVertices(
+    const bbHeightMap* height_map,
+    bbTileCoords tile,
+    bbTileVertices vertices) {
+
+    bbSubSquareCoords vertex_top, vertex_bottom, vertex_left, vertex_right;
+    bbTileCoords tile_top, tile_bottom, tile_left, tile_right;
+
+    I16 sub_square_i = bbArith_mod(tile.i, TILES_PER_SQUARE) * POINTS_PER_TILE;
+    I16 sub_square_j = bbArith_mod(tile.j, TILES_PER_SQUARE) * POINTS_PER_TILE;
+
+
+    tile_top = tile;
+    tile_top.j += 1;
+    vertex_top.i =sub_square_i;
+    vertex_top.j =sub_square_j + POINTS_PER_TILE;
+
+    vertex_top.k =
+        bbHeightMap_getTileElevation(height_map, tile_top);
+
+    tile_bottom = tile;
+    tile_bottom.i += 1;
+    vertex_bottom.i = sub_square_i + POINTS_PER_TILE;
+    vertex_bottom.j = sub_square_j;
+
+    vertex_bottom.k =
+        bbHeightMap_getTileElevation(height_map, tile_bottom);
+
+    tile_left = tile;
+    vertex_left.i = sub_square_i;
+    vertex_left.j = sub_square_j;
+    vertex_left.k =
+        bbHeightMap_getTileElevation(height_map, tile_left);
+
+    tile_right = tile;
+    tile_right.i += 1;
+    tile_right.j += 1;
+    vertex_right.i = sub_square_i + POINTS_PER_TILE;
+    vertex_right.j = sub_square_j + POINTS_PER_TILE;
+    vertex_right.k =
+        bbHeightMap_getTileElevation(height_map, tile_right);
+
+    vertices[0] = vertex_top;
+    vertices[1] = vertex_right;
+    vertices[2] = vertex_left;
+    vertices[3] = vertex_left;
+    vertices[4] = vertex_right;
+    vertices[5] = vertex_bottom;
+
+
+}
