@@ -129,6 +129,7 @@ add_library(bbGraphics STATIC
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
         engine/graphics/vertex_arrays/bbVertexArray_project.c
+        engine/graphics/compositor/R32F_to_RGBA8.c
 )
 
 # Allow includes relative to the repository root

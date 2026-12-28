@@ -1,6 +1,8 @@
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbProfiling.h"
+#include "engine/graphics/compositor/R32F_to_RGBA8.h"
+
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
 #include "engine/common/bbDiagnostics.h"
@@ -24,7 +26,7 @@
 #include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
-
+/*
 char vertex_source[] =
 "#version 460 core\n"
 "layout(location = 0) in vec3 position;\n"
@@ -64,8 +66,8 @@ char fragment_source[] =
 //"    fragColor = vec4(fragColor.xyz * grey, 1.0);\n"
 //"    fragDepth = depth;\n"
 "}\n";
-
-
+*/
+/*
 GLuint compileShader(GLenum type, const char *source) {
     GLuint shader = glCreateShader(type);
 
@@ -119,7 +121,7 @@ static GLuint createProgram(void) {
 
     return pixel_buffer_program;
 }
-
+*/
 
 int main(void) {
 
@@ -175,15 +177,23 @@ int main(void) {
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
 
-    //bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    //bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
 
     bbVertexArray_projection vertex_array_projection;
-    bbVertexArray_projection_init(&vertex_array_projection);
+    bbVertexArray_depth_init(&vertex_array_projection);
 
+    bbPixelBuffer* buffer1;
+    bbHandle buffer1_handle;
+
+    bbDictionary_lookup(graphics_app.pixel_buffers.dict,
+        "BUFFER1", &buffer1_handle,NULL);
+
+    bbSegmentedPool_lookup(graphics_app.pixel_buffers.pool,
+        buffer1_handle,(void**)&buffer1);
 
     bbPixelBuffer* buffer2;
     bbHandle buffer2_handle;
@@ -216,6 +226,15 @@ int main(void) {
         &grass_buffer,
         NULL);
 
+    bbPixelBuffer *float_buffer;
+    bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &float_buffer,NULL,720,480,GL_R32F,"GL_R32F" );
+
+    // TODO: bbPixelBuffer_clear()
+    // Support RGBA8 and R32F pixel buffers.
+    // Clear terrain depth to FLT_MAX.
+
+
     bbVertexArray_project_params params;
     params.scale = 0.4;
     params.camera_sub_square.i = 6144;
@@ -232,7 +251,7 @@ int main(void) {
         &vertex_array_projection,
         array2,
         grass_buffer,
-        buffer2);
+        float_buffer);
 
 
     bbVertexArray_projection_setDeltaSquare(
@@ -244,7 +263,7 @@ int main(void) {
         &vertex_array_projection,
         array2,
         grass_buffer,
-        buffer2);
+        float_buffer);
 
 
     bbVertexArray_projection_setDeltaSquare(
@@ -256,7 +275,17 @@ int main(void) {
         &vertex_array_projection,
         array2,
         grass_buffer,
-        buffer2);
+        float_buffer);
+
+    bbCompositor_R32F_to_RGBA8 compositor;
+
+    bbCompositor_R32F_to_RGBA8_init(
+    &compositor,-8192.f, 8192.f);
+
+    bbCompose_R32F_to_RGBA8(
+    &compositor,
+    float_buffer,
+    buffer2);
 
     bbProfiling_stopClock(load_time);
 
