@@ -128,6 +128,7 @@ add_library(bbGraphics STATIC
         engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
+        engine/graphics/vertex_arrays/bbVertexArray_project.c
 )
 
 # Allow includes relative to the repository root

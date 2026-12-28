@@ -23,6 +23,7 @@
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
+#include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 
 char vertex_source[] =
 "#version 460 core\n"
@@ -180,6 +181,10 @@ int main(void) {
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
 
+    bbVertexArray_projection vertex_array_projection;
+    bbVertexArray_projection_init(&vertex_array_projection);
+
+
     bbPixelBuffer* buffer2;
     bbHandle buffer2_handle;
 
@@ -200,76 +205,15 @@ int main(void) {
     bbVertexArray* array2;
     bbVertexArray_newFromHeightMap(&graphics_app, &height_map,square_coords,&array2, &array_handle2);
 
-    GLuint shader_program = createProgram();
 
-    glBindFramebuffer(GL_FRAMEBUFFER, buffer2->shared_fbo);
+    bbPixelBuffer* grass_buffer;
+    bbPixelBuffer_new(&graphics_app.pixel_buffers, &grass_buffer, NULL,512,512,GL_RGBA8,"GRASS");
 
-    glViewport(0, 0, buffer2->width, buffer2->height);
-
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_SCISSOR_TEST);
-
-    const GLfloat green[] = {0, 1, 0, 1};
-    glClearNamedFramebufferfv(
-        buffer2->shared_fbo, GL_COLOR, 0, green);
-
-    glUseProgram(shader_program);
-    glBindVertexArray(array2->vao);
-
-    GLint buffer_size_id =
-    glGetUniformLocation(shader_program, "buffer_size");
-    glProgramUniform2f(shader_program, buffer_size_id, 720.0f, 480.0f);
-
-
-    GLint viewport_scale_id =
-    glGetUniformLocation(shader_program, "scale");
-    glProgramUniform1f(shader_program, viewport_scale_id, 0.5f);
-
-
-
-    GLint camera_sub_square_id =
-    glGetUniformLocation(shader_program, "camera_sub_square");
-    glProgramUniform3f(shader_program, camera_sub_square_id, 6144.0,6144.0,0);
-
-
-
-    GLint delta_square_id =
-    glGetUniformLocation(shader_program, "delta_square");
-    glProgramUniform2i(shader_program, delta_square_id, 1,1);
-
-    sfImage* image = sfImage_createFromFile("graphics/Grass.png");
-
-    bbAssert(image != NULL);
-    sfVector2u size = sfImage_getSize(image);
-
-    GLuint texture;
-
-    glCreateTextures(GL_TEXTURE_2D, 1, &texture);
-
-    glTextureStorage2D(
-        texture, 1, GL_RGBA8, size.x, size.y
-    );
-
-    glTextureSubImage2D(
-        texture, 0,
-        0, 0, size.x, size.y,
-        GL_RGBA, GL_UNSIGNED_BYTE,
-        sfImage_getPixelsPtr(image)
-    );
-
-    glTextureParameteri(texture, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTextureParameteri(texture, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-    glTextureParameteri(texture, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTextureParameteri(texture, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    sfImage_destroy(image);
-
-
-    glBindTextureUnit(0, texture);
-
-    glDrawArrays(GL_TRIANGLES, 0, array2->vertex_count);
+    bbVertexArray_project(
+        &vertex_array_projection,
+        array2,
+        grass_buffer,
+        buffer2);
 
     bbProfiling_stopClock(load_time);
 
