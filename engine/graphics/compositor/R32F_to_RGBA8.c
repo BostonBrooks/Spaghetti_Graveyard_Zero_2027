@@ -63,10 +63,9 @@ static GLuint pixel_buffer_program;
 
 static GLuint createProgram(void) {
 
-bbDebug();
     GLuint vertex = compileShader(
         GL_VERTEX_SHADER, renderer_vertexSource);
-bbDebug();
+
     GLuint fragment = compileShader(
         GL_FRAGMENT_SHADER, renderer_fragmentSource);
 
