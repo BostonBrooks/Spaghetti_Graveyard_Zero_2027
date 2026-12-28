@@ -236,6 +236,7 @@ int main(void) {
     // Clear terrain depth to FLT_MAX.
 
 
+
     bbCompositor_HeightMap_to_Hillshading hillshading_compositor;
     bbCompositor_HeightMap_to_Hillshading_init(
         &hillshading_compositor,
