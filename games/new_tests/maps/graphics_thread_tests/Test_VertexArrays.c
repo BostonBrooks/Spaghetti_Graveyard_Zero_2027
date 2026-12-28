@@ -21,6 +21,7 @@
 
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
+#include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
 char vertex_source[] =
@@ -58,7 +59,8 @@ char fragment_source[] =
 "void main() {\n"
 "    fragColor = texture(ground_texture, texCoords);\n"
 "    float grey = 0.5 + depth / 8192.0;\n"
-"    fragColor = vec4(fragColor.xyz * grey, 1.0);\n"
+"    fragColor = vec4( grey,  grey,  grey, 1.0);\n"
+//"    fragColor = vec4(fragColor.xyz * grey, 1.0);\n"
 //"    fragDepth = depth;\n"
 "}\n";
 
@@ -172,8 +174,8 @@ int main(void) {
     bbLua_dostring(lua_app.L, "resize_widgets2(0, 720, 480)");
 
 
-    bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
+    //bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
+    //bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 720, 480, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
@@ -189,6 +191,14 @@ int main(void) {
 
     printf("Widget successfully spawned\n");
 
+    bbHeightMap height_map;
+    bbHeightMap_init(&height_map, 6, 6, "graphics/HeightMap.png");
+    bbSquareCoords square_coords;
+    square_coords.i = 0;
+    square_coords.j = 0;
+    bbHandle array_handle2;
+    bbVertexArray* array2;
+    bbVertexArray_newFromHeightMap(&graphics_app, &height_map,square_coords,&array2, &array_handle2);
 
     GLuint shader_program = createProgram();
 
@@ -231,7 +241,7 @@ int main(void) {
         buffer2->shared_fbo, GL_COLOR, 0, green);
 
     glUseProgram(shader_program);
-    glBindVertexArray(array->vao);
+    glBindVertexArray(array2->vao);
 
     GLint buffer_size_id =
     glGetUniformLocation(shader_program, "buffer_size");
@@ -240,7 +250,7 @@ int main(void) {
 
     GLint viewport_scale_id =
     glGetUniformLocation(shader_program, "scale");
-    glProgramUniform1f(shader_program, viewport_scale_id, 1.0f);
+    glProgramUniform1f(shader_program, viewport_scale_id, 0.5f);
 
 
 
@@ -285,7 +295,7 @@ int main(void) {
 
     glBindTextureUnit(0, texture);
 
-    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glDrawArrays(GL_TRIANGLES, 0, array2->vertex_count);
 
     bbProfiling_stopClock(load_time);
 
@@ -298,7 +308,7 @@ int main(void) {
             bbGUI_handleEvent(&gui_app, &event);
         }
 
-        bbProfiling_accumulateCounter(sprites_drawn, 10000);
+        //bbProfiling_accumulateCounter(sprites_drawn, 10000);
         bbProfiling_startClock(draw_time);
         bbGUI_Windows_draw(&gui_app);
         bbProfiling_stopClock(draw_time);

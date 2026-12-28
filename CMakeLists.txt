@@ -240,6 +240,7 @@ target_link_libraries(Test_GUI PRIVATE
 
 add_executable(Test_VertexArrays
         games/new_tests/maps/graphics_thread_tests/Test_VertexArrays.c
+        engine/geometry/bbHeightMap.c
 )
 target_link_libraries(Test_VertexArrays PRIVATE
         bbLua

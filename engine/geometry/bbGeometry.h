@@ -8,7 +8,7 @@
 #define PIXELS_PER_SQUARE     (PIXELS_PER_TILE * TILES_PER_SQUARE)
 #define POINTS_PER_SQUARE     (POINTS_PER_PIXEL * PIXELS_PER_TILE * TILES_PER_SQUARE)
 
-
+#include "engine/common/bbArithmetic.h"
 #include "engine/common/bbIntTypes.h"
 
 typedef struct bbSquareCoords {

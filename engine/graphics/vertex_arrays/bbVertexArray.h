@@ -5,6 +5,7 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
+#include "engine/geometry/bbHeightMap.h"
 #include "engine/storage/dictionary/bbDictionary.h"
 #include "engine/storage/segmented/bbSegmentedPool.h"
 
@@ -41,5 +42,12 @@ bbFlag bbVertexArray_new(
     bbHandle* handle,
     U32 buffer_capacity,
     const char* key);
+
+bbFlag bbVertexArray_newFromHeightMap(
+    bbGraphics_app* graphics_app,
+    const bbHeightMap* height_map,
+    bbSquareCoords square,
+    bbVertexArray** array,
+    bbHandle* handle);
 
 #endif //BB_VERTEX_ARRAY_H

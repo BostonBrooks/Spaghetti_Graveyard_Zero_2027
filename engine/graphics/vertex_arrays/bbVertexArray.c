@@ -89,3 +89,70 @@ bbFlag bbVertexArray_new(
 
     return bbSuccess;
 }
+
+bbFlag bbVertexArray_newFromHeightMap(
+    bbGraphics_app* graphics_app,
+    const bbHeightMap* height_map,
+    bbSquareCoords square,
+    bbVertexArray** array,
+    bbHandle* handle) {
+
+    bbAssert(graphics_app != NULL && height_map != NULL && handle != NULL && array != NULL);
+
+    U32 buffer_capacity = TILES_PER_SQUARE * TILES_PER_SQUARE * 6;
+    bbVertex vertices[buffer_capacity];
+
+    bbVertexArray* new_array;
+    bbHandle array_handle;
+
+    bbFlag flag = bbVertexArray_new(graphics_app,
+        &graphics_app->vertex_arrays,
+        &new_array,&array_handle,
+        buffer_capacity,
+        "ANON");
+
+    bbAssert(flag == bbSuccess);
+
+    U32 index = 0;
+
+    //j is descending because we are going from further to nearer
+    for (I32 j = TILES_PER_SQUARE - 1; j >= 0 ; j--) {
+        for (I32 i = 0; i < TILES_PER_SQUARE; i++) {
+            bbTileVertices tile_vertices;
+            bbTileCoords tile_coords;
+            tile_coords.i = (I32)square.i * TILES_PER_SQUARE + i;
+            tile_coords.j = (I32)square.j * TILES_PER_SQUARE + j;
+
+            bbHeightMap_getTileVertices(
+                height_map,
+                tile_coords,
+                tile_vertices);
+
+
+            for (U32 k = 0; k < 6; k++) {
+                vertices[index].i = tile_vertices[k].i;
+                vertices[index].j = tile_vertices[k].j;
+                vertices[index].k = tile_vertices[k].k;
+
+                index++;
+            }
+
+        }
+    }
+
+    new_array->vertex_count = index;
+
+    bbAssert(index == buffer_capacity);
+
+    glNamedBufferSubData(
+    new_array->vbo,
+    0,
+    sizeof(vertices),
+    vertices);
+
+    *handle = array_handle;
+    *array = new_array;
+
+
+    return bbSuccess;
+}

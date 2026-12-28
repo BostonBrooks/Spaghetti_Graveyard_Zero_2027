@@ -28,6 +28,10 @@ bbFlag bbHeightMap_init(
         &channels,
         STBI_grey);
 
+    if (samples == NULL) {
+        bbDebug("Image loading failed: %s\n", stbi_failure_reason());
+    }
+
     for (I32 i = 0; i < height_map_i; i++)
     {
         for (I32 j = 0; j < height_map_j; j++)
@@ -39,7 +43,7 @@ bbFlag bbHeightMap_init(
             {
 
                 elevations[i*height_map_j + j]
-                = samples[ i * width + j];
+                = samples[ i * width + j] / 16;
             }
         }
     }

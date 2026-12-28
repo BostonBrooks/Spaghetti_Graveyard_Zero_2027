@@ -8,11 +8,8 @@
 #define BB_ARITHMETIC_H
 
 
-
-#include "engine/logic/bbIntTypes.h"
-
-
-#include "engine/logic/bbTerminal.h"
+#include "engine/common/bbIntTypes.h"
+#include "engine/common/bbDiagnostics.h"
 
 static U32 bbArith_sqrt(U32 n)
 {
@@ -157,7 +154,7 @@ static inline I64 bbArith64_div(I64 x, I64 y)
 }
 
 ///Approved by the checking programmer
-static inline I64 bbArith_mod(I64 x, I64 y)
+static inline I64 bbArith64_mod(I64 x, I64 y)
 {
     bbAssert(y > 0);
     I64 r = x % y;

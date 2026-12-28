@@ -1,4 +1,4 @@
-#n BB_HEIGHT_MAP_H
+#ifndef BB_HEIGHT_MAP_H
 #define BB_HEIGHT_MAP_H
 
 #define HEIGHT_MAP_PADDING    16
