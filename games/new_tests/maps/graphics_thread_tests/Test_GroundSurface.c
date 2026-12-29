@@ -21,6 +21,8 @@
 #include "engine/lua/bbLua_GUI.h"
 
 #define BB_CALLBACK_IMPLEMENTATION
+#include <float.h>
+
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
 #include "../../../../engine/graphics/render_pass/HeightMap_interpolate.h"
@@ -111,6 +113,8 @@ int main(void) {
     bbSegmentedPool_lookup(graphics_app.pixel_buffers.pool,
         buffer2_handle,(void**)&buffer2);
 
+
+
     printf("Widget successfully spawned\n");
 
 
@@ -135,18 +139,20 @@ int main(void) {
 
     bbPixelBuffer* depth;
     bbHandle depth_handle;
-    bbPixelBuffer_new(&graphics_app.pixel_buffers,
-        &depth,&depth_handle,480,720,GL_R32F,"ANON");
+    bbAssert(!bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &depth,&depth_handle,720,480,GL_R32F,"ANON"));
+
+    bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
 
     bbAssert(!bbGroundSurface_draw(
         &ground_surfaces,
         ground_surface,
         (bbSquareCoords){0,0},
-        buffer2_handle,
+        buffer1_handle,
         depth_handle));
 
     bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
-        depth,buffer1);
+        depth,buffer2);
 
 
     bbProfiling_stopClock(load_time);

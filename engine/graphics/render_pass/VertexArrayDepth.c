@@ -29,9 +29,6 @@ bbFlag bbPass_projectVertexArrayDepth_init(
     projection->delta_square_id =
         glGetUniformLocation(shader_program, "delta_square");
 
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_CULL_FACE);
-    glDisable(GL_SCISSOR_TEST);
 
     return bbSuccess;
 }

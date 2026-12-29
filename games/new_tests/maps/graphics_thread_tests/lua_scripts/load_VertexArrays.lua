@@ -23,7 +23,7 @@ end
     gui.newEmpty('CHILD')
     gui.setParent('CHILD', 'ROOT')
     --gui.addPrintName('CHILD')
-    gui.setRect('CHILD', 0, 0, 1125, 768)
+    gui.setRect('CHILD', 0, 0, 2250, 1536)
     --gui.addSprite('CHILD','default','CHERRY_SPRITE')
 
 

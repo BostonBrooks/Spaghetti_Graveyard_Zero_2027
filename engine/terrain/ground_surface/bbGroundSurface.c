@@ -174,9 +174,9 @@ bbFlag bbGroundSurface_draw(
         colour);
 
     bbPass_projectVertexArrayDepth_setDeltaSquare(
-    render_pass,
-    delta_square.i,
-    delta_square.j);
+        render_pass,
+        delta_square.i,
+        delta_square.j);
 
     bbPass_projectVertexArrayDepth(
         &graphics_app->render_pass,
