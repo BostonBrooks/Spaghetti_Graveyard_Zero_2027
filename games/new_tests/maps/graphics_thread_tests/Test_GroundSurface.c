@@ -34,6 +34,7 @@
 int main(void) {
 
 
+
     bbProfiling_newClock(load_time);
     bbProfiling_newClock(draw_time);
     bbProfiling_newClock(batch_time);
@@ -179,7 +180,51 @@ int main(void) {
         bbGraphicsEvent event;
         while (bbGraphics_pollEvent(&graphics_app, &event) == bbSuccess)
         {
-            bbGUI_handleEvent(&gui_app, &event);
+
+            if (event.event.type == sfEvtKeyPressed) {
+                if (event.event.key.code == sfKeyLeft) {
+                    bbMapCoords movement = {0};
+                    movement.sub_square.i = -64;
+                    movement.sub_square.j = -64;
+                    camera = bbMapCoords_add(camera,movement);
+
+                } else if (event.event.key.code == sfKeyRight) {
+                    bbMapCoords movement = {0};
+                    movement.sub_square.i = 64;
+                    movement.sub_square.j = 64;
+                    camera = bbMapCoords_add(camera,movement);
+
+                } else if (event.event.key.code == sfKeyUp) {
+                    bbMapCoords movement = {0};
+                    movement.sub_square.i = -64;
+                    movement.sub_square.j = 64;
+                    camera = bbMapCoords_add(camera,movement);
+
+                } else if (event.event.key.code == sfKeyDown) {
+                    bbMapCoords movement = {0};
+                    movement.sub_square.i = 64;
+                    movement.sub_square.j = -64;
+                    camera = bbMapCoords_add(camera,movement);
+
+                }
+
+
+                bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
+                bbPixelBuffer_clear(buffer1,1.0, 1.0, 0.f, 1.f);
+
+                bbGroundSurfaces_draw(
+                    &ground_surfaces,
+                    camera,
+                    1.0,
+                    buffer1_handle,
+                    depth_handle);
+
+                bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
+                        depth,buffer2);
+
+            } else {
+                bbGUI_handleEvent(&gui_app, &event);
+            }
         }
 
         //bbProfiling_accumulateCounter(sprites_drawn, 10000);

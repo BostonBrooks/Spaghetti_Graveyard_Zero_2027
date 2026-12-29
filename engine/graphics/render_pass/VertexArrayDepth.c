@@ -97,6 +97,14 @@ bbFlag bbPass_projectVertexArrayDepth(
 
     glBindVertexArray(vertex_array->vao);
     glBindFramebuffer(GL_FRAMEBUFFER, out_buffer->shared_fbo);
+
+    glDisable(GL_BLEND);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_CULL_FACE);
+
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+
     glDrawArrays(GL_TRIANGLES, 0, vertex_array->vertex_count);
 
     return bbSuccess;

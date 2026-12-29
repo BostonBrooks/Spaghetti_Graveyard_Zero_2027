@@ -45,5 +45,27 @@ static bbTileCoords bbMapCoords_getTileCoords(bbMapCoords coords) {
     return tile;
 }
 
+static bbMapCoords bbMapCoords_add(bbMapCoords a, bbMapCoords b) {
+
+    bbMapCoords c;
+
+    c.square.i = a.square.i + b.square.i;
+    c.square.j = a.square.j + b.square.j;
+
+    I32 new_i = (I32)a.sub_square.i + (I32)b.sub_square.i;
+    I32 new_j = (I32)a.sub_square.j + (I32)b.sub_square.j;
+
+    //divsion and modulus
+    c.square.i += bbArith_div(new_i, POINTS_PER_SQUARE);
+    c.square.j += bbArith_div(new_j, POINTS_PER_SQUARE);
+
+    c.sub_square.i = bbArith_mod(new_i, POINTS_PER_SQUARE);
+    c.sub_square.j = bbArith_mod(new_j, POINTS_PER_SQUARE);
+
+    c.sub_square.k = a.sub_square.k + b.sub_square.k;
+
+
+    return c;
+}
 
 #endif

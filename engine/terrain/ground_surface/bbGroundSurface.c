@@ -231,6 +231,23 @@ bbFlag bbGroundSurfaces_draw(
     bbSubSquareCoords sub_square = camera.sub_square;
     bbSquareCoords square_coords = camera.square;
 
+    bbPass_projectVertexArrayDepth_params depth_params;
+    depth_params.camera_sub_square = camera.sub_square;
+    depth_params.scale = scale;
+    depth_params.delta_square_i = 0;
+    depth_params.delta_square_j = 0;
+
+    bbPass_projectVertexArrayDepth_setParams(&surfaces->graphics_app->render_pass,
+        &depth_params);
+
+    bbPass_projectVertexArray_params project_params;
+    project_params.camera_sub_square = camera.sub_square;
+    project_params.scale = scale;
+    project_params.delta_square_i = 0;
+    project_params.delta_square_j = 0;
+
+    bbPass_projectVertexArray_setParams(&surfaces->graphics_app->render_pass,
+        &project_params);
     //render_pass set coordinates
 
     for (I32 j = 2; j > -1; j--) {
