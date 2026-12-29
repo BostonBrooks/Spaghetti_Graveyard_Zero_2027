@@ -13,6 +13,8 @@
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "vertex_arrays/bbVertexArray.h"
 
+#include "engine/graphics/render_pass/bbRenderPass.h"
+
 typedef struct bbGUI_app bbGUI_app;
 
 typedef struct bbLua_app bbLua_app;
@@ -51,6 +53,8 @@ typedef struct bbGraphics_app{
     bbPixelBuffers pixel_buffers;
 
     bbVertexArrays vertex_arrays;
+
+    bbRenderPass render_pass;
 
 } bbGraphics_app ;
 

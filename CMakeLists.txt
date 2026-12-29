@@ -128,13 +128,15 @@ add_library(bbGraphics STATIC
         engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
-        engine/graphics/vertex_arrays/bbVertexArray_project.c
         engine/graphics/compositor/R32F_to_RGBA8.c
         engine/graphics/compositor/R32F_multiply_RGBA8.c
         engine/graphics/compositor/HeightMap_interpolate.c
         engine/graphics/compositor/HeightMap_shade.c
         engine/graphics/pixel_buffers/bbPixelBuffer_clear.c
         engine/graphics/render_pass/bbShader.c
+        engine/graphics/render_pass/bbRenderPass.c
+        engine/graphics/render_pass/ProjectVertexArray.c
+        engine/graphics/render_pass/VertexArrayDepth.c
 
 )
 

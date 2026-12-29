@@ -2,7 +2,7 @@
 #include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbProfiling.h"
 #include "engine/graphics/compositor/R32F_to_RGBA8.h"
-
+#include "engine/graphics/render_pass/bbRenderPass.h"
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
 #include "engine/common/bbDiagnostics.h"
@@ -68,6 +68,9 @@ int main(void) {
     bbAssert(!bbLua_app_init(&lua_app, &graphics_app,&gui_app));
     bbAssert(!bbLuaGraphics_register(&lua_app));
     bbAssert(!bbLuaGUI_register(&lua_app));
+
+
+
 
     printf("Lua initialised successfully\n");
 
@@ -181,10 +184,8 @@ int main(void) {
         grass_buffer,
          output_buffer);
 
-    bbVertexArray_projection vertex_array_projection;
-    bbVertexArray_projection_init(&vertex_array_projection);
 
-    bbVertexArray_project_params params;
+    bbPass_projectVertexArray_params params;
     params.scale = 0.4;
     params.camera_sub_square.i = 2048;
     params.camera_sub_square.j = 2048;
@@ -192,14 +193,14 @@ int main(void) {
     params.delta_square_i = 0;
     params.delta_square_j = 0;
 
-    bbVertexArray_projection_setParams(
-        &vertex_array_projection,
+    bbPass_projectVertexArray_setParams(
+        &graphics_app.render_pass,
         &params);
 
 
 
-    bbVertexArray_project(
-        &vertex_array_projection,
+    bbPass_projectVertexArray(
+        &graphics_app.render_pass,
         array2,
         output_buffer,
         buffer2);

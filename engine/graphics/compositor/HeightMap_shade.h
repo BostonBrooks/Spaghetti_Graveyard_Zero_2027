@@ -21,7 +21,6 @@ typedef struct {
     GLuint buffer_size_location;
 
     GLuint vao;
-    GLuint vbo;
 
 } bbCompositor_HeightMap_shade;
 

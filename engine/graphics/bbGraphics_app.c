@@ -29,6 +29,8 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     bbAssert(!bbPixelBuffers_init(&graphics_app->pixel_buffers));
 
     bbAssert(!bbVertexArrays_init(&graphics_app->vertex_arrays));
+
+    bbAssert(!bbRenderPass_init(&graphics_app->render_pass));
     return bbSuccess;
 }
 
