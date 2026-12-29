@@ -184,8 +184,6 @@ int main(void) {
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 512, 512, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
 
-    bbVertexArray_projection vertex_array_projection;
-    bbVertexArray_depth_init(&vertex_array_projection);
 
     bbPixelBuffer* buffer1;
     bbHandle buffer1_handle;
@@ -227,13 +225,13 @@ int main(void) {
         &grass_buffer,
         NULL);
 
-    bbPixelBuffer *float_buffer;
+    bbPixelBuffer *depth_buffer;
     bbPixelBuffer_new(&graphics_app.pixel_buffers,
-        &float_buffer,NULL,512,512,GL_R32F,"GL_R32F" );
+        &depth_buffer,NULL,512,512,GL_R32F,"GL_R32F" );
 
-    // TODO: bbPixelBuffer_clear()
-    // Support RGBA8 and R32F pixel buffers.
-    // Clear terrain depth to FLT_MAX.
+    bbPixelBuffer *hillshading_buffer;
+    bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &hillshading_buffer,NULL,512,512,GL_R32F,"HILLSHADING" );
 
 
 
@@ -249,7 +247,7 @@ int main(void) {
     bbPixelBuffer* heightmap_buffer;
     bbPixelBuffer_newFromFile(
     &graphics_app.pixel_buffers,
-    "graphics/Test_HeightMap.png",
+    "graphics/HeightMap.png",
     "ANON",
     &heightmap_buffer,
     NULL);
@@ -257,8 +255,8 @@ int main(void) {
     bbCompose_HeightMap_to_Hillshading(
         &hillshading_compositor,
         heightmap_buffer,
-        float_buffer,
-        1,1);
+        hillshading_buffer,
+        0,0);
 
     bbCompositor_R32F_to_RGBA8 compositor;
 
@@ -269,8 +267,31 @@ int main(void) {
 
     bbCompose_R32F_to_RGBA8(
     &compositor,
-    float_buffer,
-    buffer2);
+    hillshading_buffer,
+    grass_buffer);
+
+    bbVertexArray_projection vertex_array_projection;
+    bbVertexArray_projection_init(&vertex_array_projection);
+
+    bbVertexArray_project_params params;
+    params.scale = 0.4;
+    params.camera_sub_square.i = 2048;
+    params.camera_sub_square.j = 2048;
+    params.camera_sub_square.k = 0;
+    params.delta_square_i = 0;
+    params.delta_square_j = 0;
+
+    bbVertexArray_projection_setParams(
+        &vertex_array_projection,
+        &params);
+
+
+
+    bbVertexArray_project(
+        &vertex_array_projection,
+        array2,
+        grass_buffer,
+        buffer2);
 
     bbProfiling_stopClock(load_time);
 

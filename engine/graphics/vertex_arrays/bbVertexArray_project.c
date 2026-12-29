@@ -24,7 +24,10 @@ static const char vertex_source[] =
 "vec2 ndc = 2.0 * pixels / buffer_size;\n"
 "ndc.y = -ndc.y;\n"
 "gl_Position = vec4(ndc, 0.0, 1.0);\n"
-"texCoords = position.xy / POINTS_PER_SQUARE;"
+//Textures were being rotated 90 degrees before being printed
+//"texCoords = position.xy / POINTS_PER_SQUARE;\n"
+"texCoords = position.yx / POINTS_PER_SQUARE;\n"
+"texCoords.y = 1.0 - texCoords.y;\n"
 "depth = relative_position.y - relative_position.x;\n"
 "}\n";
 

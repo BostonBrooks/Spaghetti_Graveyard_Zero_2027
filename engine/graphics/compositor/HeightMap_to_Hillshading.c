@@ -76,8 +76,10 @@ static const char *heightShader =
 	"\n"
 	"void main()\n"
 	"{\n"
-    "vec2 uv = gl_FragCoord.xy / vec2(buffer_size);\n"
-    "uv.y = 1.0 - uv.y;\n"
+    //"vec2 uv = gl_FragCoord.yx / vec2(buffer_size.yx);\n"
+
+"vec2 uv = gl_FragCoord.xy / vec2(buffer_size.xy);\n"
+"uv.y = 1.0 - uv.y;\n"
     "int square_size = pixels_per_tile * tiles_per_square;\n"
 	"ivec2 pixel = ivec2(uv * float(square_size));\n"
 	"ivec2 tile = pixel / pixels_per_tile;\n"
