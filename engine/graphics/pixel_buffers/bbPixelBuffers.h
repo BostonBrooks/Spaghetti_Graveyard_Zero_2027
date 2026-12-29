@@ -54,8 +54,10 @@ bbFlag bbPixelBuffer_newFromFile(
     bbHandle* handle);
 
 
-bbFlag bbPixelBuffer_lookup(
+static inline bbFlag bbPixelBuffer_lookup(
     bbPixelBuffers* buffers,
     bbHandle handle,
-    bbPixelBuffer** buffer);
+    bbPixelBuffer** buffer) {
+    return bbSegmentedPool_lookup(buffers->pool,handle,(void**)buffer);
+}
 #endif //BB_PIXEL_BUFFERS_H

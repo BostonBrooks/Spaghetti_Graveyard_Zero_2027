@@ -26,10 +26,13 @@ typedef struct bbGroundSurfaces {
     bbHandle height_texture;
 } bbGroundSurfaces;
 
-bbFlag bbGroundSurface_lookup(
+
+static inline bbFlag bbGroundSurface_lookup(
     bbGroundSurfaces* surfaces,
     bbHandle handle,
-    bbGroundSurface** surface);
+    bbGroundSurface** surface) {
+    return bbSegmentedPool_lookup(surfaces->pool,handle,(void**surface);
+}
 
 bbFlag bbGroundSurfaces_init(
     bbGraphics_app* graphics_app,

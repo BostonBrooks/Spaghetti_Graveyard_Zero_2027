@@ -50,8 +50,12 @@ bbFlag bbVertexArray_newFromHeightMap(
     bbVertexArray** array,
     bbHandle* handle);
 
-bbFlag bbVertexArray_lookup(
+
+
+static inline bbFlag bbVertexArray_lookup(
     bbVertexArrays* arrays,
     bbHandle handle,
-    bbVertexArray** array);
+    bbVertexArray** array) {
+    return bbSegmentedPool_lookup(arrays->pool,handle,(void**)array);
+}
 #endif //BB_VERTEX_ARRAY_H

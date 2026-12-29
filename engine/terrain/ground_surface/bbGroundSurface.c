@@ -82,12 +82,6 @@ bbFlag bbGroundSurface_init(
 }
 
 
-bbFlag bbGroundSurface_lookup(
-    bbGroundSurfaces* surfaces,
-    bbHandle handle,
-    bbGroundSurface** surface) {
-    return bbSegmentedPool_lookup(surfaces->pool,handle,(void**surface);
-}
 
 bbFlag bbGroundSurface_update(
     bbGroundSurfaces* surfaces,
