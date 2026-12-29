@@ -23,17 +23,17 @@ typedef struct {
     GLuint vao;
     GLuint vbo;
 
-} bbCompositor_HeightMap_to_Hillshading;
+} bbCompositor_HeightMap_shade;
 
-bbFlag bbCompositor_HeightMap_to_Hillshading_init(
-    bbCompositor_HeightMap_to_Hillshading *compositor,
+bbFlag bbCompositor_shade_init(
+    bbCompositor_HeightMap_shade *compositor,
     U32 points_per_pixel,
     U32 pixels_per_tile,
     U32 tiles_per_square,
     U32 height_map_padding);
 
-bbFlag bbCompose_HeightMap_to_Hillshading(
-    bbCompositor_HeightMap_to_Hillshading *compositor,
+bbFlag bbCompose_HeightMap_shade(
+    bbCompositor_HeightMap_shade *compositor,
     bbPixelBuffer* height_map,
     bbPixelBuffer* hillshading,
     I32 square_i,

@@ -1,7 +1,5 @@
-#include "engine/graphics/compositor/HeightMap_to_Hillshading.h"
-
+#include "engine/graphics/compositor/HeightMap_shade.h"
 #include <stdlib.h>
-
 #include "engine/common/bbDiagnostics.h"
 
 static const float L_Kernel[65] = {0.000000, -0.001032, -0.004303, -0.009948,
@@ -78,16 +76,61 @@ static const char *heightShader =
 	"{\n"
     //"vec2 uv = gl_FragCoord.yx / vec2(buffer_size.yx);\n"
 
-"vec2 uv = gl_FragCoord.xy / vec2(buffer_size.xy);\n"
-"uv.y = 1.0 - uv.y;\n"
+    "vec2 uv = gl_FragCoord.xy / vec2(buffer_size.xy);\n"
+    "uv.y = 1.0 - uv.y;\n"
     "int square_size = pixels_per_tile * tiles_per_square;\n"
 	"ivec2 pixel = ivec2(uv * float(square_size));\n"
 	"ivec2 tile = pixel / pixels_per_tile;\n"
 	"ivec2 remainder = pixel % pixels_per_tile;\n"
-	"    ivec2 heightmap_coord =\n"
+	"ivec2 heightmap_coord =\n"
 	"        square_coords * tiles_per_square\n"
 	"        + tile\n"
 	"        + height_map_padding;\n"
+	"float partial_x = 0;\n"
+	"for (int i = -2; i<4; i++){\n"
+	"	for (int j = -1; j<3; j++){\n"
+	"		int X = i * pixels_per_tile - remainder.x;\n"
+	"		int Y = j * pixels_per_tile - remainder.y;\n"
+	"		float height = texelFetch(\n"
+	"			height_map,\n"
+	"			heightmap_coord + ivec2(i, j),\n"
+	"			0\n"
+    "		).r;\n"
+	"		partial_x += height * GD_Kernel[X+48]*L_Kernel[Y+32];\n"
+	"	}\n"
+	"}\n"
+	"float partial_y = 0;\n"
+	"for (int i = -1; i<3; i++){\n"
+	"	for (int j = -2; j<4; j++){\n"
+	"		int X = i * pixels_per_tile - remainder.x;\n"
+	"		int Y = j * pixels_per_tile - remainder.y;\n"
+	"		float height = texelFetch(\n"
+	"			height_map,\n"
+	"			heightmap_coord + ivec2(i, j),\n"
+	"			0\n"
+    "    ).r;\n"
+	"		partial_y += height * GD_Kernel[Y+48]*L_Kernel[X+32];\n"
+	"	}\n"
+	"}\n"
+	"vec3 surface_normal;\n"
+	"surface_normal.x = partial_x;\n"
+	"surface_normal.y = partial_y;\n"
+	"surface_normal.z = 0.05;\n"
+	"surface_normal = normalize(surface_normal);\n"
+	"\n"
+	"vec3 light_incedence;\n"
+	"light_incedence.x = 1.0;\n"
+	"light_incedence.y = 1.0;\n"
+	"light_incedence.z = 1.0;\n"
+	"light_incedence = normalize(light_incedence);\n"
+
+	"float temphillshading = dot(surface_normal, light_incedence);\n"
+	"if(temphillshading < 0) temphillshading = 0;\n"
+	"hillshading = temphillshading;\n"
+	"}";
+
+/*
+
 	"float elevation = 0.0;\n"
 	"for (int i = -1; i < 3; i++) {\n"
 	"	for (int j = -1; j < 3; j++) {\n"
@@ -105,7 +148,7 @@ static const char *heightShader =
 	"}\n"
 	"hillshading = elevation;\n"
 	"}\n";
-
+*/
 
 static GLuint compileShader(GLenum type, const char *source) {
 	GLuint shader = glCreateShader(type);
@@ -165,8 +208,8 @@ static GLuint createProgram(void) {
 
 
 
-bbFlag bbCompositor_HeightMap_to_Hillshading_init(
-	bbCompositor_HeightMap_to_Hillshading *compositor,
+bbFlag bbCompositor_shade_init(
+	bbCompositor_HeightMap_shade *compositor,
 	U32 points_per_pixel,
 	U32 pixels_per_tile,
 	U32 tiles_per_square,
@@ -244,8 +287,8 @@ bbFlag bbCompositor_HeightMap_to_Hillshading_init(
 };
 
 
-bbFlag bbCompose_HeightMap_to_Hillshading(
-	bbCompositor_HeightMap_to_Hillshading *compositor,
+bbFlag bbCompose_HeightMap_shade(
+	bbCompositor_HeightMap_shade *compositor,
 	bbPixelBuffer* in_buffer,
 	bbPixelBuffer* out_buffer,
 	I32 square_i,

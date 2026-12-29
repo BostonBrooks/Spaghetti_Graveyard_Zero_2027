@@ -26,7 +26,7 @@
 
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
-#include "engine/graphics/compositor/HeightMap_to_Hillshading.h"
+#include "engine/graphics/compositor/HeightMap_interpolate.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"

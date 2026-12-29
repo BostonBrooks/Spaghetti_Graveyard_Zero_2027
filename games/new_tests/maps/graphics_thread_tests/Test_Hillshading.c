@@ -24,7 +24,8 @@
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
-#include "engine/graphics/compositor/HeightMap_to_Hillshading.h"
+#include "engine/graphics/compositor/HeightMap_interpolate.h"
+#include "engine/graphics/compositor/HeightMap_shade.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 /*
@@ -235,8 +236,8 @@ int main(void) {
 
 
 
-    bbCompositor_HeightMap_to_Hillshading hillshading_compositor;
-    bbCompositor_HeightMap_to_Hillshading_init(
+    bbCompositor_HeightMap_shade hillshading_compositor;
+    bbCompositor_shade_init(
         &hillshading_compositor,
         POINTS_PER_PIXEL,
         PIXELS_PER_TILE,
@@ -252,7 +253,7 @@ int main(void) {
     &heightmap_buffer,
     NULL);
 
-    bbCompose_HeightMap_to_Hillshading(
+    bbCompose_HeightMap_shade(
         &hillshading_compositor,
         heightmap_buffer,
         hillshading_buffer,
