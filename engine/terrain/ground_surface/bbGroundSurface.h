@@ -31,7 +31,7 @@ static inline bbFlag bbGroundSurface_lookup(
     bbGroundSurfaces* surfaces,
     bbHandle handle,
     bbGroundSurface** surface) {
-    return bbSegmentedPool_lookup(surfaces->pool,handle,(void**surface);
+    return bbSegmentedPool_lookup(surfaces->pool,handle,(void**)surface);
 }
 
 bbFlag bbGroundSurfaces_init(

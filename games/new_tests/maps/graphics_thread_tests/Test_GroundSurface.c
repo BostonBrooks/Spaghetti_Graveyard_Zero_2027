@@ -113,84 +113,9 @@ int main(void) {
 
     printf("Widget successfully spawned\n");
 
-    bbHeightMap height_map;
-    bbHeightMap_init(&height_map, 6, 6, "graphics/HeightMap.png");
-    bbSquareCoords square_coords;
-    square_coords.i = 0;
-    square_coords.j = 0;
-    bbHandle array_handle2;
-    bbVertexArray* array2;
-    bbVertexArray_newFromHeightMap(&graphics_app, &height_map,square_coords,&array2, &array_handle2);
 
 
-    bbPixelBuffer* grass_buffer;
-
-
-    bbPixelBuffer_newFromFile(
-        &graphics_app.pixel_buffers,
-        "graphics/Grass.png",
-        "GRASS",
-        &grass_buffer,
-        NULL);
-
-    bbPixelBuffer *depth_buffer;
-    bbPixelBuffer_new(&graphics_app.pixel_buffers,
-        &depth_buffer,NULL,512,512,GL_R32F,"GL_R32F" );
-
-    bbPixelBuffer *hillshading_buffer;
-    bbPixelBuffer_new(&graphics_app.pixel_buffers,
-        &hillshading_buffer,NULL,512,512,GL_R32F,"HILLSHADING" );
-
-    bbPixelBuffer *output_buffer;
-    bbPixelBuffer_new(&graphics_app.pixel_buffers,
-        &output_buffer,NULL,512,512,GL_RGBA8,"output buffer" );
-
-
-
-
-    bbPixelBuffer* heightmap_buffer;
-    bbPixelBuffer_newFromFile(
-    &graphics_app.pixel_buffers,
-    "graphics/HeightMap.png",
-    "ANON",
-    &heightmap_buffer,
-    NULL);
-
-    bbPass_shadeHeightMap(
-        &graphics_app.render_pass,
-        heightmap_buffer,
-        hillshading_buffer,
-        0,0);
-
-
-
-
-    bbPass_R32F_multiply_RGBA8(
-        &graphics_app.render_pass,
-        hillshading_buffer,
-        grass_buffer,
-         output_buffer);
-
-
-    bbPass_projectVertexArray_params params;
-    params.scale = 0.4;
-    params.camera_sub_square.i = 2048;
-    params.camera_sub_square.j = 2048;
-    params.camera_sub_square.k = 0;
-    params.delta_square_i = 0;
-    params.delta_square_j = 0;
-
-    bbPass_projectVertexArray_setParams(
-        &graphics_app.render_pass,
-        &params);
-
-
-
-    bbPass_projectVertexArray(
-        &graphics_app.render_pass,
-        array2,
-        output_buffer,
-        buffer2);
+    bbPixelBuffer *shaded_grass;
 
     bbGroundSurfaces ground_surfaces;
     bbGroundSurface* ground_surface;
@@ -200,7 +125,25 @@ int main(void) {
         "graphics/HeightMap16.png");
 
     bbGroundSurface_init(&ground_surfaces,&ground_surface,
-        (bbSquareCoords){1,1});
+        NULL,(bbSquareCoords){1,1});
+
+
+    bbGroundSurface_update(
+        &ground_surfaces,
+        ground_surface) ;
+
+    bbPixelBuffer_lookup(&graphics_app.pixel_buffers,ground_surface->shaded_grass,&shaded_grass);
+    bbAssert(shaded_grass!=NULL);
+
+    bbVertexArray* ground_surface_array;
+
+    bbVertexArray_lookup(&graphics_app.vertex_arrays,ground_surface->vertices,&ground_surface_array);
+
+    bbPass_projectVertexArray(
+        &graphics_app.render_pass,
+        ground_surface_array,
+        shaded_grass,
+        buffer2);
 
     bbProfiling_stopClock(load_time);
 

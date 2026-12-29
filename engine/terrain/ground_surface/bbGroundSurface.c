@@ -43,6 +43,9 @@ bbFlag bbGroundSurface_init(
     bbHandle* handle,
     bbSquareCoords square_coords){
 
+    bbGraphics_app* graphics = surfaces->graphics_app;
+    bbPixelBuffers* buffers = &graphics->pixel_buffers;
+
     bbGroundSurface* new_surface;
     bbHandle new_handle;
 
@@ -53,29 +56,30 @@ bbFlag bbGroundSurface_init(
     new_surface->coords = square_coords;
 
     bbTry(bbVertexArray_newFromHeightMap(
-        surfaces->graphics_app,
+        graphics,
         &surfaces->height_map,
         square_coords,
         NULL,
         &new_surface->vertices));
 
     bbTry(bbPixelBuffer_newFromFile(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         "graphics/Grass.png",
         "ANON",
         NULL,
         &new_surface->grass));
 
     bbTry(bbPixelBuffer_new(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         NULL,&new_surface->hillshading,512,512,GL_R32F,"ANON" ));
 
     bbTry(bbPixelBuffer_new(
-    &surfaces->graphics_app->pixel_buffers,
+        buffers,
     NULL,&new_surface->shaded_grass,512,512,GL_RGBA8,"ANON" ));
 
     bbHack("surfaces->test_surface is a hack");
     surfaces->test_surface = new_handle;
+
     if (surface != NULL) *surface = new_surface;
     if (handle != NULL) *handle = new_handle;
     return bbSuccess;
@@ -88,8 +92,42 @@ bbFlag bbGroundSurface_update(
     bbGroundSurface* surface) {
 
 
-    bbVertexArray vertices;
-    bbPixelBuffer grass;
-    bbPixelBuffer hillshading;
-    bbPixelBuffer shaded_grass;
+    bbPixelBuffer* grass;
+    bbTry(bbPixelBuffer_lookup(
+        &surfaces->graphics_app->pixel_buffers,
+        surface->grass,
+        &grass));
+
+    bbPixelBuffer* hillshading;
+    bbTry(bbPixelBuffer_lookup(
+        &surfaces->graphics_app->pixel_buffers,
+        surface->hillshading,
+        &hillshading));
+
+    bbPixelBuffer* shaded_grass;
+    bbTry(bbPixelBuffer_lookup(
+        &surfaces->graphics_app->pixel_buffers,
+        surface->shaded_grass,
+        &shaded_grass));
+
+    bbPixelBuffer* heightmap_buffer;
+    bbTry(bbPixelBuffer_lookup(
+        &surfaces->graphics_app->pixel_buffers,
+        surfaces->height_texture,
+        &heightmap_buffer));
+
+    bbTry(bbPass_shadeHeightMap(
+        &surfaces->graphics_app->render_pass,
+        heightmap_buffer,
+        hillshading,
+        surface->coords.i,
+        surface->coords.j));
+
+    bbTry(bbPass_R32F_multiply_RGBA8(
+    &surfaces->graphics_app->render_pass,
+    hillshading,
+    grass,
+     shaded_grass));
+
+    return bbSuccess;
 }

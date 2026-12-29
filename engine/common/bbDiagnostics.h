@@ -9,7 +9,7 @@
 #ifndef BB_DIAGNOSTICS_H
 #define BB_DIAGNOSTICS_H
 
-//#define BB_ABORT_ON_ERROR
+#define BB_ABORT_ON_ERROR
 
 #include <stdbool.h>
 #include <stdint.h>
