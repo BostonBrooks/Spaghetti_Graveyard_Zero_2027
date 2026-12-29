@@ -142,6 +142,8 @@ bbFlag bbPass_interpolateHeightMap(
 	bbPass_HeightMap_interpolate_struct* compositor =
 		&render_pass->height_map_interpolate;
 
+
+	//hack: swapping i and j fixed a bug in bbPass_shadeHeightMap
 	GLuint program = compositor->shader_program;
 	glProgramUniform2i(
 		program,

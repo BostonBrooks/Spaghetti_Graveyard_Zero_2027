@@ -143,13 +143,29 @@ int main(void) {
         &depth,&depth_handle,720,480,GL_R32F,"ANON"));
 
     bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
+    //
+    // bbAssert(!bbGroundSurface_draw(
+    //     &ground_surfaces,
+    //     ground_surface,
+    //     (bbSquareCoords){0,0},
+    //     buffer1_handle,
+    //     depth_handle));
 
-    bbAssert(!bbGroundSurface_draw(
+    bbMapCoords camera;
+    camera.square.i = 1;
+    camera.square.j = 1;
+    camera.sub_square.i = 0;
+    camera.sub_square.j = 0;
+    camera.sub_square.k = 0;
+
+
+    bbGroundSurfaces_draw(
         &ground_surfaces,
-        ground_surface,
-        (bbSquareCoords){0,0},
+        camera,
+        1.0,
         buffer1_handle,
-        depth_handle));
+        depth_handle);
+
 
     bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
         depth,buffer2);

@@ -32,6 +32,27 @@ bbFlag bbGroundSurfaces_init(bbGraphics_app* graphics_app,
         NULL,
         &surfaces->height_texture));
 
+    for (U32 i = 0; i < 3; i++) {
+        for (U32 j = 0; j < 3; j++) {
+            bbSquareCoords square_coords;
+            square_coords.i = i;
+            square_coords.j = j;
+
+            bbGroundSurface* surface;
+
+            bbGroundSurface_init(
+                surfaces,
+                &surface,
+                &surfaces->test_surface[i][j],
+                square_coords);
+            bbGroundSurface_update(
+                surfaces,
+                surface);
+
+        }
+    }
+
+
     return bbSuccess;
 }
 
@@ -77,8 +98,6 @@ bbFlag bbGroundSurface_init(
         buffers,
     NULL,&new_surface->shaded_grass,512,512,GL_RGBA8,"ANON" ));
 
-    bbHack("surfaces->test_surface is a hack");
-    surfaces->test_surface = new_handle;
 
     if (surface != NULL) *surface = new_surface;
     if (handle != NULL) *handle = new_handle;
@@ -135,7 +154,8 @@ bbFlag bbGroundSurface_update(
     return bbSuccess;
 }
 
-
+/// Project a ground surface into the colour and/or depth buffers.
+/// Pass a null handle to omit the corresponding render pass.
 bbFlag bbGroundSurface_draw(
     bbGroundSurfaces* surfaces,
     bbGroundSurface* surface,
@@ -143,12 +163,23 @@ bbFlag bbGroundSurface_draw(
     bbHandle colour_buffer,
     bbHandle depth_buffer) {
 
+
     bbGraphics_app* graphics_app = surfaces->graphics_app;
     bbPixelBuffers* buffers = &graphics_app->pixel_buffers;
     bbRenderPass* render_pass = &graphics_app->render_pass;
 
-    bbPixelBuffer* shaded_grass;
-    bbTry(bbPixelBuffer_lookup(buffers,surface->shaded_grass,&shaded_grass));
+    bbPixelBuffer* colour;
+    bbFlag colour_flag = bbErr(
+        bbPixelBuffer_lookup(buffers,colour_buffer,&colour));
+
+    bbPixelBuffer* depth;
+    bbFlag depth_flag = bbErr(
+        bbPixelBuffer_lookup(buffers,depth_buffer,&depth));
+
+    if (depth_flag != bbSuccess && colour_flag != bbSuccess) {
+        return bbSuccess;
+    }
+
 
     bbVertexArray* ground_surface_array;
     bbTry(bbVertexArray_lookup(
@@ -156,32 +187,72 @@ bbFlag bbGroundSurface_draw(
         surface->vertices,
         &ground_surface_array));
 
-    bbPixelBuffer* colour;
-    bbTry(bbPixelBuffer_lookup(buffers,colour_buffer,&colour));
+    if (colour_flag == bbSuccess) {
 
-    bbPixelBuffer* depth;
-    bbTry(bbPixelBuffer_lookup(buffers,depth_buffer,&depth));
+        bbPixelBuffer* shaded_grass;
+        bbTry(bbPixelBuffer_lookup(buffers,surface->shaded_grass,&shaded_grass));
 
-    bbPass_projectVertexArray_setDeltaSquare(
-        render_pass,
-        delta_square.i,
-        delta_square.j);
 
-    bbPass_projectVertexArray(
-        &graphics_app->render_pass,
-        ground_surface_array,
-        shaded_grass,
-        colour);
+        bbPass_projectVertexArray_setDeltaSquare(
+            render_pass,
+            delta_square.i,
+            delta_square.j);
 
-    bbPass_projectVertexArrayDepth_setDeltaSquare(
-        render_pass,
-        delta_square.i,
-        delta_square.j);
+        bbPass_projectVertexArray(
+            &graphics_app->render_pass,
+            ground_surface_array,
+            shaded_grass,
+            colour);
+    }
 
-    bbPass_projectVertexArrayDepth(
-        &graphics_app->render_pass,
-        ground_surface_array,
-        depth);
+    if (depth_flag == bbSuccess) {
+        bbPass_projectVertexArrayDepth_setDeltaSquare(
+            render_pass,
+            delta_square.i,
+            delta_square.j);
+
+        bbPass_projectVertexArrayDepth(
+            &graphics_app->render_pass,
+            ground_surface_array,
+            depth);
+    }
+
+    return bbSuccess;
+}
+
+bbFlag bbGroundSurfaces_draw(
+    bbGroundSurfaces* surfaces,
+    bbMapCoords camera,
+    float scale,
+    bbHandle colour_buffer,
+    bbHandle depth_buffer) {
+
+    bbRenderPass* render_pass = &surfaces->graphics_app->render_pass;
+    bbSubSquareCoords sub_square = camera.sub_square;
+    bbSquareCoords square_coords = camera.square;
+
+    //render_pass set coordinates
+
+    for (I32 j = 2; j > -1; j--) {
+        for (I32 i = 0; i < 3; i++) {
+            bbGroundSurface* surface;
+            bbGroundSurface_lookup(surfaces,surfaces->test_surface[i][j],&surface);
+
+            //delta square = square_coords - square.coords
+            bbSquareCoords delta_square;
+            delta_square.i = surface->coords.i - square_coords.i;
+            delta_square.j = surface->coords.j - square_coords.j;
+
+            bbGroundSurface_draw(
+                surfaces,
+                surface,
+                delta_square,
+                colour_buffer,
+                depth_buffer);
+
+
+        }
+    }
 
     return bbSuccess;
 }

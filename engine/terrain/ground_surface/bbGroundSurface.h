@@ -18,8 +18,7 @@ typedef struct bbGroundSurfaces {
     bbGraphics_app* graphics_app;
     bbSegmentedPool* pool;
 
-    //this is a temporary placeholder
-    bbHandle test_surface;
+    bbHandle test_surface[3][3];
 
     bbSquareCoords dimensions;
     bbHeightMap height_map;

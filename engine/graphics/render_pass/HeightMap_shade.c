@@ -142,12 +142,18 @@ bbFlag bbPass_shadeHeightMap(
 	bbPass_HeightMap_shade_struct* compositor =
 		&render_pass->height_map_shade;
 
+	bbDebug("square_i = %u, square_j = %u, location = %d\n",
+	square_i, square_j, compositor->square_coords_location);
+
+
 	GLuint program = compositor->shader_program;
+
+	//hack: swapping i and j fixed a bug
 	glProgramUniform2i(
 		program,
 		compositor->square_coords_location,
-		square_i,
-		square_j);
+		square_j,
+		square_i);
 
 	glProgramUniform2i(
 		program,
