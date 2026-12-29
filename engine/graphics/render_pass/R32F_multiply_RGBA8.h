@@ -5,6 +5,8 @@
 #include "engine/common/bbFlag.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 
+typedef struct bbRenderPass bbRenderPass;
+
 typedef struct {
 
     GLuint shader_program;
@@ -18,15 +20,15 @@ typedef struct {
     GLuint vao;
     GLuint vbo;
 
-} bbCompositor_R32F_multiply_RGBA8;
+} bbPass_R32F_multiply_RGBA8_struct;
 
 
-bbFlag bbCompositor_R32F_multiply_RGBA8_init(
-    bbCompositor_R32F_multiply_RGBA8 *compositor,
+bbFlag bbPass_R32F_multiply_RGBA8_init(
+    bbPass_R32F_multiply_RGBA8_struct *compositor,
     float scale, float offset);
 
-bbFlag bbCompose_R32F_multiply_RGBA8(
-    bbCompositor_R32F_multiply_RGBA8 *compositor,
+bbFlag bbPass_R32F_multiply_RGBA8(
+    bbRenderPass* render_pass,
     bbPixelBuffer* in_r32f,
     bbPixelBuffer* in_rgba,
     bbPixelBuffer* out_buffer);

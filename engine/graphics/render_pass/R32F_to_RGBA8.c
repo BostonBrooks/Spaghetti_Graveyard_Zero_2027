@@ -1,16 +1,17 @@
-#include "engine/graphics/compositor/R32F_to_RGBA8.h"
 
 #include <stdlib.h>
 
+#include "engine/graphics/render_pass/bbRenderPass.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/common/bbFlag.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/render_pass/bbShader.h"
+#include "engine/graphics/render_pass/R32F_to_RGBA8.h"
 
-bbFlag bbCompositor_R32F_to_RGBA8_init(
-    bbCompositor_R32F_to_RGBA8 *compositor,
-    float minimum, float maximum) {
+bbFlag bbPass_R32F_to_RGBA8_init(
+    bbPass_R32F_to_RGBA8_struct *compositor,
+    float minimum, float maximum){
 
 
 
@@ -84,10 +85,13 @@ bbFlag bbCompositor_R32F_to_RGBA8_init(
     return bbSuccess;
 }
 
-bbFlag bbCompose_R32F_to_RGBA8(
-    bbCompositor_R32F_to_RGBA8 *compositor,
+bbFlag bbPass_R32F_to_RGBA8(
+    bbRenderPass* render_pass,
     bbPixelBuffer* in_buffer,
     bbPixelBuffer* out_buffer) {
+
+    bbPass_R32F_to_RGBA8_struct* compositor =
+        &render_pass->r32f_to_rgba8;
 
     bbAssert(in_buffer->internal_format == GL_R32F &&
         out_buffer->internal_format == GL_RGBA8);

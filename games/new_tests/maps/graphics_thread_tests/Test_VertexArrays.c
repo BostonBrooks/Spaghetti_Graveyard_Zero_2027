@@ -303,9 +303,9 @@ int main(void) {
         float_buffer,
         1,1);
 */
-    bbCompositor_R32F_to_RGBA8 compositor;
+    bbPass_R32F_to_RGBA8 compositor;
 
-    bbCompositor_R32F_to_RGBA8_init(
+    bbPass_R32F_to_RGBA8_init(
     &compositor,-8000.f, 8000.f);
 
 

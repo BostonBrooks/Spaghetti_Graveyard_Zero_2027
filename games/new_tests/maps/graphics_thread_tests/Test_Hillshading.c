@@ -1,7 +1,6 @@
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbProfiling.h"
-#include "engine/graphics/compositor/R32F_to_RGBA8.h"
 #include "engine/graphics/render_pass/bbRenderPass.h"
 
 #define BB_DIAGNOSTICS_IMPLEMENTATION
@@ -26,7 +25,6 @@
 #include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/compositor/HeightMap_interpolate.h"
 #include "engine/graphics/compositor/HeightMap_shade.h"
-#include "engine/graphics/compositor/R32F_multiply_RGBA8.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 
@@ -170,15 +168,12 @@ int main(void) {
         hillshading_buffer,
         0,0);
 
-    bbCompositor_R32F_multiply_RGBA8 compositor;
-
-    bbCompositor_R32F_multiply_RGBA8_init(
-    &compositor,0.7f, 0.3f);
 
 
 
-    bbCompose_R32F_multiply_RGBA8(
-        &compositor,
+
+    bbPass_R32F_multiply_RGBA8(
+        &graphics_app.render_pass,
         hillshading_buffer,
         grass_buffer,
          output_buffer);

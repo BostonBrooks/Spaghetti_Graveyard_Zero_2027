@@ -1,5 +1,6 @@
-#include "engine/graphics/compositor/R32F_multiply_RGBA8.h"
 
+#include "R32F_multiply_RGBA8.h"
+#include "engine/graphics/render_pass/bbRenderPass.h"
 #include <stdlib.h>
 
 #include "engine/common/bbDiagnostics.h"
@@ -9,9 +10,8 @@
 #include "engine/graphics/render_pass/bbShader.h"
 
 
-
-bbFlag bbCompositor_R32F_multiply_RGBA8_init(
-    bbCompositor_R32F_multiply_RGBA8 *compositor,
+bbFlag bbPass_R32F_multiply_RGBA8_init(
+    bbPass_R32F_multiply_RGBA8_struct *compositor,
     float scale, float offset){
 
 
@@ -81,11 +81,15 @@ bbFlag bbCompositor_R32F_multiply_RGBA8_init(
     return bbSuccess;
 }
 
-bbFlag bbCompose_R32F_multiply_RGBA8(
-    bbCompositor_R32F_multiply_RGBA8 *compositor,
+bbFlag bbPass_R32F_multiply_RGBA8(
+    bbRenderPass* render_pass,
     bbPixelBuffer* in_r32f,
     bbPixelBuffer* in_rgba,
     bbPixelBuffer* out_buffer) {
+
+
+    bbPass_R32F_multiply_RGBA8_struct *compositor =
+        &render_pass->r32f_multiply_rgba8;
 
     bbAssert(in_r32f->internal_format == GL_R32F &&
         in_rgba->internal_format == GL_RGBA8 &&

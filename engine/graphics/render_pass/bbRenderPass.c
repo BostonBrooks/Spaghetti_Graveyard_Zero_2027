@@ -1,7 +1,7 @@
 
-#include "bbRenderPass.h"
-
-#include "ProjectVertexArray.h"
+#include "engine/graphics/render_pass/bbRenderPass.h"
+#include "engine/graphics/render_pass/R32F_multiply_RGBA8.h"
+#include "engine/graphics/render_pass/ProjectVertexArray.h"
 
 bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
 
@@ -32,6 +32,14 @@ bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
 
     bbPass_projectVertexArrayDepth_setParams(
         render_pass,&params2);
+
+    bbPass_R32F_to_RGBA8_init(
+        &render_pass->r32f_to_rgba8,
+        0.7f, 0.3f);
+
+    bbPass_R32F_multiply_RGBA8_init(
+        &render_pass->r32f_multiply_rgba8,
+        0.7f, 0.3f);
 
     return bbSuccess;
 }
