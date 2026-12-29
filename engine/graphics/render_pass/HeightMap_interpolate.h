@@ -27,14 +27,14 @@ typedef struct {
 
 } bbPass_HeightMap_interpolate_struct;
 
-bbFlag bbCompositor_interpolate_init(
+bbFlag bbPass_interpolate_init(
     bbPass_HeightMap_interpolate_struct *compositor,
     U32 points_per_pixel,
     U32 pixels_per_tile,
     U32 tiles_per_square,
     U32 height_map_padding);
 
-bbFlag bbCompose_HeightMap_interpolate(
+bbFlag bbPass_interpolateHeightMap(
     bbRenderPass* render_pass,
     bbPixelBuffer* height_map,
     bbPixelBuffer* interpolated,

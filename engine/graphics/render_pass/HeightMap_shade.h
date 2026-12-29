@@ -33,7 +33,7 @@ bbFlag bbPass_HeightMap_shade_init(
     U32 tiles_per_square,
     U32 height_map_padding);
 
-bbFlag bbPass_HeightMap_shade(
+bbFlag bbPass_shadeHeightMap(
     bbRenderPass *render_pass,
     bbPixelBuffer* height_map,
     bbPixelBuffer* hillshading,

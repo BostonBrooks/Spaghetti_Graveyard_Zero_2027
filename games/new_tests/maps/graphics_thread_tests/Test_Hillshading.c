@@ -155,7 +155,7 @@ int main(void) {
     &heightmap_buffer,
     NULL);
 
-    bbPass_HeightMap_shade(
+    bbPass_shadeHeightMap(
         &graphics_app.render_pass,
         heightmap_buffer,
         hillshading_buffer,

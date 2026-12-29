@@ -46,7 +46,7 @@ static const float GD_Kernel[97] = {-0.000370, -0.000525, -0.000739, -0.001032,
 
 
 
-bbFlag bbCompositor_interpolate_init(
+bbFlag bbPass_interpolate_init(
 	bbPass_HeightMap_interpolate_struct *compositor,
 	U32 points_per_pixel,
 	U32 pixels_per_tile,
@@ -133,7 +133,7 @@ bbFlag bbCompositor_interpolate_init(
 };
 
 
-bbFlag bbCompose_HeightMap_interpolate(
+bbFlag bbPass_interpolateHeightMap(
 	bbRenderPass* render_pass,
 	bbPixelBuffer* in_buffer,
 	bbPixelBuffer* out_buffer,

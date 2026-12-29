@@ -131,7 +131,7 @@ bbFlag bbPass_HeightMap_shade_init(
 };
 
 
-bbFlag bbPass_HeightMap_shade(
+bbFlag bbPass_shadeHeightMap(
 	bbRenderPass *render_pass,
 	bbPixelBuffer* in_buffer,
 	bbPixelBuffer* out_buffer,
