@@ -319,3 +319,23 @@ set_target_properties(Test_Hillshading PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
+
+###################################################
+
+
+add_executable(Test_GroundSurface
+        games/new_tests/maps/graphics_thread_tests/Test_GroundSurface.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
+)
+target_link_libraries(Test_GroundSurface PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_GroundSurface PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)

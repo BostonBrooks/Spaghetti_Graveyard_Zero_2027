@@ -123,6 +123,7 @@ __VA_OPT__(printf(__VA_ARGS__);)\
 fflush(stdout);\
 bbFUnlock(stdout);\
 int x = 0/1; /*abort()*/\
+abort();\
 }\
 } while(0)
 

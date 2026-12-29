@@ -266,44 +266,105 @@ bbFlag bbPixelBuffer_newFromFile(
     bbPixelBuffer** buffer,
     bbHandle* handle) {
 
+    int is_16bit = stbi_is_16_bit(file_name);
+
     int width, height, channels;
 
-    stbi_uc* pixels = stbi_load(
-        file_name,
-        &width,
-        &height,
-        &channels,
-        STBI_rgb_alpha);
+    if (!is_16bit) {
+        stbi_uc* pixels = stbi_load(
+            file_name,
+            &width,
+            &height,
+            &channels,
+            0);
 
-    if (pixels == NULL) {
-        bbDebug("Image loading failed: %s\n", stbi_failure_reason());
-    }
-    bbPixelBuffer* pixel_buffer;
-    bbHandle pixel_buffer_handle;
-    bbPixelBuffer_new(
-        pixel_buffers,
-        &pixel_buffer,
-        &pixel_buffer_handle,
-        width, height,
-        GL_RGBA8,
-        key);
+        if (pixels == NULL) {
+            bbDebug("Image loading failed: %s\n", stbi_failure_reason());
+            return bbFail;
+        }
 
-    glTextureSubImage2D(
-        pixel_buffer->shared_texture,  // Texture handle
-        0,                       // Mipmap level
-        0,                       // X offset
-        0,                       // Y offset
-        width,                   // Image width
-        height,                  // Image height
-        GL_RGBA,                 // Source pixel format
-        GL_UNSIGNED_BYTE,        // Source component type
-        pixels                   // Pointer to image data
-    );
+        if (channels == 4){
 
-    stbi_image_free(pixels);
+            bbPixelBuffer* pixel_buffer;
+            bbHandle pixel_buffer_handle;
+            bbTry(bbPixelBuffer_new(
+                pixel_buffers,
+                &pixel_buffer,
+                &pixel_buffer_handle,
+                width, height,
+                GL_RGBA8,
+                key));
 
-    if (buffer != NULL) {*buffer = pixel_buffer;}
-    if (handle != NULL) {*handle = pixel_buffer_handle;}
+            glTextureSubImage2D(
+                pixel_buffer->shared_texture,  // Texture handle
+                0,                       // Mipmap level
+                0,                       // X offset
+                0,                       // Y offset
+                width,                   // Image width
+                height,                  // Image height
+                GL_RGBA,                 // Source pixel format
+                GL_UNSIGNED_BYTE,        // Source component type
+                pixels                   // Pointer to image data
+            );
 
-    return bbSuccess;
+            stbi_image_free(pixels);
+
+            if (buffer != NULL) {*buffer = pixel_buffer;}
+            if (handle != NULL) {*handle = pixel_buffer_handle;}
+
+            return bbSuccess;
+        } else {
+            stbi_image_free(pixels);
+            bbNotImplemented();
+            return bbFail;
+        }
+    } else {
+        stbi_us* pixels = stbi_load_16(
+            file_name,
+            &width,
+            &height,
+            &channels,
+            0);
+
+        if (pixels == NULL) {
+            bbDebug("Image loading failed: %s\n", stbi_failure_reason());
+            return bbFail;
+        }
+
+        if (channels == 1){
+
+            bbPixelBuffer* pixel_buffer;
+            bbHandle pixel_buffer_handle;
+            bbTry(bbPixelBuffer_new(
+                pixel_buffers,
+                &pixel_buffer,
+                &pixel_buffer_handle,
+                width, height,
+                GL_R16,
+                key));
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+            glTextureSubImage2D(
+                pixel_buffer->shared_texture,  // Texture handle
+                0,                       // Mipmap level
+                0,                       // X offset
+                0,                       // Y offset
+                width,                   // Image width
+                height,                  // Image height
+                GL_RED,                 // Source pixel format
+                GL_UNSIGNED_SHORT,        // Source component type
+                pixels                   // Pointer to image data
+            );
+
+            stbi_image_free(pixels);
+
+            if (buffer != NULL) {*buffer = pixel_buffer;}
+            if (handle != NULL) {*handle = pixel_buffer_handle;}
+
+            return bbSuccess;
+        } else {
+            stbi_image_free(pixels);
+            bbNotImplemented();
+            return bbFail;
+        }}
+    return bbFail;
 }

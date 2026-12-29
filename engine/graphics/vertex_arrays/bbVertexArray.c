@@ -97,7 +97,7 @@ bbFlag bbVertexArray_newFromHeightMap(
     bbVertexArray** array,
     bbHandle* handle) {
 
-    bbAssert(graphics_app != NULL && height_map != NULL && handle != NULL && array != NULL);
+    bbAssert(graphics_app != NULL && height_map != NULL && (handle != NULL || array != NULL));
 
     U32 buffer_capacity = TILES_PER_SQUARE * TILES_PER_SQUARE * 6;
     bbVertex vertices[buffer_capacity];
@@ -150,8 +150,8 @@ bbFlag bbVertexArray_newFromHeightMap(
     sizeof(vertices),
     vertices);
 
-    *handle = array_handle;
-    *array = new_array;
+    if(handle != NULL) *handle = array_handle;
+    if(array != NULL) *array = new_array;
 
 
     return bbSuccess;
