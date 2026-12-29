@@ -43,16 +43,21 @@ static const float GD_Kernel[97] = {-0.000370, -0.000525, -0.000739, -0.001032,
                              0.000739, 0.000525, 0.000000};
 
 static const char *vertex_source =
-    "#version 450 core\n"
-    "void main()\n"
-    "{\n"
-    "    vec2 positions[3] = vec2[3](\n"
-    "        vec2(-1.0, -1.0),\n"
-    "        vec2( 3.0, -1.0),\n"
-    "        vec2(-1.0,  3.0)\n"
-    "    );\n"
-    "    gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);\n"
-    "}\n";
+	"#version 450 core\n\
+\
+out vec2 UV;\
+\
+void main()\
+{\
+	vec2 positions[3] = vec2[3](\
+		vec2(-1.0, -1.0),\
+		vec2( 3.0, -1.0),\
+		vec2(-1.0,  3.0)\
+	);\
+    vec2 position = positions[gl_VertexID];\
+	gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);\
+	UV = position * 0.5 + 0.5;\
+}";
 
 //in init glCreateVertexArrays(1, &compositor->vao);
 

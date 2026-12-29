@@ -24,20 +24,21 @@ static const char *renderer_fragmentSource =
     "}\n";
 
 static const char *renderer_vertexSource =
-    "#version 450 core\n"
-    "layout(location = 0) in vec2 position;\n"
-    "layout(location = 1) in vec2 texCoord;\n"
-    "out vec2 UV;\n"
-    "void main()\n"
-    "{\n"
-    "     gl_Position = vec4(\n"
-    "          position.x * 2.0 - 1.0,\n"
-    "          1.0 - position.y * 2.0,\n"
-    "          0.0,\n"
-    "          1.0\n"
-    "     );\n"
-    "    UV = texCoord;\n"
-    "}\n";
+    "#version 450 core\n\
+\
+out vec2 UV;\
+\
+void main()\
+{\
+	vec2 positions[3] = vec2[3](\
+		vec2(-1.0, -1.0),\
+		vec2( 3.0, -1.0),\
+		vec2(-1.0,  3.0)\
+	);\
+    vec2 position = positions[gl_VertexID];\
+	gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);\
+	UV = position * 0.5 + 0.5;\
+}";
 
 
 static GLuint compileShader(GLenum type, const char *source) {

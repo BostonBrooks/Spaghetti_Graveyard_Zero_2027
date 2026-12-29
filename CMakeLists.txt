@@ -134,6 +134,8 @@ add_library(bbGraphics STATIC
         engine/graphics/compositor/HeightMap_interpolate.c
         engine/graphics/compositor/HeightMap_shade.c
         engine/graphics/pixel_buffers/bbPixelBuffer_clear.c
+        engine/graphics/render_pass/bbShader.c
+
 )
 
 # Allow includes relative to the repository root
