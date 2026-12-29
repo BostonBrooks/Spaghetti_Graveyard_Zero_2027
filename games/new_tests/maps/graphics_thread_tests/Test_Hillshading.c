@@ -26,7 +26,9 @@
 #include "engine/geometry/bbHeightMap.h"
 #include "engine/graphics/compositor/HeightMap_interpolate.h"
 #include "engine/graphics/compositor/HeightMap_shade.h"
+#include "engine/graphics/compositor/R32F_multiply_RGBA8.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
+#include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 /*
 char vertex_source[] =
@@ -234,6 +236,9 @@ int main(void) {
     bbPixelBuffer_new(&graphics_app.pixel_buffers,
         &hillshading_buffer,NULL,512,512,GL_R32F,"HILLSHADING" );
 
+    bbPixelBuffer *output_buffer;
+    bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &output_buffer,NULL,512,512,GL_RGBA8,"output buffer" );
 
 
     bbCompositor_HeightMap_shade hillshading_compositor;
@@ -259,17 +264,18 @@ int main(void) {
         hillshading_buffer,
         0,0);
 
-    bbCompositor_R32F_to_RGBA8 compositor;
+    bbCompositor_R32F_multiply_RGBA8 compositor;
 
-    bbCompositor_R32F_to_RGBA8_init(
-    &compositor,-0.f, 1.f);
+    bbCompositor_R32F_multiply_RGBA8_init(
+    &compositor,0.7f, 0.3f);
 
 
 
-    bbCompose_R32F_to_RGBA8(
-    &compositor,
-    hillshading_buffer,
-    grass_buffer);
+    bbCompose_R32F_multiply_RGBA8(
+        &compositor,
+        hillshading_buffer,
+        grass_buffer,
+         output_buffer);
 
     bbVertexArray_projection vertex_array_projection;
     bbVertexArray_projection_init(&vertex_array_projection);
@@ -291,7 +297,7 @@ int main(void) {
     bbVertexArray_project(
         &vertex_array_projection,
         array2,
-        grass_buffer,
+        output_buffer,
         buffer2);
 
     bbProfiling_stopClock(load_time);

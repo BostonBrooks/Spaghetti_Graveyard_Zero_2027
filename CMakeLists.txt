@@ -130,6 +130,7 @@ add_library(bbGraphics STATIC
         engine/graphics/vertex_arrays/bbVertexArray.c
         engine/graphics/vertex_arrays/bbVertexArray_project.c
         engine/graphics/compositor/R32F_to_RGBA8.c
+        engine/graphics/compositor/R32F_multiply_RGBA8.c
         engine/graphics/compositor/HeightMap_interpolate.c
         engine/graphics/compositor/HeightMap_shade.c
         engine/graphics/pixel_buffers/bbPixelBuffer_clear.c
