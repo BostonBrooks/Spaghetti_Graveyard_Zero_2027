@@ -29,7 +29,6 @@
 #include "engine/graphics/compositor/R32F_multiply_RGBA8.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
-#include "engine/graphics/vertex_arrays/bbVertexArray_project.h"
 
 int main(void) {
 

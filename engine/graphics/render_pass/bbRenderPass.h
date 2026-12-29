@@ -6,7 +6,7 @@
 
 typedef struct bbRenderPass {
     bbPass_projectVertexArray_struct project_vertex_array;
-    bbPass_VertexArrayDepth_struct vertex_array_depth;
+    bbPass_projectVertexArrayDepth_struct vertex_array_depth;
 } bbRenderPass;
 
 bbFlag bbRenderPass_init(bbRenderPass* render_passes);

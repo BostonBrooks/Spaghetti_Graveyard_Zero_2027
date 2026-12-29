@@ -4,8 +4,8 @@
 #include "engine/graphics/render_pass/bbRenderPass.h"
 #include "engine/graphics/vertex_arrays/bbVertexArray.h"
 
-bbFlag bbPass_VertexArrayDepth_init(
-    bbPass_VertexArrayDepth_struct *projection) {
+bbFlag bbPass_projectVertexArrayDepth_init(
+    bbPass_projectVertexArrayDepth_struct *projection) {
 
     GLuint vertex = bbShader_compileFromFile(
         GL_VERTEX_SHADER,
@@ -37,11 +37,11 @@ bbFlag bbPass_VertexArrayDepth_init(
 }
 
 
-bbFlag bbPass_VertexArrayDepth_setParams(
+bbFlag bbPass_projectVertexArrayDepth_setParams(
     bbRenderPass* render_pass,
-    bbPass_VertexArrayDepth_params *params){
+    bbPass_projectVertexArrayDepth_params *params){
 
-    bbPass_VertexArrayDepth_struct* projection =
+    bbPass_projectVertexArrayDepth_struct* projection =
          &render_pass->vertex_array_depth;
 
     projection->params = *params;
@@ -61,12 +61,12 @@ bbFlag bbPass_VertexArrayDepth_setParams(
 }
 
 
-bbFlag bbPass_VertexArrayDepth_setDeltaSquare(
+bbFlag bbPass_projectVertexArrayDepth_setDeltaSquare(
     bbRenderPass* render_pass,
     I32 delta_square_i,
     I32 delta_square_j) {
 
-    bbPass_VertexArrayDepth_struct* projection =
+    bbPass_projectVertexArrayDepth_struct* projection =
          &render_pass->vertex_array_depth;
 
     projection->params.delta_square_i = delta_square_i;
@@ -81,12 +81,12 @@ bbFlag bbPass_VertexArrayDepth_setDeltaSquare(
 }
 
 
-bbFlag bbPass_VertexArrayDepth(
+bbFlag bbPass_projectVertexArrayDepth(
     bbRenderPass* render_pass,
     bbVertexArray* vertex_array,
     bbPixelBuffer* out_buffer) {
 
-    bbPass_VertexArrayDepth_struct* projection =
+    bbPass_projectVertexArrayDepth_struct* projection =
          &render_pass->vertex_array_depth;
 
     GLuint shader_program = projection->shader_program;
