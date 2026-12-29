@@ -87,7 +87,7 @@ int main(void) {
 
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    //bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
+    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 512, 512, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
@@ -132,18 +132,22 @@ int main(void) {
         &ground_surfaces,
         ground_surface) ;
 
-    bbPixelBuffer_lookup(&graphics_app.pixel_buffers,ground_surface->shaded_grass,&shaded_grass);
-    bbAssert(shaded_grass!=NULL);
 
-    bbVertexArray* ground_surface_array;
+    bbPixelBuffer* depth;
+    bbHandle depth_handle;
+    bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &depth,&depth_handle,480,720,GL_R32F,"ANON");
 
-    bbVertexArray_lookup(&graphics_app.vertex_arrays,ground_surface->vertices,&ground_surface_array);
+    bbAssert(!bbGroundSurface_draw(
+        &ground_surfaces,
+        ground_surface,
+        (bbSquareCoords){0,0},
+        buffer2_handle,
+        depth_handle));
 
-    bbPass_projectVertexArray(
-        &graphics_app.render_pass,
-        ground_surface_array,
-        shaded_grass,
-        buffer2);
+    bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
+        depth,buffer1);
+
 
     bbProfiling_stopClock(load_time);
 

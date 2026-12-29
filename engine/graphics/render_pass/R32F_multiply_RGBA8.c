@@ -33,50 +33,50 @@ bbFlag bbPass_R32F_multiply_RGBA8_init(
 
     glProgramUniform1f(program,compositor->scale_location,scale);
     glProgramUniform1f(program,compositor->offset_location,offset);
-
-    const GLfloat vertices[] = {
-        // Position     // UV
-        0.0f, 0.0f,     0.0f, 1.0f,
-        0.0f, 1.0f,     0.0f, 0.0f,
-        1.0f, 0.0f,     1.0f, 1.0f,
-
-        1.0f, 0.0f,     1.0f, 1.0f,
-        0.0f, 1.0f,     0.0f, 0.0f,
-        1.0f, 1.0f,     1.0f, 0.0f
-    };
-
-    glCreateVertexArrays(1, &compositor->vao);
-    glCreateBuffers(1, &compositor->vbo);
-
-    glNamedBufferStorage(
-        compositor->vbo,
-        sizeof(vertices),
-        vertices,
-        0
-    );
-
-    glVertexArrayVertexBuffer(
-        compositor->vao,
-        0,
-        compositor->vbo,
-        0,
-        4 * sizeof(GLfloat)
-    );
-
-    // Position
-    glEnableVertexArrayAttrib(compositor->vao, 0);
-    glVertexArrayAttribFormat(
-        compositor->vao, 0, 2, GL_FLOAT, GL_FALSE, 0
-    );
-    glVertexArrayAttribBinding(compositor->vao, 0, 0);
-
-    // Texture coordinates
-    glEnableVertexArrayAttrib(compositor->vao, 1);
-    glVertexArrayAttribFormat(
-        compositor->vao, 1, 2, GL_FLOAT, GL_FALSE,
-        2 * sizeof(GLfloat)
-    );
-    glVertexArrayAttribBinding(compositor->vao, 1, 0);
+    //
+    // const GLfloat vertices[] = {
+    //     // Position     // UV
+    //     0.0f, 0.0f,     0.0f, 1.0f,
+    //     0.0f, 1.0f,     0.0f, 0.0f,
+    //     1.0f, 0.0f,     1.0f, 1.0f,
+    //
+    //     1.0f, 0.0f,     1.0f, 1.0f,
+    //     0.0f, 1.0f,     0.0f, 0.0f,
+    //     1.0f, 1.0f,     1.0f, 0.0f
+    // };
+    //
+    // glCreateVertexArrays(1, &compositor->vao);
+    // glCreateBuffers(1, &compositor->vbo);
+    //
+    // glNamedBufferStorage(
+    //     compositor->vbo,
+    //     sizeof(vertices),
+    //     vertices,
+    //     0
+    // );
+    //
+    // glVertexArrayVertexBuffer(
+    //     compositor->vao,
+    //     0,
+    //     compositor->vbo,
+    //     0,
+    //     4 * sizeof(GLfloat)
+    // );
+    //
+    // // Position
+    // glEnableVertexArrayAttrib(compositor->vao, 0);
+    // glVertexArrayAttribFormat(
+    //     compositor->vao, 0, 2, GL_FLOAT, GL_FALSE, 0
+    // );
+    // glVertexArrayAttribBinding(compositor->vao, 0, 0);
+    //
+    // // Texture coordinates
+    // glEnableVertexArrayAttrib(compositor->vao, 1);
+    // glVertexArrayAttribFormat(
+    //     compositor->vao, 1, 2, GL_FLOAT, GL_FALSE,
+    //     2 * sizeof(GLfloat)
+    // );
+    // glVertexArrayAttribBinding(compositor->vao, 1, 0);
 
     return bbSuccess;
 }
@@ -111,7 +111,7 @@ bbFlag bbPass_R32F_multiply_RGBA8(
 
     // Bind geometry and draw
     glBindVertexArray(compositor->vao);
-    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
 
     return bbSuccess;
 }

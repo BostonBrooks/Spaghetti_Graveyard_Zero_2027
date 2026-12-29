@@ -35,7 +35,7 @@ bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
 
     bbPass_R32F_to_RGBA8_init(
         &render_pass->r32f_to_rgba8,
-        0.7f, 0.3f);
+        -8000.f, 8000.f);
 
     bbPass_R32F_multiply_RGBA8_init(
         &render_pass->r32f_multiply_rgba8,

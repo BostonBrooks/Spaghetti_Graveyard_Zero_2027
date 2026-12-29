@@ -91,43 +91,97 @@ bbFlag bbGroundSurface_update(
     bbGroundSurfaces* surfaces,
     bbGroundSurface* surface) {
 
+    bbGraphics_app* graphics = surfaces->graphics_app;
+    bbPixelBuffers* buffers = &graphics->pixel_buffers;
+    bbRenderPass* render_pass = &graphics->render_pass;
 
     bbPixelBuffer* grass;
     bbTry(bbPixelBuffer_lookup(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         surface->grass,
         &grass));
 
     bbPixelBuffer* hillshading;
     bbTry(bbPixelBuffer_lookup(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         surface->hillshading,
         &hillshading));
 
     bbPixelBuffer* shaded_grass;
     bbTry(bbPixelBuffer_lookup(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         surface->shaded_grass,
         &shaded_grass));
 
     bbPixelBuffer* heightmap_buffer;
     bbTry(bbPixelBuffer_lookup(
-        &surfaces->graphics_app->pixel_buffers,
+        buffers,
         surfaces->height_texture,
         &heightmap_buffer));
 
     bbTry(bbPass_shadeHeightMap(
-        &surfaces->graphics_app->render_pass,
+        render_pass,
         heightmap_buffer,
         hillshading,
         surface->coords.i,
         surface->coords.j));
 
     bbTry(bbPass_R32F_multiply_RGBA8(
-    &surfaces->graphics_app->render_pass,
+    render_pass,
     hillshading,
     grass,
      shaded_grass));
+
+    return bbSuccess;
+}
+
+
+bbFlag bbGroundSurface_draw(
+    bbGroundSurfaces* surfaces,
+    bbGroundSurface* surface,
+    bbSquareCoords delta_square,
+    bbHandle colour_buffer,
+    bbHandle depth_buffer) {
+
+    bbGraphics_app* graphics_app = surfaces->graphics_app;
+    bbPixelBuffers* buffers = &graphics_app->pixel_buffers;
+    bbRenderPass* render_pass = &graphics_app->render_pass;
+
+    bbPixelBuffer* shaded_grass;
+    bbTry(bbPixelBuffer_lookup(buffers,surface->shaded_grass,&shaded_grass));
+
+    bbVertexArray* ground_surface_array;
+    bbTry(bbVertexArray_lookup(
+        &graphics_app->vertex_arrays,
+        surface->vertices,
+        &ground_surface_array));
+
+    bbPixelBuffer* colour;
+    bbTry(bbPixelBuffer_lookup(buffers,colour_buffer,&colour));
+
+    bbPixelBuffer* depth;
+    bbTry(bbPixelBuffer_lookup(buffers,depth_buffer,&depth));
+
+    bbPass_projectVertexArray_setDeltaSquare(
+        render_pass,
+        delta_square.i,
+        delta_square.j);
+
+    bbPass_projectVertexArray(
+        &graphics_app->render_pass,
+        ground_surface_array,
+        shaded_grass,
+        colour);
+
+    bbPass_projectVertexArrayDepth_setDeltaSquare(
+    render_pass,
+    delta_square.i,
+    delta_square.j);
+
+    bbPass_projectVertexArrayDepth(
+        &graphics_app->render_pass,
+        ground_surface_array,
+        depth);
 
     return bbSuccess;
 }

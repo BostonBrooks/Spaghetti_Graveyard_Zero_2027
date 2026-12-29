@@ -166,13 +166,13 @@ bbFlag bbPass_interpolateHeightMap(
 	glBindFramebuffer(GL_FRAMEBUFFER, out_buffer->shared_fbo);
 
 
-	glBindVertexArray(compositor->vao);
 
 	glDisable(GL_BLEND);
 	glDisable(GL_DEPTH_TEST);
 	glDisable(GL_SCISSOR_TEST);
 	glDisable(GL_CULL_FACE);
 
+	glBindVertexArray(compositor->vao);
 	glDrawArrays(GL_TRIANGLES, 0, 3);
 
 	glFinish();
