@@ -1,8 +1,8 @@
-#include "engine/graphics/compositor/HeightMap_shade.h"
+#include "engine/graphics/render_pass/HeightMap_shade.h"
 #include <stdlib.h>
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/render_pass/bbShader.h"
-
+#include "engine/graphics/render_pass/bbRenderPass.h"
 static const float L_Kernel[65] = {0.000000, -0.001032, -0.004303, -0.009948,
                             -0.017905, -0.027892, -0.039389, -0.051644, -0.063684, -0.074349, -0.082335,
                             -0.086260, -0.084725, -0.076399, -0.060095, -0.034851, 0.000000, 0.044764,
@@ -44,8 +44,8 @@ static const float GD_Kernel[97] = {-0.000370, -0.000525, -0.000739, -0.001032,
 
 
 
-bbFlag bbCompositor_shade_init(
-	bbCompositor_HeightMap_shade *compositor,
+bbFlag bbPass_HeightMap_shade_init(
+	bbPass_HeightMap_shade_struct *compositor,
 	U32 points_per_pixel,
 	U32 pixels_per_tile,
 	U32 tiles_per_square,
@@ -131,12 +131,16 @@ bbFlag bbCompositor_shade_init(
 };
 
 
-bbFlag bbCompose_HeightMap_shade(
-	bbCompositor_HeightMap_shade *compositor,
+bbFlag bbPass_HeightMap_shade(
+	bbRenderPass *render_pass,
 	bbPixelBuffer* in_buffer,
 	bbPixelBuffer* out_buffer,
 	I32 square_i,
 	I32 square_j) {
+
+
+	bbPass_HeightMap_shade_struct* compositor =
+		&render_pass->height_map_shade;
 
 	GLuint program = compositor->shader_program;
 	glProgramUniform2i(

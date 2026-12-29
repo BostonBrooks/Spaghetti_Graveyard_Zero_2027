@@ -41,5 +41,12 @@ bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
         &render_pass->r32f_multiply_rgba8,
         0.7f, 0.3f);
 
+    bbPass_HeightMap_shade_init(
+        &render_pass->height_map_shade,
+        POINTS_PER_PIXEL,
+        PIXELS_PER_TILE,
+        TILES_PER_SQUARE,
+        HEIGHT_MAP_PADDING);
+
     return bbSuccess;
 }

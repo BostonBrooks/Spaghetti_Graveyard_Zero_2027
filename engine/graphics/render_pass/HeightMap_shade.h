@@ -1,10 +1,12 @@
-#ifndef BB_HEIGHTMAP_INTERPOLATE_H
-#define BB_HEIGHTMAP_INTERPOLATE_H
+#ifndef BB_HEIGHTMAP_TO_HILLSHADING_H
+#define BB_HEIGHTMAP_TO_HILLSHADING_H
 #include "engine/common/bbIntTypes.h"
 
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
+
+typedef struct bbRenderPass bbRenderPass;
 
 typedef struct {
 
@@ -22,20 +24,20 @@ typedef struct {
 
     GLuint vao;
 
-} bbCompositor_HeightMap_interpolate;
+} bbPass_HeightMap_shade_struct;
 
-bbFlag bbCompositor_interpolate_init(
-    bbCompositor_HeightMap_interpolate *compositor,
+bbFlag bbPass_HeightMap_shade_init(
+    bbPass_HeightMap_shade_struct *compositor,
     U32 points_per_pixel,
     U32 pixels_per_tile,
     U32 tiles_per_square,
     U32 height_map_padding);
 
-bbFlag bbCompose_HeightMap_interpolate(
-    bbCompositor_HeightMap_interpolate *compositor,
+bbFlag bbPass_HeightMap_shade(
+    bbRenderPass *render_pass,
     bbPixelBuffer* height_map,
-    bbPixelBuffer* interpolated,
+    bbPixelBuffer* hillshading,
     I32 square_i,
     I32 square_j);
 
-#endif //BB_HEIGHTMAP_INTERPOLATE_H
+#endif //BB_HEIGHTMAP_TO_HILLSHADING_H

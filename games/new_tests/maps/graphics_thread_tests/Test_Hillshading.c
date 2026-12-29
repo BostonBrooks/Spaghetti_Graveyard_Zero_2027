@@ -23,8 +23,8 @@
 #define BB_CALLBACK_IMPLEMENTATION
 #include "engine/common/bbCallback.h"
 #include "engine/geometry/bbHeightMap.h"
-#include "engine/graphics/compositor/HeightMap_interpolate.h"
-#include "engine/graphics/compositor/HeightMap_shade.h"
+#include "../../../../engine/graphics/render_pass/HeightMap_interpolate.h"
+#include "../../../../engine/graphics/render_pass/HeightMap_shade.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 
@@ -145,14 +145,7 @@ int main(void) {
         &output_buffer,NULL,512,512,GL_RGBA8,"output buffer" );
 
 
-    bbCompositor_HeightMap_shade hillshading_compositor;
-    bbCompositor_shade_init(
-        &hillshading_compositor,
-        POINTS_PER_PIXEL,
-        PIXELS_PER_TILE,
-        TILES_PER_SQUARE,
-        HEIGHT_MAP_PADDING
-        );
+
 
     bbPixelBuffer* heightmap_buffer;
     bbPixelBuffer_newFromFile(
@@ -162,12 +155,11 @@ int main(void) {
     &heightmap_buffer,
     NULL);
 
-    bbCompose_HeightMap_shade(
-        &hillshading_compositor,
+    bbPass_HeightMap_shade(
+        &graphics_app.render_pass,
         heightmap_buffer,
         hillshading_buffer,
         0,0);
-
 
 
 

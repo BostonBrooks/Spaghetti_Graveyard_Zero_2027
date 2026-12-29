@@ -128,8 +128,8 @@ add_library(bbGraphics STATIC
         engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
-        engine/graphics/compositor/HeightMap_interpolate.c
-        engine/graphics/compositor/HeightMap_shade.c
+        engine/graphics/render_pass/HeightMap_interpolate.c
+        engine/graphics/render_pass/HeightMap_shade.c
         engine/graphics/pixel_buffers/bbPixelBuffer_clear.c
         engine/graphics/render_pass/bbShader.c
         engine/graphics/render_pass/bbRenderPass.c

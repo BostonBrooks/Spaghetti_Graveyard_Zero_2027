@@ -1,7 +1,7 @@
-#include "engine/graphics/compositor/HeightMap_interpolate.h"
-
+#include "engine/graphics/render_pass/HeightMap_interpolate.h"
 #include <stdlib.h>
 
+#include "bbRenderPass.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/render_pass/bbShader.h"
 
@@ -47,7 +47,7 @@ static const float GD_Kernel[97] = {-0.000370, -0.000525, -0.000739, -0.001032,
 
 
 bbFlag bbCompositor_interpolate_init(
-	bbCompositor_HeightMap_interpolate *compositor,
+	bbPass_HeightMap_interpolate_struct *compositor,
 	U32 points_per_pixel,
 	U32 pixels_per_tile,
 	U32 tiles_per_square,
@@ -134,11 +134,13 @@ bbFlag bbCompositor_interpolate_init(
 
 
 bbFlag bbCompose_HeightMap_interpolate(
-	bbCompositor_HeightMap_interpolate *compositor,
+	bbRenderPass* render_pass,
 	bbPixelBuffer* in_buffer,
 	bbPixelBuffer* out_buffer,
 	I32 square_i,
 	I32 square_j) {
+	bbPass_HeightMap_interpolate_struct* compositor =
+		&render_pass->height_map_interpolate;
 
 	GLuint program = compositor->shader_program;
 	glProgramUniform2i(
