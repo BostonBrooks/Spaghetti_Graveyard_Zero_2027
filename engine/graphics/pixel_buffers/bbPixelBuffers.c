@@ -368,3 +368,11 @@ bbFlag bbPixelBuffer_newFromFile(
         }}
     return bbFail;
 }
+
+
+bbFlag bbPixelBuffer_lookup(
+    bbPixelBuffers* buffers,
+    bbHandle handle,
+    bbPixelBuffer** buffer) {
+    return bbSegmentedPool_lookup(buffers->pool,handle,(void**)buffer);
+}

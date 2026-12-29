@@ -17,11 +17,19 @@ typedef struct bbGroundSurface {
 typedef struct bbGroundSurfaces {
     bbGraphics_app* graphics_app;
     bbSegmentedPool* pool;
-    // Ground surface array
+
+    //this is a temporary placeholder
+    bbHandle test_surface;
+
     bbSquareCoords dimensions;
     bbHeightMap height_map;
     bbHandle height_texture;
 } bbGroundSurfaces;
+
+bbFlag bbGroundSurface_lookup(
+    bbGroundSurfaces* surfaces,
+    bbHandle handle,
+    bbGroundSurface** surface);
 
 bbFlag bbGroundSurfaces_init(
     bbGraphics_app* graphics_app,
@@ -29,9 +37,36 @@ bbFlag bbGroundSurfaces_init(
     bbSquareCoords dimensions,
     const char* height_map_file);
 
+bbFlag bbGroundSurfaces_draw(
+    bbGroundSurfaces* surfaces,
+    bbMapCoords camera,
+    float scale,
+    bbHandle colour_buffer,
+    bbHandle depth_buffer);
+
+bbFlag bbGroundSurfaces_free(
+    bbGroundSurfaces* surfaces);
+
 bbFlag bbGroundSurface_init(
     bbGroundSurfaces* surfaces,
     bbGroundSurface** surface,
+    bbHandle* handle,
     bbSquareCoords square_coords);
+
+bbFlag bbGroundSurface_update(
+    bbGroundSurfaces* surfaces,
+    bbGroundSurface* surface);
+
+bbFlag bbGroundSurface_draw(
+    bbGroundSurfaces* surfaces,
+    bbGroundSurface* surface,
+    bbSquareCoords delta_square,
+    bbHandle colour_buffer,
+    bbHandle depth_buffer);
+
+bbFlag bbGroundSurface_free(
+    bbGroundSurfaces* surfaces,
+    bbHandle handle);
+
 
 #endif //BB_GROUNDSURFACE_H

@@ -53,4 +53,9 @@ bbFlag bbPixelBuffer_newFromFile(
     bbPixelBuffer** buffer,
     bbHandle* handle);
 
+
+bbFlag bbPixelBuffer_lookup(
+    bbPixelBuffers* buffers,
+    bbHandle handle,
+    bbPixelBuffer** buffer);
 #endif //BB_PIXEL_BUFFERS_H

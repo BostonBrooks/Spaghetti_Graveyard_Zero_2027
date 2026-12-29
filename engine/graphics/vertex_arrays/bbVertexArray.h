@@ -50,4 +50,8 @@ bbFlag bbVertexArray_newFromHeightMap(
     bbVertexArray** array,
     bbHandle* handle);
 
+bbFlag bbVertexArray_lookup(
+    bbVertexArrays* arrays,
+    bbHandle handle,
+    bbVertexArray** array);
 #endif //BB_VERTEX_ARRAY_H

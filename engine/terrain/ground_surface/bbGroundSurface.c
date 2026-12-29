@@ -40,14 +40,15 @@ bbFlag bbGroundSurfaces_init(bbGraphics_app* graphics_app,
 bbFlag bbGroundSurface_init(
     bbGroundSurfaces* surfaces,
     bbGroundSurface** surface,
-    bbSquareCoords square_coords) {
+    bbHandle* handle,
+    bbSquareCoords square_coords){
 
     bbGroundSurface* new_surface;
-
+    bbHandle new_handle;
 
     bbTry(bbSegmentedPool_alloc(
         surfaces->pool,
-        NULL, (void**)&new_surface));
+        &new_handle, (void**)&new_surface));
 
     new_surface->coords = square_coords;
 
@@ -73,6 +74,28 @@ bbFlag bbGroundSurface_init(
     &surfaces->graphics_app->pixel_buffers,
     NULL,&new_surface->shaded_grass,512,512,GL_RGBA8,"ANON" ));
 
-    *surface = new_surface;
+    bbHack("surfaces->test_surface is a hack");
+    surfaces->test_surface = new_handle;
+    if (surface != NULL) *surface = new_surface;
+    if (handle != NULL) *handle = new_handle;
     return bbSuccess;
+}
+
+
+bbFlag bbGroundSurface_lookup(
+    bbGroundSurfaces* surfaces,
+    bbHandle handle,
+    bbGroundSurface** surface) {
+    return bbSegmentedPool_lookup(surfaces->pool,handle,(void**surface);
+}
+
+bbFlag bbGroundSurface_update(
+    bbGroundSurfaces* surfaces,
+    bbGroundSurface* surface) {
+
+
+    bbVertexArray vertices;
+    bbPixelBuffer grass;
+    bbPixelBuffer hillshading;
+    bbPixelBuffer shaded_grass;
 }

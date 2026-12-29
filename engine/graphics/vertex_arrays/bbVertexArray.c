@@ -156,3 +156,11 @@ bbFlag bbVertexArray_newFromHeightMap(
 
     return bbSuccess;
 }
+
+
+bbFlag bbVertexArray_lookup(
+    bbVertexArrays* arrays,
+    bbHandle handle,
+    bbVertexArray** array) {
+    return bbSegmentedPool_lookup(arrays->pool,handle,(void**)array);
+}
