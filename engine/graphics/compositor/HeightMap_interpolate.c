@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 #include "engine/common/bbDiagnostics.h"
+#include "engine/graphics/render_pass/bbShader.h"
 
 static const float L_Kernel[65] = {0.000000, -0.001032, -0.004303, -0.009948,
                             -0.017905, -0.027892, -0.039389, -0.051644, -0.063684, -0.074349, -0.082335,
@@ -42,131 +43,6 @@ static const float GD_Kernel[97] = {-0.000370, -0.000525, -0.000739, -0.001032,
                              0.008433, 0.006407, 0.004826, 0.003605, 0.002670, 0.001962, 0.001429, 0.001032,
                              0.000739, 0.000525, 0.000000};
 
-static const char *vertex_source =
-	"#version 450 core\n\
-\
-out vec2 UV;\
-\
-void main()\
-{\
-	vec2 positions[3] = vec2[3](\
-		vec2(-1.0, -1.0),\
-		vec2( 3.0, -1.0),\
-		vec2(-1.0,  3.0)\
-	);\
-    vec2 position = positions[gl_VertexID];\
-	gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);\
-	UV = position * 0.5 + 0.5;\
-}";
-
-//in init glCreateVertexArrays(1, &compositor->vao);
-
-// //in compose
-// glBindVertexArray(compositor->vao);
-// glDrawArrays(GL_TRIANGLES, 0, 3);
-
-static const char *heightShader =
-	"#version 450 core\n"
-	"uniform int points_per_pixel;\n"
-	"uniform int pixels_per_tile;\n"
-	"uniform int tiles_per_square;\n"
-	"uniform int height_map_padding;\n"
-    "uniform ivec2 buffer_size;\n"
-	"\n"
-	"uniform float L_Kernel[65];\n"
-	"uniform float GD_Kernel[97];\n"
-	"uniform ivec2 square_coords;\n"
-	"layout(binding = 0) uniform sampler2D height_map;\n"
-	"layout(location = 0) out float hillshading;\n"
-	"\n"
-	"void main()\n"
-	"{\n"
-    //"vec2 uv = gl_FragCoord.yx / vec2(buffer_size.yx);\n"
-
-"vec2 uv = gl_FragCoord.xy / vec2(buffer_size.xy);\n"
-"uv.y = 1.0 - uv.y;\n"
-    "int square_size = pixels_per_tile * tiles_per_square;\n"
-	"ivec2 pixel = ivec2(uv * float(square_size));\n"
-	"ivec2 tile = pixel / pixels_per_tile;\n"
-	"ivec2 remainder = pixel % pixels_per_tile;\n"
-	"    ivec2 heightmap_coord =\n"
-	"        square_coords * tiles_per_square\n"
-	"        + tile\n"
-	"        + height_map_padding;\n"
-	"float elevation = 0.0;\n"
-	"for (int i = -1; i < 3; i++) {\n"
-	"	for (int j = -1; j < 3; j++) {\n"
-	"		int X = i * pixels_per_tile - remainder.x;\n"
-	"		int Y = j * pixels_per_tile - remainder.y;\n"
-	"		float height = texelFetch(\n"
-	"			height_map,\n"
-	"			heightmap_coord + ivec2(i, j),\n"
-	"			0\n"
-	"		).r;\n"
-	"		elevation += height\n"
-	"				   * L_Kernel[X + 32]\n"
-	"				   * L_Kernel[Y + 32];\n"
-	"	}\n"
-	"}\n"
-	"hillshading = elevation;\n"
-	"}\n";
-
-
-static GLuint compileShader(GLenum type, const char *source) {
-	GLuint shader = glCreateShader(type);
-
-	glShaderSource(shader, 1, &source, NULL);
-	glCompileShader(shader);
-
-	GLint success;
-	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-
-	if (!success) {
-		char log[4096];
-
-		glGetShaderInfoLog(shader, sizeof(log), NULL, log);
-
-		bbDebug( "Shader compilation failed:\n%s\n", log);
-		exit(EXIT_FAILURE);
-	}
-
-	return shader;
-}
-static GLuint pixel_buffer_program;
-
-static GLuint createProgram(void) {
-
-	GLuint vertex = compileShader(
-		GL_VERTEX_SHADER, vertex_source);
-
-	GLuint fragment = compileShader(
-		GL_FRAGMENT_SHADER, heightShader);
-
-	pixel_buffer_program = glCreateProgram();
-
-	glAttachShader(pixel_buffer_program, vertex);
-	glAttachShader(pixel_buffer_program, fragment);
-
-	glLinkProgram(pixel_buffer_program);
-
-	GLint success;
-	glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
-
-	if (!success) {
-		char log[4096];
-
-		glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
-
-		bbDebug( "Program linking failed:\n%s\n", log);
-		exit(EXIT_FAILURE);
-	}
-
-	glDeleteShader(vertex);
-	glDeleteShader(fragment);
-
-	return pixel_buffer_program;
-}
-
 
 
 
@@ -177,7 +53,15 @@ bbFlag bbCompositor_interpolate_init(
 	U32 tiles_per_square,
 	U32 height_map_padding){
 
-	GLuint program = createProgram();
+	GLuint vertex = bbShader_compileFromFile(
+		GL_VERTEX_SHADER,
+		"render_pass/FullScreen.vert");
+	GLuint fragment = bbShader_compileFromFile(
+		GL_FRAGMENT_SHADER,
+		"render_pass/HeightMap_interpolate.frag");
+	GLuint program = bbShader_linkProgram(vertex, fragment);
+	glDeleteShader(vertex);
+	glDeleteShader(fragment);
 
 	glCreateVertexArrays(1, &compositor->vao);
 	compositor->shader_program = program;

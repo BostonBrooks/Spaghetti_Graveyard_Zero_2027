@@ -6,103 +6,27 @@
 #include "engine/common/bbFlag.h"
 #include "engine/dependencies/CSFML.h"
 #include "engine/graphics/pixel_buffers/bbPixelBuffers.h"
-static const char *renderer_fragmentSource =
-    "#version 450 core\n"
-    "layout(binding = 0) uniform sampler2D scalar_texture;\n"
-    "uniform float minimum;\n"
-    "uniform float maximum;\n"
-    "in vec2 UV;\n"
-    "out vec4 fragColor;\n"
-    "void main()\n"
-    "{\n"
-    "    float value = texture(scalar_texture, UV).r;\n"
-    "    float grey = clamp(\n"
-    "        (value - minimum) / (maximum - minimum),\n"
-    "        0.0, 1.0);\n"
-    "    fragColor = vec4(vec3(grey), 1.0);\n"
-    "}\n";
-
-static const char *renderer_vertexSource =
-    "#version 450 core\n\
-\
-out vec2 UV;\
-\
-void main()\
-{\
-	vec2 positions[3] = vec2[3](\
-		vec2(-1.0, -1.0),\
-		vec2( 3.0, -1.0),\
-		vec2(-1.0,  3.0)\
-	);\
-    vec2 position = positions[gl_VertexID];\
-	gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);\
-	UV = position * 0.5 + 0.5;\
-}";
-
-
-static GLuint compileShader(GLenum type, const char *source) {
-    GLuint shader = glCreateShader(type);
-
-    glShaderSource(shader, 1, &source, NULL);
-    glCompileShader(shader);
-
-    GLint success;
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-
-    if (!success) {
-        char log[4096];
-
-        glGetShaderInfoLog(shader, sizeof(log), NULL, log);
-
-        bbDebug( "Shader compilation failed:\n%s\n", log);
-        exit(EXIT_FAILURE);
-    }
-
-    return shader;
-}
-static GLuint pixel_buffer_program;
-
-static GLuint createProgram(void) {
-
-    GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, renderer_vertexSource);
-
-    GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, renderer_fragmentSource);
-
-    pixel_buffer_program = glCreateProgram();
-
-    glAttachShader(pixel_buffer_program, vertex);
-    glAttachShader(pixel_buffer_program, fragment);
-
-    glLinkProgram(pixel_buffer_program);
-
-    GLint success;
-    glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
-
-    if (!success) {
-        char log[4096];
-
-        glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
-
-        bbDebug( "Program linking failed:\n%s\n", log);
-        exit(EXIT_FAILURE);
-    }
-
-    glDeleteShader(vertex);
-    glDeleteShader(fragment);
-
-    return pixel_buffer_program;
-}
-
-
-
+#include "engine/graphics/render_pass/bbShader.h"
 
 bbFlag bbCompositor_R32F_to_RGBA8_init(
     bbCompositor_R32F_to_RGBA8 *compositor,
     float minimum, float maximum) {
 
-    GLuint program = createProgram();
+
+
+    GLuint vertex = bbShader_compileFromFile(
+        GL_VERTEX_SHADER,
+        "render_pass/FullScreen.vert");
+
+    GLuint fragment = bbShader_compileFromFile(
+        GL_FRAGMENT_SHADER,
+        "render_pass/R32F_to_RGBA8.frag");
+
+
+    GLuint program = bbShader_linkProgram(vertex, fragment);
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
 
     compositor->shader_program = program;
     compositor->minimum_location =

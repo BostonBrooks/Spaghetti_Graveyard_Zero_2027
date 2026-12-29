@@ -64,3 +64,28 @@ GLuint bbShader_compileFromFile(
 
     return return_value;
 }
+
+
+GLuint bbShader_linkProgram(GLuint vertex, GLuint fragment) {
+
+    GLuint pixel_buffer_program = glCreateProgram();
+
+    glAttachShader(pixel_buffer_program, vertex);
+    glAttachShader(pixel_buffer_program, fragment);
+
+    glLinkProgram(pixel_buffer_program);
+
+    GLint success;
+    glGetProgramiv(pixel_buffer_program, GL_LINK_STATUS, &success);
+
+    if (!success) {
+        char log[4096];
+
+        glGetProgramInfoLog(pixel_buffer_program, sizeof(log), NULL, log);
+
+        bbDebug( "Program linking failed:\n%s\n", log);
+        exit(EXIT_FAILURE);
+    }
+
+    return pixel_buffer_program;
+}
