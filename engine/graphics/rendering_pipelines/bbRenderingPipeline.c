@@ -59,7 +59,10 @@ bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buf
     float v1 = draw_buffer_element->v1;
     GLuint texture_array = draw_buffer_element->texture_array;
     U32 layer = draw_buffer_element->array_layer;
-    U32 binding = 0;
+
+    U32 binding = texture_array ==
+        rendering_buffers->widget_draw_buffer_array.data[0].texture_array
+        ? 0 : 1;
 
     bbWidgetSpriteVertexBuffer_element batch_element = {
         .vertices = {
@@ -152,6 +155,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
         //bbHack("We only use one texture unit and array layer\n");
         glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
+        glBindTextureUnit(1, rendering_buffers->widget_draw_buffer_array.data[1].texture_array);
         //glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
         glBindVertexArray(rendering_environment->widget_vao);
         glDrawArrays(
