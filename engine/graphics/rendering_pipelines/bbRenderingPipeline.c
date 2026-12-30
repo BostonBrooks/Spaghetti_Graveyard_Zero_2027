@@ -49,21 +49,31 @@ bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buf
 
     bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
 
-    float vertices[] = {
-        // Position   // UV
-        draw_buffer_element->x0, draw_buffer_element->y0, draw_buffer_element->u0, draw_buffer_element->v0,
-        draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
-        draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
-        draw_buffer_element->x1, draw_buffer_element->y0, draw_buffer_element->u1, draw_buffer_element->v0,
-        draw_buffer_element->x0, draw_buffer_element->y1, draw_buffer_element->u0, draw_buffer_element->v1,
-        draw_buffer_element->x1, draw_buffer_element->y1, draw_buffer_element->u1, draw_buffer_element->v1
+    float x0 = draw_buffer_element->x0;
+    float y0 = draw_buffer_element->y0;
+    float x1 = draw_buffer_element->x1;
+    float y1 = draw_buffer_element->y1;
+    float u0 = draw_buffer_element->u0;
+    float v0 = draw_buffer_element->v0;
+    float u1 = draw_buffer_element->u1;
+    float v1 = draw_buffer_element->v1;
+    GLuint texture_array = draw_buffer_element->texture_array;
+    U32 layer = draw_buffer_element->array_layer;
+    U32 binding = 0;
+
+    bbWidgetSpriteVertexBuffer_element batch_element = {
+        .vertices = {
+            {x0, y0, u0, v0, layer, binding},
+            {x1, y0, u1, v0, layer, binding},
+            {x0, y1, u0, v1, layer, binding},
+            {x1, y0, u1, v0, layer, binding},
+            {x0, y1, u0, v1, layer, binding},
+            {x1, y1, u1, v1, layer, binding}
+        }
     };
-    bbVertexBuffer_element batch_element;
 
-    memcpy(&batch_element,vertices,sizeof(bbVertexBuffer_element));
-
-    bbArray_push(&rendering_buffers->vertex_buffer_array, batch_element);
     bbAssert(rendering_buffers->vertex_buffer_array.length < 200000);
+    bbArray_push(&rendering_buffers->vertex_buffer_array, batch_element);
 
     return bbSuccess;
 
@@ -128,9 +138,9 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
     if (rendering_buffers->vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
-         rendering_environment->pixelbuffer_vbo,
+         rendering_environment->widget_vbo,
      0,
-    sizeof(bbVertexBuffer_element)* rendering_buffers->vertex_buffer_array.length,
+    sizeof(bbWidgetVertexBuffer_element)* rendering_buffers->vertex_buffer_array.length,
     rendering_buffers->vertex_buffer_array.data
     );
 
@@ -143,7 +153,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
         //bbHack("We only use one texture unit and array layer\n");
         glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
         glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
-        glBindVertexArray(rendering_environment->pixelbuffer_vao);
+        glBindVertexArray(rendering_environment->widget_vao);
         glDrawArrays(
             GL_TRIANGLES,
             0,
@@ -238,7 +248,7 @@ typedef struct bbRenderingPipeline_drawPixelBuffer_cl {
     bbRenderingPipeline *pipeline;
 } bbRenderingPipeline_cl;
 
-bbFlag bbRenderingPipeline_drawPixelBuffer_fn (bbPixelBuffer_element* element, bbRenderingPipeline_cl* cl) {
+bbFlag bbRenderingPipeline_drawPixelBuffer_fn (bbPixelDrawBuffer_element* element, bbRenderingPipeline_cl* cl) {
 
 
     bbRenderingPipeline* pipeline = cl->pipeline;

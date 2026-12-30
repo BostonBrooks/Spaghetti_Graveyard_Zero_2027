@@ -10,6 +10,11 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
+
+#define STBI_ONLY_PNG
+#define STB_IMAGE_IMPLEMENTATION
+#include "engine/dependencies/stb_image.h"
+
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 #include "engine/lua/bbLuaHelpers.h"

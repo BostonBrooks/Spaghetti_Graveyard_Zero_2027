@@ -179,7 +179,7 @@ bbFlag bbDrawFunction_pixelBuffer(
 
 
 
-    bbPixelBuffer_element pixel_buffer_element;
+    bbPixelDrawBuffer_element pixel_buffer_element;
     pixel_buffer_element.x0 = x0;
     pixel_buffer_element.y0 = y0;
     pixel_buffer_element.x1 = x1;

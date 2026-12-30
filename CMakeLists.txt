@@ -272,6 +272,8 @@ set_target_properties(Test_VertexArrays PROPERTIES
 
 add_executable(Test_Benchmark
         games/new_tests/maps/graphics_thread_tests/Test_Benchmark.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
 )
 target_link_libraries(Test_Benchmark PRIVATE
         bbLua
