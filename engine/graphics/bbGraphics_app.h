@@ -48,6 +48,8 @@ typedef struct bbGraphics_app{
 
     bbRenderPass render_pass;
 
+    U32 max_texture_units;
+
 } bbGraphics_app ;
 
 bbFlag bbGraphics_init(bbGraphics_app* graphics_app,

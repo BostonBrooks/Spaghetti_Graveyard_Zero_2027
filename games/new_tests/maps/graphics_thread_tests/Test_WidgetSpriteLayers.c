@@ -41,7 +41,7 @@ int main(void) {
     bbAssert(!bbGraphics_init(&graphics_app,
                     512,
                     500,
-                    8));
+                    1));
 
     printf("Graphics initialised successfully\n");
 

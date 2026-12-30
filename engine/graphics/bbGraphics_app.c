@@ -19,6 +19,13 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     sfContext_setActive(context,sfTrue);
     graphics_app->default_context = context;
 
+    GLint max_texture_units;
+    glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS, &max_texture_units);
+    printf("max texture units: %d\n", max_texture_units);
+    graphics_app->max_texture_units = max_texture_units;
+
+
+
     flag = bbTextureHeap_new(&graphics_app->heap,atlas_width,atlas_height,layers_per_segment);
     bbAssert(flag == bbSuccess, "bbTextureHeap_new failed\n");
     flag = bbDictionary_new(&graphics_app->textures.names,19,4);
@@ -33,6 +40,9 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     bbAssert(!bbVertexArrays_init(&graphics_app->vertex_arrays));
 
     bbAssert(!bbRenderPass_init(&graphics_app->render_pass));
+
+
+
     return bbSuccess;
 }
 
