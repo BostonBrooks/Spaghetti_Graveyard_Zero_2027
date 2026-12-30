@@ -32,11 +32,14 @@ bbFlag bbPass_R32F_to_RGBA8_init(
     compositor->shader_program = program;
     compositor->minimum_location =
         glGetUniformLocation(program, "minimum");
+    glProgramUniform1f(program,compositor->minimum_location,minimum);
+
+    compositor->minimum = minimum;
     compositor->maximum_location =
         glGetUniformLocation(program, "maximum");
-
-    glProgramUniform1f(program,compositor->minimum_location,minimum);
     glProgramUniform1f(program,compositor->maximum_location,maximum);
+    compositor->maximum = maximum;
+
     //
     // const GLfloat vertices[] = {
     //     // Position     // UV

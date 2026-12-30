@@ -84,8 +84,8 @@ bbFlag bbPixelBuffer_new(
     glClearNamedFramebufferfv(
         framebuffer, GL_COLOR, 0, green);
 
-    bbDebug("Creating buffer texture texture %u\n",
-        texture);
+    //bbDebug("Creating buffer texture texture %u\n",
+    //    texture);
 
     new_buffer->shared_texture = texture;
     new_buffer->shared_fbo = framebuffer;

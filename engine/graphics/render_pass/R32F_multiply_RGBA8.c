@@ -28,9 +28,10 @@ bbFlag bbPass_R32F_multiply_RGBA8_init(
     compositor->shader_program = program;
     compositor->scale_location =
         glGetUniformLocation(program, "scale");
+    compositor->scale = scale;
     compositor->offset_location =
         glGetUniformLocation(program, "offset");
-
+    compositor->offset = offset;
     glProgramUniform1f(program,compositor->scale_location,scale);
     glProgramUniform1f(program,compositor->offset_location,offset);
     //

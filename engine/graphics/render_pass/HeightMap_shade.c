@@ -142,8 +142,8 @@ bbFlag bbPass_shadeHeightMap(
 	bbPass_HeightMap_shade_struct* compositor =
 		&render_pass->height_map_shade;
 
-	bbDebug("square_i = %u, square_j = %u, location = %d\n",
-	square_i, square_j, compositor->square_coords_location);
+	//bbDebug("square_i = %u, square_j = %u, location = %d\n",
+	//square_i, square_j, compositor->square_coords_location);
 
 
 	GLuint program = compositor->shader_program;
@@ -162,7 +162,7 @@ bbFlag bbPass_shadeHeightMap(
 		out_buffer->height
 	);
 
-	bbDebug("out buffer width = %u, height = %u\n", out_buffer->width, out_buffer->height);
+	//bbDebug("out buffer width = %u, height = %u\n", out_buffer->width, out_buffer->height);
 
 	glUseProgram(program);
 

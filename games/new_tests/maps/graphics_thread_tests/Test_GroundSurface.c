@@ -90,7 +90,7 @@ int main(void) {
 
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER1', 720, 480, graphics.RGBA8)");
-    bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
+    //bbLua_dostring(lua_app.L, "gui.addPixelBuffer('CHILD', 'BUFFER1')");
 
     bbLua_dostring(lua_app.L, "graphics.newPixelBuffer('BUFFER2', 512, 512, graphics.RGBA8)");
     bbLua_dostring(lua_app.L, "gui.addPixelBuffer('ROOT', 'BUFFER2')");
@@ -127,7 +127,7 @@ int main(void) {
 
     bbGroundSurfaces_init(&graphics_app, &ground_surfaces,
         (bbSquareCoords){6,7},
-        "graphics/HeightMap16.png");
+        "graphics/HeightMap16_2.png");
 
     bbGroundSurface_init(&ground_surfaces,&ground_surface,
         NULL,(bbSquareCoords){1,1});
@@ -159,23 +159,29 @@ int main(void) {
     camera.sub_square.j = 0;
     camera.sub_square.k = 0;
 
+    float scale = 1.f;
 
     bbGroundSurfaces_draw(
         &ground_surfaces,
         camera,
-        1.0,
+        scale,
         buffer1_handle,
         depth_handle);
 
 
-    bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
-        depth,buffer2);
+
+    bbPass_fog(
+        &graphics_app.render_pass,
+        depth,
+        buffer1,
+        buffer2);
+
 
 
     bbProfiling_stopClock(load_time);
 
-    while (1)
-    //for (U32 i = 0; i < 100; i++)
+    //while (1)
+    for (U32 i = 0; i < 10000; i++)
     {
         bbGraphicsEvent event;
         while (bbGraphics_pollEvent(&graphics_app, &event) == bbSuccess)
@@ -206,31 +212,60 @@ int main(void) {
                     movement.sub_square.j = -64;
                     camera = bbMapCoords_add(camera,movement);
 
+                } else if (event.event.key.code == sfKeyAdd) {
+                    scale *= 1.1;
+
+                } else if (event.event.key.code == sfKeySubtract) {
+                    scale /= 1.1;
+
                 }
 
-
+/*
                 bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
                 bbPixelBuffer_clear(buffer1,1.0, 1.0, 0.f, 1.f);
 
                 bbGroundSurfaces_draw(
                     &ground_surfaces,
                     camera,
-                    1.0,
+                    scale,
                     buffer1_handle,
                     depth_handle);
 
-                bbPass_R32F_to_RGBA8(&graphics_app.render_pass,
-                        depth,buffer2);
 
+
+                bbPass_fog(
+                    &graphics_app.render_pass,
+                    depth,
+                    buffer1,
+                    buffer2);
+*/
             } else {
                 bbGUI_handleEvent(&gui_app, &event);
             }
         }
 
-        //bbProfiling_accumulateCounter(sprites_drawn, 10000);
         bbProfiling_startClock(draw_time);
-        bbGUI_Windows_draw(&gui_app);
+        bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
+        bbPixelBuffer_clear(buffer1,1.0, 1.0, 0.f, 1.f);
+
+        bbGroundSurfaces_draw(
+            &ground_surfaces,
+            camera,
+            scale,
+            buffer1_handle,
+            depth_handle);
+
+        bbPass_fog(
+            &graphics_app.render_pass,
+            depth,
+            buffer1,
+            buffer2);
+        glFinish();
         bbProfiling_stopClock(draw_time);
+
+        //bbProfiling_accumulateCounter(sprites_drawn, 10000);
+
+        bbGUI_Windows_draw(&gui_app);
 
 
         bbRenderingPipelines_drawPixelBuffers(&graphics_app);
@@ -251,12 +286,12 @@ int main(void) {
     }
 
 
-    bbProfiling_printCounter(sprites_drawn);
+    // bbProfiling_printCounter(sprites_drawn);
     bbProfiling_printClock(load_time);
     bbProfiling_printClock(draw_time);
-    bbProfiling_printClock(batch_time);
-    bbProfiling_printClock(render_time);
-    bbProfiling_printClock(display_time);
+    // bbProfiling_printClock(batch_time);
+    // bbProfiling_printClock(render_time);
+    // bbProfiling_printClock(display_time);
 
 
 

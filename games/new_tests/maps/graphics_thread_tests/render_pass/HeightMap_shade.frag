@@ -13,12 +13,14 @@ layout(location = 0) out float hillshading;
 
 void main()
 	{
+    const int kernel_stride = 16;
     vec2 uv = gl_FragCoord.xy / vec2(buffer_size.xy);
     uv.y = 1.0 - uv.y;
     int square_size = pixels_per_tile * tiles_per_square;
 	ivec2 pixel = ivec2(uv * float(square_size));
 	ivec2 tile = pixel / pixels_per_tile;
 	ivec2 remainder = pixel % pixels_per_tile;
+	ivec2 kernel_remainder = remainder * kernel_stride / pixels_per_tile;
 	ivec2 heightmap_coord =
 	        square_coords * tiles_per_square
 	        + tile
@@ -26,8 +28,8 @@ void main()
 	float partial_x = 0;
 	for (int i = -2; i<4; i++){
 		for (int j = -1; j<3; j++){
-			int X = i * pixels_per_tile - remainder.x;
-			int Y = j * pixels_per_tile - remainder.y;
+			int X = i * kernel_stride - kernel_remainder.x;
+			int Y = j * kernel_stride - kernel_remainder.y;
 			float height = texelFetch(
 				height_map,
 				heightmap_coord + ivec2(i, j),
@@ -39,8 +41,8 @@ void main()
 	float partial_y = 0;
 	for (int i = -1; i<3; i++){
 		for (int j = -2; j<4; j++){
-			int X = i * pixels_per_tile - remainder.x;
-			int Y = j * pixels_per_tile - remainder.y;
+			int X = i * kernel_stride - kernel_remainder.x;
+			int Y = j * kernel_stride - kernel_remainder.y;
 			float height = texelFetch(
 				height_map,
 				heightmap_coord + ivec2(i, j),
