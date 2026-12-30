@@ -2,7 +2,7 @@
 #include "engine/gui/bbGUI_app.h"
 #include "engine/common/bbProfiling.h"
 #include "engine/graphics/render_pass/bbRenderPass.h"
-
+#include <float.h>
 #define BB_DIAGNOSTICS_IMPLEMENTATION
 #include "engine/common/bbDiagnostics.h"
 
@@ -21,9 +21,13 @@
 #include "engine/lua/bbLua_GUI.h"
 
 #define BB_CALLBACK_IMPLEMENTATION
-#include <float.h>
-
 #include "engine/common/bbCallback.h"
+
+
+#define STBI_ONLY_PNG
+#define STB_IMAGE_IMPLEMENTATION
+#include "engine/dependencies/stb_image.h"
+
 #include "engine/geometry/bbHeightMap.h"
 #include "../../../../engine/graphics/render_pass/HeightMap_interpolate.h"
 #include "../../../../engine/graphics/render_pass/HeightMap_shade.h"
@@ -272,11 +276,11 @@ int main(void) {
 
 
         bbProfiling_startClock(batch_time);
-        bbRenderingPipelines_batchSprites(&graphics_app);
+        bbRenderingPipelines_batchWidgetSprites(&graphics_app);
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbRenderingPipelines_renderSprites(&graphics_app);
+        bbRenderingPipelines_renderWidgetSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 

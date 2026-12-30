@@ -10,6 +10,11 @@
 
 #define BB_DYNAMIC_ARRAY_IMPLEMENTATION
 #include "engine/common/bbDynamicArray.h"
+
+#define STBI_ONLY_PNG
+#define STB_IMAGE_IMPLEMENTATION
+#include "engine/dependencies/stb_image.h"
+
 #include "engine/gui/widgets/bbWidget_addDrawFunction.h"
 
 #include "engine/lua/bbLuaHelpers.h"
@@ -84,11 +89,11 @@ int main(void) {
 
 
         bbProfiling_startClock(batch_time);
-        bbRenderingPipelines_batchSprites(&graphics_app);
+        bbRenderingPipelines_batchWidgetSprites(&graphics_app);
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbRenderingPipelines_renderSprites(&graphics_app);
+        bbRenderingPipelines_renderWidgetSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 

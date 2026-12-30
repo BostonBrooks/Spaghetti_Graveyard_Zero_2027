@@ -4,8 +4,6 @@
 #include "engine/common/bbDiagnostics.h"
 #include "engine/common/bbFlag.h"
 
-#define STBI_ONLY_PNG
-#define STB_IMAGE_IMPLEMENTATION
 #include "engine/dependencies/stb_image.h"
 
 bbFlag bbHeightMap_init(

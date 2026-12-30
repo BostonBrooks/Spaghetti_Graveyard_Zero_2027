@@ -1,19 +1,18 @@
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/world_sprites/bbWorldSprite.h"
 
-#include <stdalign.h>
 
 #include "engine/common/bbDiagnostics.h"
 
 
 ///Initialise pool and dictionary
-bbFlag bbWidgetSprites_init(
-    bbWidgetSprites* sprites,
-    bbWidgetSprites* parent,
+bbFlag bbWorldSprites_init(
+    bbWorldSprites* sprites,
+    bbWorldSprites* parent,
     bbTextures* textures) {
     bbFlag flag;
     if (parent == NULL) {
         bbSegmentedPool* pool;
-        flag = bbSegmentedPool_new(&pool,sizeof(bbWidgetSprite),alignof(bbWidgetSprite),1024,457,NULL,NULL);
+        flag = bbSegmentedPool_new(&pool,sizeof(bbWorldSprite),alignof(bbWorldSprite),1024,457,NULL,NULL);
         bbAssert(flag == bbSuccess, "bbSegmentedPool_new failed\n");
         sprites->pool = pool;
     } else {
@@ -28,8 +27,8 @@ bbFlag bbWidgetSprites_init(
 }
 
 ///Resolve a borrowed texture reference and store sprite metadata
-bbFlag bbWidgetSprite_register(
-    bbWidgetSprites* sprites,
+bbFlag bbWorldSprite_register(
+    bbWorldSprites* sprites,
     const char* sprite_name,
     const char* texture_name,
 
@@ -57,7 +56,7 @@ bbFlag bbWidgetSprite_register(
         "texture not found: %s\n",texture_name);
 
 
-    bbWidgetSprite* sprite;
+    bbWorldSprite* sprite;
     bbHandle sprite_handle;
     flag = bbSegmentedPool_alloc(sprites->pool,&sprite_handle,(void**)&sprite);
     bbAssert(flag == bbSuccess,"bbSegmentedPool_alloc failed\n");
@@ -78,11 +77,11 @@ bbFlag bbWidgetSprite_register(
 
 
 ///Resolve GPU atlas coordinates and apply sprite coordinates
-bbFlag bbWidgetSprite_getRect(
-    bbWidgetSprite_ref* ref,
+bbFlag bbWorldSprite_getRect(
+    bbWorldSprite_ref* ref,
     bbTextureRect* rect) {
 
-    bbWidgetSprite* sprite = ref->sprite;
+    bbWorldSprite* sprite = ref->sprite;
 
     bbTextureRect texture_rect;
     bbFlag flag = bbTexture_getRect(&sprite->texture_ref, &texture_rect);
@@ -111,11 +110,11 @@ bbFlag bbWidgetSprite_getRect(
 
 }
 
-static bbFlag bbWidgetSprite_lookup(
-    bbWidgetSprites** sprites,
+static bbFlag bbWorldSprite_lookup(
+    bbWorldSprites** sprites,
     const char* sprite_name,
-    bbWidgetSprite** sprite) {
-    bbWidgetSprites* current = *sprites;
+    bbWorldSprite** sprite) {
+    bbWorldSprites* current = *sprites;
     while (current != NULL) {
         bbHandle sprite_handle;
         bbFlag flag = bbDictionary_lookup(
@@ -139,15 +138,15 @@ static bbFlag bbWidgetSprite_lookup(
 }
 
 ///Search the local dictionary, then recursively search parents
-bbFlag bbWidgetSprite_getRef(
-    bbWidgetSprites* sprites,
-    bbWidgetSprite_ref* ref,
+bbFlag bbWorldSprite_getRef(
+    bbWorldSprites* sprites,
+    bbWorldSprite_ref* ref,
     const char* sprite_name) {
 
-    bbWidgetSprite_ref sprite_ref;
+    bbWorldSprite_ref sprite_ref;
     sprite_ref.owner = sprites;
 
-    bbFlag flag = bbWidgetSprite_lookup(&sprite_ref.owner, sprite_name, &sprite_ref.sprite);
+    bbFlag flag = bbWorldSprite_lookup(&sprite_ref.owner, sprite_name, &sprite_ref.sprite);
 
     if (flag != bbSuccess) {return flag;}
 

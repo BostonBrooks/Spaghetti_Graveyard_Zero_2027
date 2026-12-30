@@ -24,11 +24,19 @@ bbFlag bbRenderingPipeline_newWindow(
 bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbRenderingPipelines_drawPixelBuffers(bbGraphics_app* graphics_app);
 
-bbFlag bbRenderingPipeline_batchSprites(bbGraphics_app* graphics_app, U32 index);
-bbFlag bbRenderingPipelines_batchSprites(bbGraphics_app* graphics_app);
+bbFlag bbRenderingPipeline_batchWidgetSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipelines_batchWidgetSprites(bbGraphics_app* graphics_app);
 
-bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index);
-bbFlag bbRenderingPipelines_renderSprites(bbGraphics_app* graphics_app);
+bbFlag bbRenderingPipeline_renderWidgetSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipelines_renderWidgetSprites(bbGraphics_app* graphics_app);
+
+
+
+bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipelines_batchWorldSprites(bbGraphics_app* graphics_app);
+
+bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipelines_renderWorldSprites(bbGraphics_app* graphics_app);
 
 bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbPixelBuffers_displayWindow(bbGraphics_app* graphics_app);

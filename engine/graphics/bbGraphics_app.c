@@ -19,11 +19,20 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     sfContext_setActive(context,sfTrue);
     graphics_app->default_context = context;
 
+    GLint max_texture_units;
+    glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS, &max_texture_units);
+    printf("max texture units: %d\n", max_texture_units);
+    graphics_app->max_texture_units = max_texture_units;
+
+
+
     flag = bbTextureHeap_new(&graphics_app->heap,atlas_width,atlas_height,layers_per_segment);
     bbAssert(flag == bbSuccess, "bbTextureHeap_new failed\n");
-    flag = bbDictionary_new(&graphics_app->textures_names,19,4);
+    flag = bbDictionary_new(&graphics_app->textures.names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
-    flag = bbDictionary_new(&graphics_app->widget_sprites_names,19,4);
+    flag = bbDictionary_new(&graphics_app->widget_sprites.names,19,4);
+    bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
+    flag = bbDictionary_new(&graphics_app->world_sprites.names,19,4);
     bbAssert(flag == bbSuccess, "bbDictionary_new failed\n");
 
     bbAssert(!bbPixelBuffers_init(&graphics_app->pixel_buffers));
@@ -31,56 +40,36 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     bbAssert(!bbVertexArrays_init(&graphics_app->vertex_arrays));
 
     bbAssert(!bbRenderPass_init(&graphics_app->render_pass));
+
+
+
     return bbSuccess;
 }
 
 static U32 bbGraphics_getEmptyTexturesSlot(bbGraphics_app* app) {
     U32 i = 0;
-    U32 old_capacity = app->textures_capacity;
+    U32 old_capacity = app->textures.capacity;
 
     for (; i < old_capacity; i++) {
-        if (app->textures[i] == NULL) { return i;}
+        if (app->textures.tables[i] == NULL) { return i;}
     }
 
     U32 new_capacity = old_capacity == 0 ?
                            8 : old_capacity * 2;
 
-    bbTextures** new_textures = realloc(app->textures, new_capacity * sizeof(bbTextures*));
+    bbTextures** new_textures = realloc(app->textures.tables, new_capacity * sizeof(bbTextures*));
     bbAssert(new_textures != NULL, "realloc failed\n");
 
     for (U32 j = old_capacity; j < new_capacity; j++) {
         new_textures[j] = NULL;
     }
 
-    app->textures = new_textures;
-    app->textures_capacity = new_capacity;
+    app->textures.tables = new_textures;
+    app->textures.capacity = new_capacity;
     return i;
 
 }
 
-
-static U32 bbGraphics_getEmptyWidgetSpritesSlot(bbGraphics_app* app) {
-    U32 i = 0;
-    U32 old_capacity = app->widget_sprites_capacity;
-    for (; i < old_capacity; i++) {
-        if (app->widget_sprites[i] == NULL) { return i;}
-    }
-
-    U32 new_capacity = old_capacity == 0 ?
-                           8 : old_capacity * 2;
-
-    bbWidgetSprites** new_widget_sprites = realloc(app->widget_sprites, new_capacity * sizeof(bbWidgetSprites*));
-    bbAssert(new_widget_sprites != NULL, "realloc failed\n");
-
-    for (U32 j = old_capacity; j < new_capacity; j++) {
-        new_widget_sprites[j] = NULL;
-    }
-
-    app->widget_sprites = new_widget_sprites;
-    app->widget_sprites_capacity = new_capacity;
-    return i;
-
-}
 
 bbFlag bbGraphics_getTexturesByIndex(bbGraphics_app* app, bbTextures** textures, U32 index) {
     bbAssert(textures != NULL, "Passing null return reference\n");
@@ -89,32 +78,13 @@ bbFlag bbGraphics_getTexturesByIndex(bbGraphics_app* app, bbTextures** textures,
         *textures = NULL;
         return bbNullHandle;
     }
-    bbAssert(index < app->textures_capacity,
+    bbAssert(index < app->textures.capacity,
         "Array index out of bounds\n");
-    bbTextures* found_textures = app->textures[index];
+    bbTextures* found_textures = app->textures.tables[index];
     bbAssert(found_textures != NULL,
         "index points to null element\n");
 
     *textures = found_textures;
-    return bbSuccess;
-}
-
-
-bbFlag bbGraphics_getWidgetSpritesByIndex(bbGraphics_app* app, bbWidgetSprites** sprites, U32 index) {
-
-    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
-    bbAssert(sprites != NULL, "Passing null return reference\n");
-    if (index == NO_INDEX) {
-        *sprites = NULL;
-        return bbNullHandle;
-    }
-    bbAssert(index < app->widget_sprites_capacity,
-        "Array index out of bounds\n");
-    bbWidgetSprites* found_sprites = app->widget_sprites[index];
-    bbAssert(found_sprites != NULL,
-        "index points to null element\n");
-
-    *sprites = found_sprites;
     return bbSuccess;
 }
 
@@ -135,7 +105,7 @@ bbFlag bbGraphics_getTextures(
     bbHandle handle;
 
     bbFlag flag = bbDictionary_lookup(
-        app->textures_names,
+        app->textures.names,
         name,
         &handle,
         NULL);
@@ -184,13 +154,56 @@ bbFlag bbGraphics_newTextures(
 
     if (strcmp(name,"ANON") != 0) {
         bbHandle slot_handle = {.u64 = slot};
-        flag = bbDictionary_add(app->textures_names,name,slot_handle,NULL);
+        flag = bbDictionary_add(app->textures.names,name,slot_handle,NULL);
         bbAssert(flag == bbSuccess,
             "bbDictionary_add failed, probable name collision\n");
     }
-    app->textures[slot] = new_textures;
+    app->textures.tables[slot] = new_textures;
     if (textures!=NULL) *textures = new_textures;
     if (index != NULL) *index = slot;
+    return bbSuccess;
+}
+
+
+static U32 bbGraphics_getEmptyWidgetSpritesSlot(bbGraphics_app* app) {
+    U32 i = 0;
+    U32 old_capacity = app->widget_sprites.capacity;
+    for (; i < old_capacity; i++) {
+        if (app->widget_sprites.tables[i] == NULL) { return i;}
+    }
+
+    U32 new_capacity = old_capacity == 0 ?
+                           8 : old_capacity * 2;
+
+    bbWidgetSprites** new_widget_sprites = realloc(app->widget_sprites.tables, new_capacity * sizeof(bbWidgetSprites*));
+    bbAssert(new_widget_sprites != NULL, "realloc failed\n");
+
+    for (U32 j = old_capacity; j < new_capacity; j++) {
+        new_widget_sprites[j] = NULL;
+    }
+
+    app->widget_sprites.tables = new_widget_sprites;
+    app->widget_sprites.capacity = new_capacity;
+    return i;
+
+}
+
+
+bbFlag bbGraphics_getWidgetSpritesByIndex(bbGraphics_app* app, bbWidgetSprites** sprites, U32 index) {
+
+    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+    bbAssert(sprites != NULL, "Passing null return reference\n");
+    if (index == NO_INDEX) {
+        *sprites = NULL;
+        return bbNullHandle;
+    }
+    bbAssert(index < app->widget_sprites.capacity,
+        "Array index out of bounds\n");
+    bbWidgetSprites* found_sprites = app->widget_sprites.tables[index];
+    bbAssert(found_sprites != NULL,
+        "index points to null element\n");
+
+    *sprites = found_sprites;
     return bbSuccess;
 }
 
@@ -211,7 +224,7 @@ bbFlag bbGraphics_getWidgetSprites(
     bbHandle handle;
 
     bbFlag flag = bbDictionary_lookup(
-        app->widget_sprites_names,
+        app->widget_sprites.names,
         name,
         &handle,
         NULL);
@@ -242,7 +255,7 @@ bbFlag bbGraphics_newWidgetSprites(
         "Passing null arguments to bbGraphics_newWidgetSprites\n");
 
     bbAssert(strcmp(name,"NULL") != 0,
-        "sprites lookup table name cannot be 'NULL'");
+        "widget_sprites lookup table name cannot be 'NULL'");
 
     bbTextures* textures_ptr;
     bbFlag flag = bbGraphics_getTexturesByIndex(app, &textures_ptr, textures);
@@ -264,11 +277,134 @@ bbFlag bbGraphics_newWidgetSprites(
 
     if (strcmp(name, "ANON") != 0) {
         bbHandle slot_handle = {.u64 = slot};
-        flag = bbDictionary_add(app->widget_sprites_names,name,slot_handle,NULL);
+        flag = bbDictionary_add(app->widget_sprites.names,name,slot_handle,NULL);
         bbAssert(flag == bbSuccess,
             "bbDictionary_add failed, probable name collision\n");
     }
-    app->widget_sprites[slot] = new_sprites;
+    app->widget_sprites.tables[slot] = new_sprites;
+    if (sprites != NULL) *sprites = new_sprites;
+    if (index != NULL) *index = slot;
+    return bbSuccess;
+}
+
+
+static U32 bbGraphics_getEmptyWorldSpritesSlot(bbGraphics_app* app) {
+    U32 i = 0;
+    U32 old_capacity = app->world_sprites.capacity;
+    for (; i < old_capacity; i++) {
+        if (app->world_sprites.tables[i] == NULL) { return i;}
+    }
+
+    U32 new_capacity = old_capacity == 0 ?
+                           8 : old_capacity * 2;
+
+    bbWorldSprites** new_world_sprites = realloc(app->world_sprites.tables, new_capacity * sizeof(bbWorldSprites*));
+    bbAssert(new_world_sprites != NULL, "realloc failed\n");
+
+    for (U32 j = old_capacity; j < new_capacity; j++) {
+        new_world_sprites[j] = NULL;
+    }
+
+    app->world_sprites.tables = new_world_sprites;
+    app->world_sprites.capacity = new_capacity;
+    return i;
+
+}
+
+
+bbFlag bbGraphics_getWorldSpritesByIndex(bbGraphics_app* app, bbWorldSprites** sprites, U32 index) {
+
+    bbAssert(app!=NULL, "passing null bbGraphics_app\n");
+    bbAssert(sprites != NULL, "Passing null return reference\n");
+    if (index == NO_INDEX) {
+        *sprites = NULL;
+        return bbNullHandle;
+    }
+    bbAssert(index < app->world_sprites.capacity,
+        "Array index out of bounds\n");
+    bbWorldSprites* found_sprites = app->world_sprites.tables[index];
+    bbAssert(found_sprites != NULL,
+        "index points to null element\n");
+
+    *sprites = found_sprites;
+    return bbSuccess;
+}
+
+
+bbFlag bbGraphics_getWorldSprites(
+    bbGraphics_app* app,
+    bbWorldSprites** sprites,
+    U32* index,
+    const char* name) {
+    bbAssert(app != NULL && name != NULL,
+    "Passing null arguments to bbGraphics_getWorldSprites");
+
+    if (strcmp(name,"NULL") == 0) {
+        if (sprites != NULL) *sprites = NULL;
+        if (index != NULL) *index = NO_INDEX;
+        return bbNullHandle;
+    }
+    bbHandle handle;
+
+    bbFlag flag = bbDictionary_lookup(
+        app->world_sprites.names,
+        name,
+        &handle,
+        NULL);
+    bbAssert(flag == bbSuccess, "bbDictionary_lookup failed\n");
+    bbAssert(handle.u64 <= UINT32_MAX, "Dictionary handle way out of bounds\n");
+
+    bbWorldSprites* found_sprites;
+    bbGraphics_getWorldSpritesByIndex(app, &found_sprites, handle.u64);
+
+
+    if (sprites != NULL) *sprites = found_sprites;
+    if (index != NULL) *index = handle.u64;
+    return bbSuccess;
+
+}
+
+
+bbFlag bbGraphics_newWorldSprites(
+    bbGraphics_app* app,
+    bbWorldSprites** sprites,
+    U32* index,
+    U32 textures,
+    U32 parent,
+    const char* name) {
+
+    bbAssert(app != NULL &&
+        name != NULL,
+        "Passing null arguments to bbGraphics_newWorldSprites\n");
+
+    bbAssert(strcmp(name,"NULL") != 0,
+        "world_sprites lookup table name cannot be 'NULL'");
+
+    bbTextures* textures_ptr;
+    bbFlag flag = bbGraphics_getTexturesByIndex(app, &textures_ptr, textures);
+    bbAssert(flag == bbSuccess, "bbGraphics_getTexturesByIndex failed\n");
+
+    bbWorldSprites* parent_ptr;
+    bbGraphics_getWorldSpritesByIndex(app, &parent_ptr, parent);
+
+
+
+    bbWorldSprites* new_sprites = malloc(sizeof(bbWorldSprites));
+    bbAssert(new_sprites != NULL, "malloc failed\n");
+
+    flag = bbWorldSprites_init(new_sprites,parent_ptr,textures_ptr);
+    bbAssert(flag == bbSuccess, " bbWorldSprites_init failed\n");
+
+
+    U32 slot = bbGraphics_getEmptyWorldSpritesSlot(app);
+
+    if (strcmp(name, "ANON") != 0) {
+        bbHandle slot_handle = {.u64 = slot};
+        flag = bbDictionary_add(app->world_sprites.names,name,slot_handle,NULL);
+        bbAssert(flag == bbSuccess,
+            "bbDictionary_add failed, probable name collision\n");
+    }
+    app->world_sprites.tables[slot] = new_sprites;
     if (sprites != NULL) *sprites = new_sprites;
     if (index != NULL) *index = slot;
     return bbSuccess;

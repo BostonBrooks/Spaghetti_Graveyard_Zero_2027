@@ -42,6 +42,16 @@ typedef struct bbTextures {
     bbSegmentedList cleanup_list;
 } bbTextures;
 
+typedef struct bbTextureDatabases
+{
+    //Each bbTextures is a lookup table containing texture filenames
+    //A null pointer is unused and may be overwritten
+    bbTextures** tables;
+    //keep track of the number of bbTextures pointers are allocated
+    U32 capacity;
+    //each lookup table has a name
+    bbDictionary* names;
+} bbTextureDatabases;
 
 typedef struct bbTexture_ref {
     bbTextures* owner;
@@ -66,6 +76,7 @@ bbFlag bbTexture_register(bbTextures* textures,
 bbFlag bbTexture_acquire(bbTextures *textures, const char* key, bbTexture_ref* ref);
 bbFlag bbTexture_acquireRef(bbTexture_ref* ref);
 bbFlag bbTexture_release(bbTexture_ref* ref);
+bbFlag bbTextures_cleanup(bbTextures* textures);
 
 bbFlag bbTexture_getRef(bbTextures *textures, bbTexture_ref* texture, const char* key);
 bbFlag bbTexture_getRect(bbTexture_ref *ref, bbTextureRect *rect);

@@ -2,6 +2,7 @@
 #define BB_SEGMENTED_POOL_H
 #include <stdbool.h>
 
+#include <stdalign.h>
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbHandle.h"
 

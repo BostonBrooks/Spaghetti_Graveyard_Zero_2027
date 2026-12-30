@@ -120,7 +120,7 @@ add_library(bbGraphics STATIC
         engine/graphics/batched_rendering/bbRenderingEnvironment.c
         engine/graphics/texture_heap/bbTextureHeap.c
         engine/graphics/texture_heap/bbTextureHeap_loadImage.c
-        engine/graphics/sprites/bbWidgetSprite.c
+        engine/graphics/widget_sprites/bbWidgetSprite.c
         engine/graphics/textures/bbTextures.c
         engine/graphics/rendering_pipelines/bbRenderingPipeline.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
@@ -138,6 +138,7 @@ add_library(bbGraphics STATIC
         engine/graphics/render_pass/R32F_multiply_RGBA8.c
         engine/graphics/render_pass/R32F_to_RGBA8.c
         engine/graphics/render_pass/bbPass_fog.c
+        engine/graphics/world_sprites/bbWorldSprite.c
 
 )
 
@@ -271,6 +272,8 @@ set_target_properties(Test_VertexArrays PROPERTIES
 
 add_executable(Test_Benchmark
         games/new_tests/maps/graphics_thread_tests/Test_Benchmark.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
 )
 target_link_libraries(Test_Benchmark PRIVATE
         bbLua
@@ -344,15 +347,39 @@ set_target_properties(Test_GroundSurface PROPERTIES
 ###################################################
 
 
-add_executable(Test_FixedPoint
-        games/new_tests/maps/stand_alone_tests/Test_FixedPoint.c
+add_executable(Test_WidgetSpriteLayers
+        games/new_tests/maps/graphics_thread_tests/Test_WidgetSpriteLayers.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
 )
-target_link_libraries(Test_FixedPoint PRIVATE
+target_link_libraries(Test_WidgetSpriteLayers PRIVATE
         bbLua
-        bbGUI
         bbGraphics
         bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_WidgetSpriteLayers PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
 
-
 ###################################################
+
+
+add_executable(Test_WorldSprites
+        games/new_tests/maps/graphics_thread_tests/Test_WorldSprites.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
+)
+target_link_libraries(Test_WorldSprites PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_WorldSprites PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)

@@ -88,7 +88,8 @@ static int bbLuaGraphics_newTextures(lua_State* L) {
     lua_pushinteger(L, new_index);
     return 1;
 }
-///call bbLuaGraphics_newWidgetSprites()
+
+
 static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
 
     bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
@@ -154,6 +155,73 @@ static int bbLuaGraphics_newWidgetSprites(lua_State* L) {
 
 }
 
+
+static int bbLuaGraphics_newWorldSprites(lua_State* L) {
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
+    U32 new_index;
+    U32 parent_index;
+    U32 textures_index;
+
+    const char* new_name = luaL_checkstring(L,3);
+
+    switch (lua_type(L, 1)) {
+    case LUA_TSTRING: {
+
+        const char* textures_name = luaL_checkstring(L, 1);
+        bbFlag flag = bbGraphics_getTextures(graphics_app,NULL,&textures_index,textures_name);
+        bbAssert(flag == bbSuccess,
+            "must supply a valid textures name or index\n");
+    }
+    break;
+    case LUA_TNUMBER:
+        textures_index = bbLua_checkU32(L, 1);
+        bbAssert(textures_index != NO_INDEX,
+            "textures_index must point to a real bbTextures\n");
+
+        break;
+    default:
+        return luaL_argerror(L, 1, "expected number or string");
+    }
+
+    switch (lua_type(L, 2)) {
+    case LUA_TSTRING: {
+
+        const char* parent_name = luaL_checkstring(L, 2);
+        bbFlag flag = bbGraphics_getWorldSprites(graphics_app,NULL,&parent_index,parent_name);
+        bbAssert(flag == bbSuccess || flag == bbNullHandle,
+            "unexpected flag from bbGraphics_getWorldSprites()\n");
+    }
+    break;
+    case LUA_TNUMBER:
+        parent_index = bbLua_checkU32(L, 2);
+        break;
+    case LUA_TNIL:
+        parent_index = NO_INDEX;
+        break;
+    default:
+        return luaL_argerror(L, 2, "expected number, string or nil");
+    }
+
+    //bbHere();
+    bbFlag flag = bbGraphics_newWorldSprites(
+        graphics_app,
+        NULL,
+        &new_index,
+        textures_index,
+        parent_index,
+        new_name);
+
+    bbAssert(flag == bbSuccess, "bbGraphics_newWorldSprites failed\n");
+
+    lua_pushinteger(L, new_index);
+    return 1;
+
+}
+
+
 static int bbLuaGraphics_registerTexture(lua_State* L) {
 
 
@@ -202,12 +270,12 @@ bbLuaTexture_ref bbTexture_ref_to_bbLuaTexture_ref(bbGraphics_app* app,bbTexture
     bbTextures* search;
 
     U32 i = 0;
-    for (; i < app->textures_capacity; i++) {
-        search = app->textures[i];
+    for (; i < app->textures.capacity; i++) {
+        search = app->textures.tables[i];
 
         if (search == owner) {break;}
     }
-    bbAssert(i < app->textures_capacity,
+    bbAssert(i < app->textures.capacity,
         "bbTextures not found in bbGraphics_app\n");
 
     bbFlag flag =
@@ -223,10 +291,10 @@ bbLuaTexture_ref bbTexture_ref_to_bbLuaTexture_ref(bbGraphics_app* app,bbTexture
 }
 
 bbTexture_ref bbLuaTexture_ref_to_bbTexture_ref(bbGraphics_app* app,bbLuaTexture_ref lua_texture_ref) {
-    bbAssert(lua_texture_ref.owner < app->textures_capacity,
+    bbAssert(lua_texture_ref.owner < app->textures.capacity,
         "Index out of bounds\n");
 
-    bbTextures* textures = app->textures[lua_texture_ref.owner];
+    bbTextures* textures = app->textures.tables[lua_texture_ref.owner];
     bbTexture* texture;
     bbFlag flag = bbSegmentedPool_lookup(
         textures->pool,lua_texture_ref.texture_handle,(void**)&texture);
@@ -393,6 +461,56 @@ static int bbLuaGraphics_registerWidgetSprite(lua_State* L) {
 }
 
 
+static int bbLuaGraphics_registerWorldSprite(lua_State* L) {
+
+
+    bbLua_app* lua_app = lua_touserdata(L, lua_upvalueindex(1));
+    bbGraphics_app* graphics_app = lua_app->graphics_app;
+
+    // arg 1 bbWidgetSprites
+    U32 sprites_index;
+    switch (lua_type(L, 1)) {
+    case LUA_TSTRING: {
+
+        const char* parent_name = luaL_checkstring(L, 1);
+        bbFlag flag = bbGraphics_getWorldSprites(graphics_app,NULL,&sprites_index,parent_name);
+        bbAssert(flag == bbSuccess,
+            "Must declare valid bbWorldSprites\n");
+    }
+    break;
+    case LUA_TNUMBER:
+        sprites_index = bbLua_checkU32(L, 1);
+        break;
+
+    default:
+        return luaL_argerror(L, 1, "expected number or string");
+    }
+    bbWorldSprites* sprites;
+    bbFlag flag = bbGraphics_getWorldSpritesByIndex(graphics_app,&sprites,sprites_index);
+    bbAssert(flag == bbSuccess, "Could not find valid bbWorldSprites");
+    // arg 2 sprite name
+    const char* sprite_name = luaL_checkstring(L, 2);
+    // arg 3 texture name
+    const char* texture_name = luaL_checkstring(L, 3);
+    // arg 4 draw by
+    bbPixelRect draw_by = bbLua_checkPixelRect(L, 4);
+    // arg 5 scale by
+    bbPixelRect scale_by = lua_isnoneornil(L, 5)
+        ? draw_by
+        : bbLua_checkPixelRect(L, 5);
+
+    flag = bbWorldSprite_register(
+        sprites,
+        sprite_name,
+        texture_name,
+        draw_by,
+        scale_by);
+
+    bbAssert(flag == bbSuccess,"bbWorldSprite_register failed");
+    return 0;
+}
+
+
 
 static int bbLuaGraphics_newPixelBuffer(lua_State* L) {
 
@@ -431,11 +549,13 @@ static const luaL_Reg graphicsFunctions[] =
     {"init", bbLuaGraphics_init},
     {"newTextures", bbLuaGraphics_newTextures},
     {"newWidgetSprites", bbLuaGraphics_newWidgetSprites},
+    {"newWorldSprites", bbLuaGraphics_newWorldSprites},
     {"registerTexture", bbLuaGraphics_registerTexture},
     {"lookupTexture", bbLuaGraphics_lookupTexture},
     {"acquireTexture", bbLuaGraphics_acquireTexture},
     {"releaseTexture", bbLuaGraphics_releaseTexture},
     {"registerWidgetSprite", bbLuaGraphics_registerWidgetSprite},
+    {"registerWorldSprite", bbLuaGraphics_registerWorldSprite},
     {"newPixelBuffer", bbLuaGraphics_newPixelBuffer},
     {NULL, NULL}
 };

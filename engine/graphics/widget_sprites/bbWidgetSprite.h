@@ -16,7 +16,11 @@
 
 typedef struct {
     bbTexture_ref texture_ref;
+
+    //texture pixels
     bbPixelRect draw_by;
+
+    //this rect is fitted to the widget's dimensions
     bbPixelRect scale_by;
 
     bbHandle sprite_name_dict_handle;
@@ -29,6 +33,19 @@ typedef struct bbWidgetSprites{
     bbSegmentedPool* pool;
     bbDictionary* sprite_name_dict;
 } bbWidgetSprites;
+
+typedef struct bbWidgetSpriteDatabases
+{
+
+    //Each bbWidgetSprites is a lookup table containing sprite definitions
+    //A null pointer is unused and may be overwritten
+    bbWidgetSprites** tables;
+    //keep track of the number of bbWidgetSprites pointers are allocated
+    U32 capacity;
+    //each lookup table has a name
+    bbDictionary* names;
+
+} bbWidgetSpriteDatabases;
 
 typedef struct {
     bbWidgetSprites* owner;
