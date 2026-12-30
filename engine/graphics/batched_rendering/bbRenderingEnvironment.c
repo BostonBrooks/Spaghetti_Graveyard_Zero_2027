@@ -10,6 +10,8 @@ static const char *widget_vertex_source =
     "#version 450 core\n"
     "layout(location = 0) in vec2 position;\n"
     "layout(location = 1) in vec2 texCoord;\n"
+    "layout(location = 2) in uint vertexLayer;\n"
+    "flat out uint layer;\n"
     "out vec2 UV;\n"
     "void main()\n"
     "{\n"
@@ -20,17 +22,22 @@ static const char *widget_vertex_source =
     "          1.0\n"
     "     );\n"
     "    UV = texCoord;\n"
+    "    layer = vertexLayer;\n"
     "}\n";
 
 static const char *widget_fragment_source =
         "#version 450 core\n"
         "in vec2 UV;\n"
         "layout(binding = 0) uniform sampler2DArray textures;\n"
-        "uniform int layer;\n"
+        "flat in uint layer;\n"
         "out vec4 fragColour;\n"
         "void main()\n"
         "{\n"
         "    fragColour = texture(textures, vec3(UV, float(layer)));\n"
+        //"fragColour = layer == 0u\n"
+        //"    ? vec4(1.0, 0.0, 0.0, 1.0)\n"
+        //"    : vec4(0.0, 1.0, 0.0, 1.0);\n"
+
         "}\n";
 
 static const char *pixelbuffer_vertex_source =
@@ -196,7 +203,7 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
 
 
     rendering_environment->widget_program = createWidgetProgram();
-    rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
+    //rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->widget_vao);
     glCreateBuffers(1, &rendering_environment->widget_vbo);

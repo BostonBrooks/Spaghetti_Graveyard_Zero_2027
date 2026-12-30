@@ -140,7 +140,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
         glNamedBufferSubData(
          rendering_environment->widget_vbo,
      0,
-    sizeof(bbWidgetVertexBuffer_element)* rendering_buffers->vertex_buffer_array.length,
+    sizeof(bbWidgetSpriteVertexBuffer_element)* rendering_buffers->vertex_buffer_array.length,
     rendering_buffers->vertex_buffer_array.data
     );
 
@@ -152,7 +152,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
         //bbHack("We only use one texture unit and array layer\n");
         glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
-        glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
+        //glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
         glBindVertexArray(rendering_environment->widget_vao);
         glDrawArrays(
             GL_TRIANGLES,

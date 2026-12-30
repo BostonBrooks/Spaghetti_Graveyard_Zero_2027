@@ -26,7 +26,7 @@ typedef struct {
     GLuint widget_vao;
     GLuint widget_vbo;
     GLuint widget_program;
-    GLint layer_location;
+    //GLint layer_location;
     GLuint pixel_buffer_program;
 } bbRenderingEnvironment;
 
