@@ -121,11 +121,11 @@ int main(void) {
         bbProfiling_stopClock(pixel_buffer_draw_time);
 
         bbProfiling_startClock(batch_time);
-        bbAssert(!bbRenderingPipelines_batchSprites(&graphics_app));
+        bbAssert(!bbRenderingPipelines_batchWidgetSprites(&graphics_app));
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbAssert(!bbRenderingPipelines_renderSprites(&graphics_app));
+        bbAssert(!bbRenderingPipelines_renderWidgetSprites(&graphics_app));
         bbProfiling_stopClock(render_time);
 
 

@@ -45,19 +45,58 @@ typedef struct bbWidgetSpriteBatchBuffer_element {
 } bbWidgetSpriteBatchBuffer_element;
 
 
-typedef bbDynamicArray(bbWidgetDrawBuffer_element) bbWidgetDrawBuffer_Array;
-typedef bbDynamicArray(bbWorldDrawBuffer_element) bbWorldDrawBuffer_Array;
+
+typedef struct bbWorldSpriteBatchBuffer_element {
+    U32 first_vertex;
+    U32 vertex_count;
+    U32 binding_count;
+    GLuint textures[BB_MAX_SPRITE_BINDINGS];
+} bbWorldSpriteBatchBuffer_element;
+
+typedef struct bbWidgetSpriteVertex
+{
+    GLfloat x,y;
+    GLfloat u,v;
+    GLuint layer;
+    GLuint binding;
+} bbWidgetSpriteVertex;
+
+typedef struct {
+    bbWidgetSpriteVertex vertices[6];
+} bbWidgetSpriteVertexBuffer_element;
+
+typedef struct bbWorldSpriteVertex
+{
+    GLfloat x,y;
+    GLfloat u,v;
+    GLuint layer;
+    GLuint binding;
+} bbWorldSpriteVertex;
+
+typedef struct {
+    bbWorldSpriteVertex vertices[6];
+} bbWorldSpriteVertexBuffer_element;
+
 typedef bbDynamicArray(bbPixelDrawBuffer_element) bbPixelDrawBuffer_Array;
+
+typedef bbDynamicArray(bbWidgetDrawBuffer_element) bbWidgetDrawBuffer_Array;
 typedef bbDynamicArray(bbWidgetSpriteVertexBuffer_element) bbWidgetVertexBuffer_Array;
 typedef bbDynamicArray(bbWidgetSpriteBatchBuffer_element) bbWidgetSpriteBatchBuffer_Array;
 
+typedef bbDynamicArray(bbWorldDrawBuffer_element) bbWorldDrawBuffer_Array;
+typedef bbDynamicArray(bbWorldSpriteVertexBuffer_element) bbWorldVertexBuffer_Array;
+typedef bbDynamicArray(bbWorldSpriteBatchBuffer_element) bbWorldSpriteBatchBuffer_Array;
+
 
 typedef struct bbRenderingBuffers {
-    bbWidgetDrawBuffer_Array widget_draw_buffer_array;
-    bbWorldDrawBuffer_Array world_draw_buffer_array;
     bbPixelDrawBuffer_Array pixel_buffer_array;
-    bbWidgetVertexBuffer_Array vertex_buffer_array;
-    bbWidgetSpriteBatchBuffer_Array batch_buffer_array;
+    bbWidgetDrawBuffer_Array widget_draw_buffer_array;
+    bbWidgetVertexBuffer_Array widget_vertex_buffer_array;
+    bbWidgetSpriteBatchBuffer_Array widget_batch_buffer_array;
+
+    bbWorldDrawBuffer_Array world_draw_buffer_array;
+    bbWorldVertexBuffer_Array world_vertex_buffer_array;
+    bbWorldSpriteBatchBuffer_Array world_batch_buffer_array;
 
     GLint max_bindings;
 } bbRenderingBuffers;

@@ -109,11 +109,11 @@ int main(void) {
 
 
         bbProfiling_startClock(batch_time);
-        bbRenderingPipelines_batchSprites(&graphics_app);
+        bbRenderingPipelines_batchWidgetSprites(&graphics_app);
         bbProfiling_stopClock(batch_time);
 
         bbProfiling_startClock(render_time);
-        bbRenderingPipelines_renderSprites(&graphics_app);
+        bbRenderingPipelines_renderWidgetSprites(&graphics_app);
         bbProfiling_stopClock(render_time);
 
 
