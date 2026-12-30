@@ -4,7 +4,7 @@
 #include "engine/gui/drawfunctions/bbDrawFunctions.h"
 #include "bbWidgets.h"
 #include "engine/common/bbFlag.h"
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 
 bbFlag bbWidget_addDrawFunction_sprite(
     bbDrawFunctions* draw_functions,

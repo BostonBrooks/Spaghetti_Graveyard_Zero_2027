@@ -4,7 +4,7 @@
 
 #include "engine/common/bbHandle.h"
 #include "engine/common/bbIntTypes.h"
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/common/bbDynamicArray.h"
 
 typedef struct bbFrame {

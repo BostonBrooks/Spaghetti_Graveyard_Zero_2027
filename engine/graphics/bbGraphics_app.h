@@ -6,7 +6,7 @@
 #define BB_GRAPHICS_H
 
 #define NO_INDEX UINT32_MAX
-#include "sprites/bbWidgetSprite.h"
+#include "widget_sprites/bbWidgetSprite.h"
 #include "texture_heap/bbTextureHeap.h"
 #include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
 #include "engine/common/bbDynamicArray.h"

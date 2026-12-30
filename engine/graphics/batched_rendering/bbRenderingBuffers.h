@@ -1,7 +1,7 @@
 #ifndef BB_RENDER_BATCH_H
 #define BB_RENDER_BATCH_H
 #include "bbRenderingEnvironment.h"
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/common/bbDynamicArray.h"
 
 typedef struct {

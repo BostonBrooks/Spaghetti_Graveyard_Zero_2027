@@ -2,7 +2,7 @@
 #include "engine/common/bbFlag.h"
 #include "engine/common/bbDiagnostics.h"
 #include "engine/graphics/bbGraphics_app.h"
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
 

@@ -1,4 +1,4 @@
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 
 #include <stdalign.h>
 

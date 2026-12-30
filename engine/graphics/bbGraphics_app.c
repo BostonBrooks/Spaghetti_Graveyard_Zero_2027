@@ -242,7 +242,7 @@ bbFlag bbGraphics_newWidgetSprites(
         "Passing null arguments to bbGraphics_newWidgetSprites\n");
 
     bbAssert(strcmp(name,"NULL") != 0,
-        "sprites lookup table name cannot be 'NULL'");
+        "widget_sprites lookup table name cannot be 'NULL'");
 
     bbTextures* textures_ptr;
     bbFlag flag = bbGraphics_getTexturesByIndex(app, &textures_ptr, textures);

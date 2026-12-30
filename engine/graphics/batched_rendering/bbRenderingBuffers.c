@@ -1,7 +1,7 @@
 
 
 #include "engine/common/bbDiagnostics.h"
-#include "engine/graphics/sprites/bbWidgetSprite.h"
+#include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
 
