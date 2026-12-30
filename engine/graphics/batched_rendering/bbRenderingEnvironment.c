@@ -67,7 +67,7 @@ static GLuint compileShader(GLenum type, const char *source) {
 
 static GLuint program;
 
-GLuint createProgram(void) {
+GLuint createWidgetProgram(void) {
     GLuint vertex = compileShader(
         GL_VERTEX_SHADER, renderer_vertexSource);
 
@@ -137,9 +137,9 @@ GLuint createPixelBufferProgram(void) {
 bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvironment *rendering_environment) {
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
-    rendering_environment->program = createProgram();
+    rendering_environment->widget_program = createWidgetProgram();
     rendering_environment->pixel_buffer_program = createPixelBufferProgram();
-    rendering_environment->layer_location = glGetUniformLocation(rendering_environment->program, "layer");
+    rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->vao);
     glCreateBuffers(1, &rendering_environment->vbo);

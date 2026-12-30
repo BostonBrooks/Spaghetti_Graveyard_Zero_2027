@@ -9,7 +9,7 @@ typedef struct bbGraphics_app bbGraphics_app;
 typedef struct {
     GLuint vao;
     GLuint vbo;
-    GLuint program;
+    GLuint widget_program;
     GLint layer_location;
     GLuint pixel_buffer_program;
 } bbRenderingEnvironment;

@@ -2,6 +2,7 @@
 
 #include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
 #include "engine/graphics/rendering_pipelines/bbRenderingPipeline.h"
+#include "engine/graphics/world_sprites/bbWorldSprite.h"
 #include "engine/gui/bbGUI_app.h"
 #include "engine/gui/widgets/bbFrame.h"
 #include "engine/gui/widgets/bbWidgets.h"
@@ -64,7 +65,7 @@ bbFlag bbDrawFunction_sprite(
     //         texture_rect.array_layer);
 
 
-    bbDrawBuffer_element draw_buffer_element;
+    bbWidgetDrawBuffer_element draw_buffer_element;
     draw_buffer_element.x0 = x0;
     draw_buffer_element.y0 = y0;
     draw_buffer_element.x1 = x1;
@@ -78,7 +79,71 @@ bbFlag bbDrawFunction_sprite(
     draw_buffer_element.texture_array = texture_rect.texture_array;
     draw_buffer_element.array_layer = texture_rect.array_layer;
 
-    bbTry(bbArray_push(&rendering_buffers->draw_buffer_array,draw_buffer_element));
+    bbTry(bbArray_push(&rendering_buffers->widget_draw_buffer_array,draw_buffer_element));
+
+    //bbDebug("draw call batched\n");
+    return bbSuccess;
+
+}
+
+/// Submit a sprite to be drawn using the rendering pipeline
+bbFlag bbDrawFunction_worldSprite(
+    bbWidget *widget,
+    bbFrame *frame,
+    bbDrawFunction_cl *target)
+
+{
+    bbGUI_app *app = target->gui_app;
+    bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
+
+    bbTextureRect texture_rect;
+    bbFlag flag = bbWorldSprite_getRect(&frame->world_sprite, &texture_rect);
+    if (flag != bbSuccess)
+    {
+        bbNotHere();
+        return bbNotFound;
+    }
+
+
+    float u0 = (float) texture_rect.texture_left / texture_rect.atlas_width;
+    float u1 = (float) texture_rect.texture_right / texture_rect.atlas_width;
+
+    float v0 = (float) texture_rect.texture_top / texture_rect.atlas_height;
+    float v1 = (float) texture_rect.texture_bottom / texture_rect.atlas_height;
+
+    bbNormalisedRect widget_rect =
+            bbScreenPointsRect_getNormalised(widget->rect, target->window->width, target->window->height);
+
+    float x0 = widget_rect.position.x;
+    float y0 = widget_rect.position.y;
+
+    float x1 = x0 + widget_rect.size.x;
+    float y1 = y0 + widget_rect.size.y;
+
+
+    // bbDebug("Widget: %d %d %d %d\n", widget->rect.position.x, widget->rect.position.y, widget->rect.size.x, widget->rect.size.y);
+    // bbDebug("Position: %f %f %f %f\n", x0, y0, x1, y1);
+    // bbDebug("UV: %f %f %f %f\n", u0, v0, u1, v1);
+    // bbDebug("Texture: %u, Layer: %u\n",
+    //         texture_rect.texture_array,
+    //         texture_rect.array_layer);
+
+
+    bbWidgetDrawBuffer_element draw_buffer_element;
+    draw_buffer_element.x0 = x0;
+    draw_buffer_element.y0 = y0;
+    draw_buffer_element.x1 = x1;
+    draw_buffer_element.y1 = y1;
+
+    draw_buffer_element.u0 = u0;
+    draw_buffer_element.v0 = v0;
+    draw_buffer_element.u1 = u1;
+    draw_buffer_element.v1 = v1;
+
+    draw_buffer_element.texture_array = texture_rect.texture_array;
+    draw_buffer_element.array_layer = texture_rect.array_layer;
+
+    bbTry(bbArray_push(&rendering_buffers->widget_draw_buffer_array,draw_buffer_element));
 
     //bbDebug("draw call batched\n");
     return bbSuccess;
@@ -157,7 +222,12 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     drawfunction_handle = (bbHandle){.u64 = 2};
     flag = bbDictionary_add(dict,"PIXEL_BUFFER",drawfunction_handle,NULL);
 
-    draw_functions->used_functions = 3;
+
+    draw_functions->functions[3] = bbDrawFunction_worldSprite;
+    drawfunction_handle = (bbHandle){.u64 = 3};
+    flag = bbDictionary_add(dict,"WORLD_SPRITE",drawfunction_handle,NULL);
+
+    draw_functions->used_functions = 4;
 
     bbAssert(flag == bbSuccess, "bbDictionary_add failed\n");
     return bbSuccess;

@@ -44,7 +44,7 @@ typedef struct bbRenderingPipeline_batch_cl {
     bbRenderingBuffers *rendering_buffers;
 } bbRenderingPipeline_batch_cl;
 
-bbFlag bbRenderingPipeline_batchSprites_fn (bbDrawBuffer_element* draw_buffer_element, bbRenderingPipeline_batch_cl* cl)
+bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buffer_element, bbRenderingPipeline_batch_cl* cl)
 {
 
     bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
@@ -80,7 +80,7 @@ bbFlag bbRenderingPipeline_batchSprites(bbGraphics_app* graphics_app, U32 index)
     bbRenderingPipeline_batch_cl batch_cl;
     batch_cl.rendering_buffers = rendering_buffers;
 
-    bbArray_forEach(&rendering_buffers->draw_buffer_array, bbRenderingPipeline_batchSprites_fn, &batch_cl);
+    bbArray_forEach(&rendering_buffers->widget_draw_buffer_array, bbRenderingPipeline_batchSprites_fn, &batch_cl);
 
 
     //bbDebug("%u quads batched\n", rendering_buffers->vertex_buffer_array.length);
@@ -121,13 +121,10 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
     sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
     bbAssert(active, "Failed to activate graphics context\n");
 
-    glUseProgram(rendering_environment->program);
+    glUseProgram(rendering_environment->widget_program);
     glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
     glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
-
-    // TODO clear the frame buffer?
-    // glClearColor(0.2f, 0.2f, 0.2f, 1.f);
-    // glClear(GL_COLOR_BUFFER_BIT);
+    
 
     if (rendering_buffers->vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
@@ -144,8 +141,8 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
         //bbHack("We only use one texture unit and array layer\n");
-        glBindTextureUnit(0, rendering_buffers->draw_buffer_array.data[0].texture_array);
-        glUniform1i(rendering_environment->layer_location, rendering_buffers->draw_buffer_array.data[0].array_layer);
+        glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
+        glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
         glBindVertexArray(rendering_environment->vao);
         glDrawArrays(
             GL_TRIANGLES,

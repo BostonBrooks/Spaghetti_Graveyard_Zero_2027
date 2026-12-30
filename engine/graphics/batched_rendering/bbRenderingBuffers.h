@@ -9,7 +9,14 @@ typedef struct {
     float u0, v0, u1, v1;
     GLuint texture_array;
     U32 array_layer;
-} bbDrawBuffer_element;
+} bbWidgetDrawBuffer_element;
+
+typedef struct {
+    float x0, y0, x1, y1;
+    float u0, v0, u1, v1;
+    GLuint texture_array;
+    U32 array_layer;
+} bbWorldDrawBuffer_element;
 
 typedef struct {
     float x0, y0, x1, y1;
@@ -29,13 +36,15 @@ typedef struct {
 } bbVertexBuffer_element;
 
 
-typedef bbDynamicArray(bbDrawBuffer_element) bbDrawBuffer_Array;
+typedef bbDynamicArray(bbWidgetDrawBuffer_element) bbWidgetDrawBuffer_Array;
+typedef bbDynamicArray(bbWorldDrawBuffer_element) bbWorldDrawBuffer_Array;
 typedef bbDynamicArray(bbPixelBuffer_element) bbPixelBuffer_Array;
 typedef bbDynamicArray(bbVertexBuffer_element) bbVertexBuffer_Array;
 
 
 typedef struct bbRenderingBuffers {
-    bbDrawBuffer_Array draw_buffer_array;
+    bbWidgetDrawBuffer_Array widget_draw_buffer_array;
+    bbWorldDrawBuffer_Array world_draw_buffer_array;
     bbPixelBuffer_Array pixel_buffer_array;
     bbVertexBuffer_Array vertex_buffer_array;
 } bbRenderingBuffers;
