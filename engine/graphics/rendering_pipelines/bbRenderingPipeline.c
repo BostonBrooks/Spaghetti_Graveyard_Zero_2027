@@ -42,12 +42,63 @@ bbFlag bbRenderingPipeline_newWindow(
 
 typedef struct bbRenderingPipeline_batch_cl {
     bbRenderingBuffers *rendering_buffers;
+
+    bbWidgetSpriteBatchBuffer_element current_batch_element;
 } bbRenderingPipeline_batch_cl;
+
+
+
+static U32 bbRenderingPipeline_getBinding(
+    bbRenderingPipeline_batch_cl *cl,
+    GLuint texture_array)
+{
+
+
+    bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
+
+    bbWidgetSpriteBatchBuffer_element *batch =
+        &cl->current_batch_element;
+
+    for (U32 i = 0; i < batch->binding_count; i++)
+    {
+        if (batch->textures[i] == texture_array)
+            return i;
+    }
+
+    if (batch->binding_count == rendering_buffers->max_bindings)
+        return rendering_buffers->max_bindings;
+
+    U32 binding = batch->binding_count++;
+    batch->textures[binding] = texture_array;
+
+    return binding;
+}
+
+static bbFlag bbRenderingPipeline_flushBatch(bbRenderingPipeline_batch_cl *cl)
+{
+    bbRenderingBuffers* rendering_buffers = cl->rendering_buffers;
+    bbWidgetSpriteBatchBuffer_element* batch = &cl->current_batch_element;
+
+    if (batch->vertex_count == 0)
+        return bbSuccess;
+
+    U32 first_vertex = batch->first_vertex + batch->vertex_count;
+
+    bbArray_push(&rendering_buffers->batch_buffer_array, *batch);
+
+    *batch = (bbWidgetSpriteBatchBuffer_element){0};
+
+    batch->first_vertex = first_vertex;
+
+    return bbSuccess;
+}
+
 
 bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buffer_element, bbRenderingPipeline_batch_cl* cl)
 {
 
     bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
+    bbWidgetSpriteBatchBuffer_element* batch = &cl->current_batch_element;
 
     float x0 = draw_buffer_element->x0;
     float y0 = draw_buffer_element->y0;
@@ -60,9 +111,15 @@ bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buf
     GLuint texture_array = draw_buffer_element->texture_array;
     U32 layer = draw_buffer_element->array_layer;
 
-    U32 binding = texture_array ==
-        rendering_buffers->widget_draw_buffer_array.data[0].texture_array
-        ? 0 : 1;
+    U32 binding = bbRenderingPipeline_getBinding(cl, texture_array);
+
+    if (binding == rendering_buffers->max_bindings)
+    {
+        bbRenderingPipeline_flushBatch(cl);
+        binding = bbRenderingPipeline_getBinding(cl, texture_array);
+    }
+
+    bbAssert(binding < rendering_buffers->max_bindings);
 
     bbWidgetSpriteVertexBuffer_element batch_element = {
         .vertices = {
@@ -78,25 +135,33 @@ bbFlag bbRenderingPipeline_batchSprites_fn (bbWidgetDrawBuffer_element* draw_buf
     bbAssert(rendering_buffers->vertex_buffer_array.length < 200000);
     bbArray_push(&rendering_buffers->vertex_buffer_array, batch_element);
 
-    return bbSuccess;
 
+    batch->vertex_count += 6;
+
+    bbAssert(batch->first_vertex + batch->vertex_count
+    == rendering_buffers->vertex_buffer_array.length * 6);
+
+    return bbSuccess;
 }
 
-///convert draw calls into vertex array in preparation for sending to gpu
+/// Convert sprite draw instructions into vertices and texture binding batches.
 bbFlag bbRenderingPipeline_batchSprites(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
     bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
 
+    bbAssert(rendering_buffers->vertex_buffer_array.length == 0 &&
+        rendering_buffers->batch_buffer_array.length == 0);
 
-    bbRenderingPipeline_batch_cl batch_cl;
+    bbRenderingPipeline_batch_cl batch_cl = {0};
     batch_cl.rendering_buffers = rendering_buffers;
 
     bbArray_forEach(&rendering_buffers->widget_draw_buffer_array, bbRenderingPipeline_batchSprites_fn, &batch_cl);
 
 
-    //bbDebug("%u quads batched\n", rendering_buffers->vertex_buffer_array.length);
+    bbRenderingPipeline_flushBatch(&batch_cl);
+
 
     return bbSuccess;
 }
@@ -152,16 +217,23 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
 
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-        //bbHack("We only use one texture unit and array layer\n");
-        glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
-        glBindTextureUnit(1, rendering_buffers->widget_draw_buffer_array.data[1].texture_array);
-        //glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
         glBindVertexArray(rendering_environment->widget_vao);
-        glDrawArrays(
-            GL_TRIANGLES,
-            0,
-            6 * rendering_buffers->vertex_buffer_array.length);
+
+        for (U32 i = 0; i < rendering_buffers->batch_buffer_array.length; i++)
+        {
+            bbWidgetSpriteBatchBuffer_element *batch =
+                &rendering_buffers->batch_buffer_array.data[i];
+
+            for (U32 j = 0; j < batch->binding_count; j++)
+            {
+                glBindTextureUnit(j, batch->textures[j]);
+            }
+
+            glDrawArrays(
+                GL_TRIANGLES,
+                batch->first_vertex,
+                batch->vertex_count);
+        }
 
         //bbDebug("Rendered to FBO in the shared context\n");
     }
