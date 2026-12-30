@@ -340,3 +340,19 @@ set_target_properties(Test_GroundSurface PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
+
+###################################################
+
+
+add_executable(Test_FixedPoint
+        games/new_tests/maps/stand_alone_tests/Test_FixedPoint.c
+)
+target_link_libraries(Test_FixedPoint PRIVATE
+        bbLua
+        bbGUI
+        bbGraphics
+        bbStorage
+)
+
+
+###################################################
