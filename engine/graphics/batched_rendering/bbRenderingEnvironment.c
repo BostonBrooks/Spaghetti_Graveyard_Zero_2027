@@ -44,7 +44,7 @@ static const char *widget_fragment_source =
         "    else if (binding == 1u)\n"
         "        fragColour = texture(textures1, coords);\n"
         "    else\n"
-        "        fragColour = vec4(1.0, 0.0, 1.0, 1.0);\n"
+        "        fragColour = vec4(0.0, 1.0, 1.0, 1.0);\n"
         "}\n";
 
 static const char *pixelbuffer_vertex_source =
