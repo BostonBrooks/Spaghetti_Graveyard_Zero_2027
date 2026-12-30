@@ -53,6 +53,54 @@ static const char *widget_fragment_source =
         "        fragColour = vec4(0.0, 1.0, 1.0, 1.0);\n"
         "}\n";
 
+static const char *world_vertex_source =
+    "#version 450 core\n"
+    "layout(location = 0) in vec2 position;\n"
+    "layout(location = 1) in vec2 texCoord;\n"
+    "layout(location = 2) in uint vertexLayer;\n"
+    "layout(location = 3) in uint vertexBinding;\n"
+    "flat out uint layer;\n"
+    "flat out uint binding;\n"
+    "out vec2 UV;\n"
+    "void main()\n"
+    "{\n"
+    "     gl_Position = vec4(\n"
+    "          position.x * 2.0 - 1.0,\n"
+    "          1.0 - position.y * 2.0,\n"
+    "          0.0,\n"
+    "          1.0\n"
+    "     );\n"
+    "    UV = texCoord;\n"
+    "    layer = vertexLayer;\n"
+    "    binding  = vertexBinding;\n"
+    "}\n";
+
+static const char *world_fragment_source =
+        "#version 450 core\n"
+        "in vec2 UV;\n"
+        "layout(binding = 0) uniform sampler2DArray textures0;\n"
+        "layout(binding = 1) uniform sampler2DArray textures1;\n"
+        "layout(binding = 2) uniform sampler2DArray textures2;\n"
+        "layout(binding = 3) uniform sampler2DArray textures3;\n"
+        "flat in uint layer;\n"
+        "flat in uint binding;\n"
+        "out vec4 fragColour;\n"
+        "void main()\n"
+        "{\n"
+        "    vec3 coords = vec3(UV, float(layer));\n"
+        "    if (binding == 0u)\n"
+        "        fragColour = texture(textures0, coords);\n"
+        "    else if (binding == 1u)\n"
+        "        fragColour = texture(textures1, coords);\n"
+        "    else if (binding == 2u)\n"
+        "        fragColour = texture(textures2, coords);\n"
+        "    else if (binding == 3u)\n"
+        "        fragColour = texture(textures3, coords);\n"
+        "    else\n"
+        "        fragColour = vec4(0.0, 1.0, 1.0, 1.0);\n"
+        "}\n";
+
+
 static const char *pixelbuffer_vertex_source =
     "#version 450 core\n"
     "layout(location = 0) in vec2 position;\n"
@@ -109,6 +157,39 @@ GLuint createWidgetProgram(void) {
 
     GLuint fragment = compileShader(
         GL_FRAGMENT_SHADER, widget_fragment_source);
+
+    program = glCreateProgram();
+
+    glAttachShader(program, vertex);
+    glAttachShader(program, fragment);
+
+    glLinkProgram(program);
+
+    GLint success;
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+
+    if (!success) {
+        char log[4096];
+
+        glGetProgramInfoLog(program, sizeof(log), NULL, log);
+
+        bbDebug( "Program linking failed:\n%s\n", log);
+        exit(EXIT_FAILURE);
+    }
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
+
+    return program;
+}
+
+
+GLuint createWorldProgram(void) {
+    GLuint vertex = compileShader(
+        GL_VERTEX_SHADER, world_vertex_source);
+
+    GLuint fragment = compileShader(
+        GL_FRAGMENT_SHADER, world_fragment_source);
 
     program = glCreateProgram();
 
@@ -282,6 +363,78 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
 
     glVertexArrayAttribBinding(
         rendering_environment->widget_vao, 3, 0);
+
+
+/////////////////////////////world rendering program ////////////////////////////////
+
+
+    rendering_environment->world_program = createWorldProgram();
+    //rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
+
+    glCreateVertexArrays(1, &rendering_environment->world_vao);
+    glCreateBuffers(1, &rendering_environment->world_vbo);
+
+
+    ///May want to allocate this dynamically
+    glNamedBufferStorage(
+        rendering_environment->world_vbo,
+        200000 * sizeof(bbWorldSpriteVertexBuffer_element),
+        NULL,
+        GL_DYNAMIC_STORAGE_BIT
+    );
+
+    glVertexArrayVertexBuffer(
+        rendering_environment->world_vao,
+        0, // Binding index
+        rendering_environment->world_vbo,
+        0, // Offset
+        sizeof(bbWorldSpriteVertex) // Stride
+    );
+
+
+
+    // Position
+    glEnableVertexArrayAttrib(rendering_environment->world_vao, 0);
+
+    glVertexArrayAttribFormat(
+        rendering_environment->world_vao, 0, 2,
+        GL_FLOAT, GL_FALSE, offsetof(bbWorldSpriteVertex, x));
+
+    glVertexArrayAttribBinding(rendering_environment->world_vao, 0, 0);
+
+    // Texture coordinates
+    glEnableVertexArrayAttrib(rendering_environment->world_vao, 1);
+
+    glVertexArrayAttribFormat(
+        rendering_environment->world_vao, 1, 2,
+        GL_FLOAT, GL_FALSE,
+        offsetof(bbWorldSpriteVertex, u));
+
+    glVertexArrayAttribBinding(rendering_environment->world_vao, 1, 0);
+
+
+    // Layer
+    glEnableVertexArrayAttrib(rendering_environment->world_vao, 2);
+
+    glVertexArrayAttribIFormat(
+        rendering_environment->world_vao,
+        2, 1, GL_UNSIGNED_INT,
+        offsetof(bbWorldSpriteVertex, layer));
+
+    glVertexArrayAttribBinding(
+        rendering_environment->world_vao, 2, 0);
+
+
+    // Binding
+    glEnableVertexArrayAttrib(rendering_environment->world_vao, 3);
+
+    glVertexArrayAttribIFormat(
+        rendering_environment->world_vao,
+        3, 1, GL_UNSIGNED_INT,
+        offsetof(bbWorldSpriteVertex, binding));
+
+    glVertexArrayAttribBinding(
+        rendering_environment->world_vao, 3, 0);
 
     return bbSuccess;
 }

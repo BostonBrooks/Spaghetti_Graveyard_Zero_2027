@@ -243,7 +243,7 @@ static int bbLuaGui_setColor(lua_State* L)
 
 
 
-static int bbLuaGui_addSprite(lua_State* L)
+static int bbLuaGui_addWidgetSprite(lua_State* L)
 {
     bbLua_app* lua_app =
         lua_touserdata(L, lua_upvalueindex(1));
@@ -273,7 +273,46 @@ static int bbLuaGui_addSprite(lua_State* L)
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
-    bbWidget_addDrawFunction_sprite(
+    bbWidget_addDrawFunction_widgetSprite(
+        &gui_app->draw_functions,
+        widget,
+        sprite_ref);
+
+    return 0;
+}
+
+
+static int bbLuaGui_addWorldSprite(lua_State* L)
+{
+    bbLua_app* lua_app =
+        lua_touserdata(L, lua_upvalueindex(1));
+    bbGUI_app* gui_app =lua_app->gui_app;
+
+
+
+    const char* world_sprites_key = luaL_checkstring(L, 2);
+    const char* sprite_key = luaL_checkstring(L, 3);
+
+    bbHandle widget_handle;
+    bbFlag flag = bbLuaGui_getWidgetHandle(L, 1, &widget_handle);
+    if (flag != bbSuccess)
+        return luaL_error(L,"Failed to lookup widget");
+
+    bbWidget* widget;
+    bbSegmentedPool_lookup(gui_app->widgets.pool,widget_handle,(void**)&widget);
+
+    bbWorldSprites* sprites;
+    bbAssert(!bbGraphics_getWorldSprites(
+        gui_app->graphics_app,
+        &sprites,
+        NULL,
+        world_sprites_key));
+
+    bbWorldSprite_ref sprite_ref;
+    flag = bbWorldSprite_getRef(sprites,&sprite_ref,sprite_key);
+    bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
+
+    bbWidget_addDrawFunction_worldSprite(
         &gui_app->draw_functions,
         widget,
         sprite_ref);
@@ -363,7 +402,8 @@ static const luaL_Reg guiFunctions[] =
     {"setColor", bbLuaGui_setColor},
     {"initWindow", bbLuaGui_initWindow},
     {"windowSetRoot", bbLuaGui_windowSetRoot},
-    {"addSprite", bbLuaGui_addSprite},
+    {"addWidgetSprite", bbLuaGui_addWidgetSprite},
+    {"addWorldSprite", bbLuaGui_addWorldSprite},
     {"addPrintName", bbLuaGui_addPrintName},
     {"addPixelBuffer", bbLuaGui_addPixelBuffer},
     {NULL, NULL}

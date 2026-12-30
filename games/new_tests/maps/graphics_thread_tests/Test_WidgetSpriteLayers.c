@@ -70,7 +70,7 @@ int main(void) {
 
 
     bbLua_doFile(lua_app.L, "lua_scripts/load_graphics.lua");
-    bbLua_doFile(lua_app.L, "lua_scripts/load_twoSprites.lua");
+    bbLua_doFile(lua_app.L, "lua_scripts/load_eightSprites.lua");
 
 
     printf("Widget successfully spawned\n");

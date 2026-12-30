@@ -23,7 +23,9 @@ bbFlag bbDrawFunction_printName(bbWidget* widget, bbFrame* frame, bbDrawFunction
 
 
 /// Submit a sprite to be drawn using the rendering pipeline
-bbFlag bbDrawFunction_sprite(
+///
+
+bbFlag bbDrawFunction_widgetSprite(
     bbWidget *widget,
     bbFrame *frame,
     bbDrawFunction_cl *target)
@@ -64,7 +66,6 @@ bbFlag bbDrawFunction_sprite(
     //         texture_rect.texture_array,
     //         texture_rect.array_layer);
 
-
     bbWidgetDrawBuffer_element draw_buffer_element;
     draw_buffer_element.x0 = x0;
     draw_buffer_element.y0 = y0;
@@ -93,6 +94,7 @@ bbFlag bbDrawFunction_worldSprite(
     bbDrawFunction_cl *target)
 
 {
+    bbHere();
     bbGUI_app *app = target->gui_app;
     bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
@@ -128,8 +130,7 @@ bbFlag bbDrawFunction_worldSprite(
     //         texture_rect.texture_array,
     //         texture_rect.array_layer);
 
-
-    bbWidgetDrawBuffer_element draw_buffer_element;
+    bbWorldDrawBuffer_element draw_buffer_element;
     draw_buffer_element.x0 = x0;
     draw_buffer_element.y0 = y0;
     draw_buffer_element.x1 = x1;
@@ -142,8 +143,9 @@ bbFlag bbDrawFunction_worldSprite(
 
     draw_buffer_element.texture_array = texture_rect.texture_array;
     draw_buffer_element.array_layer = texture_rect.array_layer;
-
-    bbTry(bbArray_push(&rendering_buffers->widget_draw_buffer_array,draw_buffer_element));
+    bbHere();
+    bbTry(bbArray_push(&rendering_buffers->world_draw_buffer_array,draw_buffer_element));
+    bbHere();
 
     //bbDebug("draw call batched\n");
     return bbSuccess;
@@ -214,7 +216,7 @@ bbFlag bbDrawFunctions_init(bbDrawFunctions* draw_functions) {
     bbHandle drawfunction_handle = {.u64 = 0};
     flag = bbDictionary_add(dict,"PRINT_NAME",drawfunction_handle,NULL);
 
-    draw_functions->functions[1] = bbDrawFunction_sprite;
+    draw_functions->functions[1] = bbDrawFunction_widgetSprite;
     drawfunction_handle = (bbHandle){.u64 = 1};
     flag = bbDictionary_add(dict,"SPRITE",drawfunction_handle,NULL);
 
