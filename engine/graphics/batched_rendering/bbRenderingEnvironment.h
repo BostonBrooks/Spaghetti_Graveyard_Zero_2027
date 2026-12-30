@@ -21,8 +21,10 @@ typedef struct {
 typedef struct bbGraphics_app bbGraphics_app;
 
 typedef struct {
-    GLuint vao;
-    GLuint vbo;
+    GLuint pixelbuffer_vao;
+    GLuint pixelbuffer_vbo;
+    GLuint widget_vao;
+    GLuint widget_vbo;
     GLuint widget_program;
     GLint layer_location;
     GLuint pixel_buffer_program;

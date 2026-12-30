@@ -157,42 +157,42 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
     rendering_environment->pixel_buffer_program = createPixelBufferProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
 
-    glCreateVertexArrays(1, &rendering_environment->widget_vao);
-    glCreateBuffers(1, &rendering_environment->vbo);
+    glCreateVertexArrays(1, &rendering_environment->pixelbuffer_vao);
+    glCreateBuffers(1, &rendering_environment->pixelbuffer_vbo);
 
     glNamedBufferStorage(
-        rendering_environment->vbo,
+        rendering_environment->pixelbuffer_vbo,
         200000 * 6 * 4 * sizeof(GLfloat),
         NULL,
         GL_DYNAMIC_STORAGE_BIT
     );
 
     glVertexArrayVertexBuffer(
-        rendering_environment->widget_vao,
+        rendering_environment->pixelbuffer_vao,
         0, // Binding index
-        rendering_environment->vbo,
+        rendering_environment->pixelbuffer_vbo,
         0, // Offset
         4 * sizeof(GLfloat) // Stride
     );
 
     // Position
-    glEnableVertexArrayAttrib(rendering_environment->widget_vao, 0);
+    glEnableVertexArrayAttrib(rendering_environment->pixelbuffer_vao, 0);
 
     glVertexArrayAttribFormat(
-        rendering_environment->widget_vao, 0, 2,
+        rendering_environment->pixelbuffer_vao, 0, 2,
         GL_FLOAT, GL_FALSE, 0);
 
-    glVertexArrayAttribBinding(rendering_environment->widget_vao, 0, 0);
+    glVertexArrayAttribBinding(rendering_environment->pixelbuffer_vao, 0, 0);
 
     // Texture coordinates
-    glEnableVertexArrayAttrib(rendering_environment->widget_vao, 1);
+    glEnableVertexArrayAttrib(rendering_environment->pixelbuffer_vao, 1);
 
     glVertexArrayAttribFormat(
-        rendering_environment->widget_vao, 1, 2,
+        rendering_environment->pixelbuffer_vao, 1, 2,
         GL_FLOAT, GL_FALSE,
         2 * sizeof(GLfloat));
 
-    glVertexArrayAttribBinding(rendering_environment->widget_vao, 1, 0);
+    glVertexArrayAttribBinding(rendering_environment->pixelbuffer_vao, 1, 0);
 
     return bbSuccess;
 }
