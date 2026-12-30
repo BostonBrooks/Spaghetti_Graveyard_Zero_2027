@@ -202,12 +202,12 @@ bbLuaTexture_ref bbTexture_ref_to_bbLuaTexture_ref(bbGraphics_app* app,bbTexture
     bbTextures* search;
 
     U32 i = 0;
-    for (; i < app->textures_capacity; i++) {
-        search = app->textures[i];
+    for (; i < app->textures.capacity; i++) {
+        search = app->textures.tables[i];
 
         if (search == owner) {break;}
     }
-    bbAssert(i < app->textures_capacity,
+    bbAssert(i < app->textures.capacity,
         "bbTextures not found in bbGraphics_app\n");
 
     bbFlag flag =
@@ -223,10 +223,10 @@ bbLuaTexture_ref bbTexture_ref_to_bbLuaTexture_ref(bbGraphics_app* app,bbTexture
 }
 
 bbTexture_ref bbLuaTexture_ref_to_bbTexture_ref(bbGraphics_app* app,bbLuaTexture_ref lua_texture_ref) {
-    bbAssert(lua_texture_ref.owner < app->textures_capacity,
+    bbAssert(lua_texture_ref.owner < app->textures.capacity,
         "Index out of bounds\n");
 
-    bbTextures* textures = app->textures[lua_texture_ref.owner];
+    bbTextures* textures = app->textures.tables[lua_texture_ref.owner];
     bbTexture* texture;
     bbFlag flag = bbSegmentedPool_lookup(
         textures->pool,lua_texture_ref.texture_handle,(void**)&texture);

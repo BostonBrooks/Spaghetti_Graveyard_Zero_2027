@@ -138,6 +138,7 @@ add_library(bbGraphics STATIC
         engine/graphics/render_pass/R32F_multiply_RGBA8.c
         engine/graphics/render_pass/R32F_to_RGBA8.c
         engine/graphics/render_pass/bbPass_fog.c
+        engine/graphics/world_sprites/bbWorldSprite.c
 
 )
 

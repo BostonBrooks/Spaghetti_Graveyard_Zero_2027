@@ -270,7 +270,6 @@ static int bbLuaGui_addSprite(lua_State* L)
         widget_sprites_key));
 
     bbWidgetSprite_ref sprite_ref;
-    bbHack("gui_app->graphics_app->widget_sprites[0] is hard coded\n");
     flag = bbWidgetSprite_getRef(sprites,&sprite_ref,sprite_key);
     bbAssert(flag == bbSuccess, "bbWidgetSprite_getRef failed\n");
 
