@@ -124,7 +124,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
     glUseProgram(rendering_environment->widget_program);
     glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
     glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
-    
+
 
     if (rendering_buffers->vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
@@ -143,7 +143,7 @@ bbFlag bbRenderingPipeline_renderSprites(bbGraphics_app* graphics_app, U32 index
         //bbHack("We only use one texture unit and array layer\n");
         glBindTextureUnit(0, rendering_buffers->widget_draw_buffer_array.data[0].texture_array);
         glUniform1i(rendering_environment->layer_location, rendering_buffers->widget_draw_buffer_array.data[0].array_layer);
-        glBindVertexArray(rendering_environment->vao);
+        glBindVertexArray(rendering_environment->widget_vao);
         glDrawArrays(
             GL_TRIANGLES,
             0,
@@ -304,7 +304,7 @@ bbFlag bbRenderingPipeline_drawPixelBuffers(bbGraphics_app* graphics_app, U32 in
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    glBindVertexArray(pipeline->rendering_environment.vao);
+    glBindVertexArray(pipeline->rendering_environment.widget_vao);
     bbArray_forEach(&rendering_buffers->pixel_buffer_array, bbRenderingPipeline_drawPixelBuffer_fn, &batch_cl);
 
     return bbSuccess;

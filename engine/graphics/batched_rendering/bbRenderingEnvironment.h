@@ -4,6 +4,20 @@
 #include "engine/dependencies/CSFML.h"
 #include "engine/common/bbFlag.h"
 
+typedef struct bbWidgetSpriteVertex
+{
+    GLfloat x,y;
+    GLfloat u,v;
+    GLuint layer;
+    GLuint binding;
+} bbWidgetSpriteVertex;
+
+typedef struct {
+    bbWidgetSpriteVertex vertices[6];
+} bbWidgetSpriteVertexBuffer_element;
+
+
+
 typedef struct bbGraphics_app bbGraphics_app;
 
 typedef struct {

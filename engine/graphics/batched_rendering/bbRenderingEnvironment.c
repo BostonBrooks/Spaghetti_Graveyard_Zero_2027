@@ -6,7 +6,7 @@
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
 
 
-static const char *renderer_vertexSource =
+static const char *widget_vertex_source =
     "#version 450 core\n"
     "layout(location = 0) in vec2 position;\n"
     "layout(location = 1) in vec2 texCoord;\n"
@@ -22,7 +22,7 @@ static const char *renderer_vertexSource =
     "    UV = texCoord;\n"
     "}\n";
 
-static const char *renderer_fragmentSource =
+static const char *widget_fragment_source =
         "#version 450 core\n"
         "in vec2 UV;\n"
         "layout(binding = 0) uniform sampler2DArray textures;\n"
@@ -33,7 +33,23 @@ static const char *renderer_fragmentSource =
         "    fragColour = texture(textures, vec3(UV, float(layer)));\n"
         "}\n";
 
-static const char *pixel_buffer_renderer_fragmentSource =
+static const char *pixelbuffer_vertex_source =
+    "#version 450 core\n"
+    "layout(location = 0) in vec2 position;\n"
+    "layout(location = 1) in vec2 texCoord;\n"
+    "out vec2 UV;\n"
+    "void main()\n"
+    "{\n"
+    "     gl_Position = vec4(\n"
+    "          position.x * 2.0 - 1.0,\n"
+    "          1.0 - position.y * 2.0,\n"
+    "          0.0,\n"
+    "          1.0\n"
+    "     );\n"
+    "    UV = texCoord;\n"
+    "}\n";
+
+static const char *pixelbuffer_fragment_source =
         "#version 450 core\n"
         "in vec2 UV;\n"
         "layout(binding = 0) uniform sampler2D textures;\n"
@@ -69,10 +85,10 @@ static GLuint program;
 
 GLuint createWidgetProgram(void) {
     GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, renderer_vertexSource);
+        GL_VERTEX_SHADER, widget_vertex_source);
 
     GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, renderer_fragmentSource);
+        GL_FRAGMENT_SHADER, widget_fragment_source);
 
     program = glCreateProgram();
 
@@ -103,10 +119,10 @@ static GLuint pixel_buffer_program;
 
 GLuint createPixelBufferProgram(void) {
     GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, renderer_vertexSource);
+        GL_VERTEX_SHADER, pixelbuffer_vertex_source);
 
     GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, pixel_buffer_renderer_fragmentSource);
+        GL_FRAGMENT_SHADER, pixelbuffer_fragment_source);
 
     pixel_buffer_program = glCreateProgram();
 
@@ -141,7 +157,7 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
     rendering_environment->pixel_buffer_program = createPixelBufferProgram();
     rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
 
-    glCreateVertexArrays(1, &rendering_environment->vao);
+    glCreateVertexArrays(1, &rendering_environment->widget_vao);
     glCreateBuffers(1, &rendering_environment->vbo);
 
     glNamedBufferStorage(
@@ -152,7 +168,7 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
     );
 
     glVertexArrayVertexBuffer(
-        rendering_environment->vao,
+        rendering_environment->widget_vao,
         0, // Binding index
         rendering_environment->vbo,
         0, // Offset
@@ -160,23 +176,23 @@ bbFlag bbRenderingEnvironment_init(bbGraphics_app* graphics_app, bbRenderingEnvi
     );
 
     // Position
-    glEnableVertexArrayAttrib(rendering_environment->vao, 0);
+    glEnableVertexArrayAttrib(rendering_environment->widget_vao, 0);
 
     glVertexArrayAttribFormat(
-        rendering_environment->vao, 0, 2,
+        rendering_environment->widget_vao, 0, 2,
         GL_FLOAT, GL_FALSE, 0);
 
-    glVertexArrayAttribBinding(rendering_environment->vao, 0, 0);
+    glVertexArrayAttribBinding(rendering_environment->widget_vao, 0, 0);
 
     // Texture coordinates
-    glEnableVertexArrayAttrib(rendering_environment->vao, 1);
+    glEnableVertexArrayAttrib(rendering_environment->widget_vao, 1);
 
     glVertexArrayAttribFormat(
-        rendering_environment->vao, 1, 2,
+        rendering_environment->widget_vao, 1, 2,
         GL_FLOAT, GL_FALSE,
         2 * sizeof(GLfloat));
 
-    glVertexArrayAttribBinding(rendering_environment->vao, 1, 0);
+    glVertexArrayAttribBinding(rendering_environment->widget_vao, 1, 0);
 
     return bbSuccess;
 }
