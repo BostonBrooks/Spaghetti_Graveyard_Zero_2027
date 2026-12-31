@@ -40,6 +40,37 @@ bbFlag bbRenderingPipeline_newWindow(
     return bbSuccess;
 }
 
+bbFlag bbRenderingPipeline_new(
+    bbGraphics_app* graphics_app,
+    bbRenderingPipeline** rendering_pipeline,
+    bbHandle pixel_buffer_handle) {
+
+
+    bbAssert(graphics_app != NULL && rendering_pipeline != NULL);
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(
+        graphics_app->pixel_buffers.pool,
+        pixel_buffer_handle,
+        (void**)&pixel_buffer));
+
+    bbRenderingPipeline* pipeline =
+    malloc(sizeof(bbRenderingPipeline));
+
+    *pipeline = (bbRenderingPipeline){0};
+
+    bbAssert(pipeline != NULL);
+
+    bbTry( bbRenderingBuffers_init(&pipeline->rendering_buffers));
+    bbTry(bbRenderingEnvironment_init(graphics_app, &pipeline->rendering_environment));
+
+    pipeline->pixel_buffer = pixel_buffer_handle;
+
+
+    *rendering_pipeline = pipeline;
+
+    return bbSuccess;
+}
 
 
 
@@ -513,7 +544,7 @@ bbFlag bbRenderingPipeline_batchWorldSprites_fn (bbWorldDrawBuffer_element* draw
 }
 
 /// Convert sprite draw instructions into vertices and texture binding batches.
-bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbRenderingPipeline_batchWorldSpritesIndex(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
@@ -540,6 +571,32 @@ bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, U32 i
 }
 
 
+/// Convert sprite draw instructions into vertices and texture binding batches.
+bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline)
+{
+
+    bbAssert(graphics_app != NULL && pipeline != NULL);
+    bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
+
+    bbAssert(//rendering_buffers->world_vertex_buffer_array.length == 0 &&
+        rendering_buffers->world_batch_buffer_array.length == 0);
+
+    bbRenderingPipeline_worldBatch_cl batch_cl = {0};
+    batch_cl.rendering_buffers = rendering_buffers;
+
+    bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
+    rendering_buffers->world_draw_buffer_array.length);
+
+    bbArray_forEach(&rendering_buffers->world_draw_buffer_array, bbRenderingPipeline_batchWorldSprites_fn, &batch_cl);
+
+
+    bbRenderingPipeline_flushWorldBatch(&batch_cl);
+
+    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+        rendering_buffers->world_vertex_buffer_array.length);
+
+    return bbSuccess;
+}
 
 bbFlag bbRenderingPipelines_batchWorldSprites(bbGraphics_app* graphics_app)
 {
@@ -547,7 +604,7 @@ bbFlag bbRenderingPipelines_batchWorldSprites(bbGraphics_app* graphics_app)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbRenderingPipeline_batchWorldSprites(graphics_app, i);
+            bbRenderingPipeline_batchWorldSpritesIndex(graphics_app, i);
         }
     }
 
@@ -556,7 +613,7 @@ bbFlag bbRenderingPipelines_batchWorldSprites(bbGraphics_app* graphics_app)
 
 
 
-bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, U32 index)
+bbFlag bbRenderingPipeline_renderWorldSpritesIndex(bbGraphics_app* graphics_app, U32 index)
 {
 
     bbRenderingPipeline* pipeline = graphics_app->windows[index];
@@ -617,6 +674,66 @@ bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, U32 
 }
 
 
+bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline)
+{
+
+    bbAssert(graphics_app != NULL && pipeline != NULL);
+    bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
+    bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
+
+    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+    rendering_buffers->world_vertex_buffer_array.length);
+
+    bbPixelBuffer* pixel_buffer;
+    bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
+        pipeline->pixel_buffer, (void**)&pixel_buffer));
+
+
+    sfBool active = sfContext_setActive(graphics_app->default_context, sfTrue);
+    bbAssert(active, "Failed to activate graphics context\n");
+
+    glUseProgram(rendering_environment->world_program);
+    glBindFramebuffer(GL_FRAMEBUFFER, pixel_buffer->shared_fbo);
+    glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
+
+
+    if (rendering_buffers->world_vertex_buffer_array.length > 0) {
+        glNamedBufferSubData(
+         rendering_environment->world_vbo,
+     0,
+    sizeof(bbWidgetSpriteVertexBuffer_element)* rendering_buffers->world_vertex_buffer_array.length,
+    rendering_buffers->world_vertex_buffer_array.data
+    );
+
+
+
+
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBindVertexArray(rendering_environment->world_vao);
+
+        for (U32 i = 0; i < rendering_buffers->world_batch_buffer_array.length; i++)
+        {
+            bbWorldSpriteBatchBuffer_element *batch =
+                &rendering_buffers->world_batch_buffer_array.data[i];
+
+            for (U32 j = 0; j < batch->binding_count; j++)
+            {
+                glBindTextureUnit(j, batch->textures[j]);
+            }
+
+            glDrawArrays(
+                GL_TRIANGLES,
+                batch->first_vertex,
+                batch->vertex_count);
+        }
+
+        //bbDebug("Rendered to FBO in the shared context\n");
+    }
+
+    return bbSuccess;
+}
+
 
 bbFlag bbRenderingPipelines_renderWorldSprites(bbGraphics_app* graphics_app)
 {
@@ -624,7 +741,7 @@ bbFlag bbRenderingPipelines_renderWorldSprites(bbGraphics_app* graphics_app)
     {
         if (graphics_app->windows[i] != NULL)
         {
-            bbRenderingPipeline_renderWorldSprites(graphics_app, i);
+            bbRenderingPipeline_renderWorldSpritesIndex(graphics_app, i);
         }
     }
 

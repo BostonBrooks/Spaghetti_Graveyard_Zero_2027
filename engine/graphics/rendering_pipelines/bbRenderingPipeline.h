@@ -16,6 +16,13 @@ typedef struct bbRenderingPipeline {
 
 } bbRenderingPipeline;
 
+bbFlag bbRenderingPipeline_new(
+    bbGraphics_app* graphics_app,
+    bbRenderingPipeline** rendering_pipeline,
+    bbHandle pixel_buffer_handle);
+
+
+
 bbFlag bbRenderingPipeline_newWindow(
     bbGraphics_app* graphics_app,
     bbRenderingPipeline** rendering_pipeline,
@@ -30,12 +37,12 @@ bbFlag bbRenderingPipelines_batchWidgetSprites(bbGraphics_app* graphics_app);
 bbFlag bbRenderingPipeline_renderWidgetSprites(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbRenderingPipelines_renderWidgetSprites(bbGraphics_app* graphics_app);
 
-
-
-bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline);
+bbFlag bbRenderingPipeline_batchWorldSpritesIndex(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbRenderingPipelines_batchWorldSprites(bbGraphics_app* graphics_app);
 
-bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, U32 index);
+bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline);
+bbFlag bbRenderingPipeline_renderWorldSpritesIndex(bbGraphics_app* graphics_app, U32 index);
 bbFlag bbRenderingPipelines_renderWorldSprites(bbGraphics_app* graphics_app);
 
 bbFlag bbPixelBuffer_displayWindow(bbGraphics_app* graphics_app, U32 index);

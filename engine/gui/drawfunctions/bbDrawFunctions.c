@@ -94,7 +94,6 @@ bbFlag bbDrawFunction_worldSprite(
     bbDrawFunction_cl *target)
 
 {
-    bbHere();
     bbGUI_app *app = target->gui_app;
     bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
