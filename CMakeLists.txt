@@ -383,3 +383,13 @@ set_target_properties(Test_WorldSprites PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
+
+###################################################
+
+
+add_executable(Test_FixedPoint
+        games/new_tests/maps/stand_alone_tests/Test_FixedPoint.c
+)
+
+
+###################################################

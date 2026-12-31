@@ -12,7 +12,7 @@
 
 int to_from(void) {
 
-    char out_string[BB_FP_STRING_LENGTH];
+    char out_string[bbFP_STRING_LENGTH];
     bbFP fp;
 
     printf("string to int to string:\n");
@@ -97,7 +97,7 @@ int to_from(void) {
 
 
     printf("BB_FP_NAN\n");
-    in_int = BB_FP_NAN;
+    in_int = bbFP_NAN;
     bbFP_toString(in_int,out_string);
     bbFP_fromString(out_string,&out_int);
     printf("%d -> %s -> %d\n",in_int,out_string, out_int);
@@ -132,7 +132,7 @@ int test_multiplication(void) {
     bbFP fp2;
 
 
-    char string3[BB_FP_STRING_LENGTH];
+    char string3[bbFP_STRING_LENGTH];
     bbFP fp3;
 
     string1 = "1";
@@ -211,7 +211,7 @@ int test_division(void) {
     bbFP fp2;
 
 
-    char string3[BB_FP_STRING_LENGTH];
+    char string3[bbFP_STRING_LENGTH];
     bbFP fp3;
 
     string1 = "1";
@@ -422,7 +422,39 @@ int print_table(void) {
             printf(" ");
     }
 
-    printf("\n};\n");
+    printf("\n};\n\n");
+
+    printf("static const I32 bbFP_cordicTable[16] = {\n");
+
+    for (int i = 0; i < 16; i++) {
+        long value = lround(65536.0 * atan(ldexp(1.0, -i)) / pi);
+
+        printf("%ld,", value);
+
+        if (i % 8 == 7)
+            printf("\n");
+        else
+            printf(" ");
+    }
+
+    printf("};\n\n");
+
+    printf("static const I32 bbFP_atanTable[1025] = {\n");
+
+    for (int i = 0; i <= 1024; i++) {
+        long value = lround(65536.0 * atan(i / 1024.0) / pi);
+
+        printf("%ld,", value);
+
+        if (i % 8 == 7)
+            printf("\n");
+        else
+            printf(" ");
+    }
+
+    printf("\n};\n\n");
+
+
     return 0;
 }
 
@@ -431,7 +463,7 @@ int test_sine(void) {
     bbFP fp_in;
     bbFP fp_out;
     char* string_in;
-    char string_out[BB_FP_STRING_LENGTH];
+    char string_out[bbFP_STRING_LENGTH];
 
     string_in = "0";
     bbFP_fromString(string_in,&fp_in);
@@ -521,12 +553,56 @@ int test_sine(void) {
 
     return 0;
 }
+static const double pi = 3.14159265358979323846;
+static void bbFP_testAtan2pi(bbFP y, bbFP x)
+{
+    bbFP result = bbFP_atan2pi(y, x);
+
+    double expected = atan2((double)y, (double)x) / pi;
+    double actual = (double)result / 65536.0;
+
+    printf("atan2pi(%d, %d) = %.10f, "
+           "expected %.10f, error %.2f LSB\n",
+           y, x, actual, expected,
+           (actual - expected) * 65536.0);
+}
+
+int test_atan2pi(void) {
+
+    printf("test quadrants:\n");
+    bbFP_testAtan2pi(0, 65536);
+    bbFP_testAtan2pi(65536, 65536);
+    bbFP_testAtan2pi(65536, 0);
+    bbFP_testAtan2pi(65536, -65536);
+    bbFP_testAtan2pi(0, -65536);
+    bbFP_testAtan2pi(-65536, -65536);
+    bbFP_testAtan2pi(-65536, 0);
+    bbFP_testAtan2pi(-65536, 65536);
+
+
+    printf("test asymmetric quadrants:\n");
+    bbFP_testAtan2pi(65536, 131072);
+    bbFP_testAtan2pi(65536, -131072);
+    bbFP_testAtan2pi(-65536, -131072);
+    bbFP_testAtan2pi(-65536, 131072);
+
+
+    printf("test vector magnitudes:\n");
+    bbFP_testAtan2pi(1, 2);
+    bbFP_testAtan2pi(16, 32);
+    bbFP_testAtan2pi(256, 512);
+    bbFP_testAtan2pi(65536, 131072);
+    bbFP_testAtan2pi(16777216, 33554432);
+
+    return 0;
+}
 
 int main(void) {
     //to_from();
     //test_multiplication();
     //test_division();
     //print_table();
-    test_sine();
+    //test_sine();
+    test_atan2pi();
     return 0;
 }
