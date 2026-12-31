@@ -305,7 +305,7 @@ int main(void) {
 
         for (I32 i = 0; i < BB_MAX_WINDOWS; i++)
         {
-            if (&graphics_app.windows[i]->rendering_buffers == NULL) continue;
+            if (graphics_app.windows[i] == NULL) continue;
             bbRenderingBuffers_clear(&graphics_app.windows[i]->rendering_buffers);
         }
     }

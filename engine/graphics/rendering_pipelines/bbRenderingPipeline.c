@@ -556,16 +556,16 @@ bbFlag bbRenderingPipeline_batchWorldSpritesIndex(bbGraphics_app* graphics_app, 
     bbRenderingPipeline_worldBatch_cl batch_cl = {0};
     batch_cl.rendering_buffers = rendering_buffers;
 
-    bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
-    rendering_buffers->world_draw_buffer_array.length);
+    //bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
+    //rendering_buffers->world_draw_buffer_array.length);
 
     bbArray_forEach(&rendering_buffers->world_draw_buffer_array, bbRenderingPipeline_batchWorldSprites_fn, &batch_cl);
 
 
     bbRenderingPipeline_flushWorldBatch(&batch_cl);
 
-    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
-        rendering_buffers->world_vertex_buffer_array.length);
+    //bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+    //    rendering_buffers->world_vertex_buffer_array.length);
 
     return bbSuccess;
 }
@@ -584,16 +584,16 @@ bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRen
     bbRenderingPipeline_worldBatch_cl batch_cl = {0};
     batch_cl.rendering_buffers = rendering_buffers;
 
-    bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
-    rendering_buffers->world_draw_buffer_array.length);
+    //bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
+    //rendering_buffers->world_draw_buffer_array.length);
 
     bbArray_forEach(&rendering_buffers->world_draw_buffer_array, bbRenderingPipeline_batchWorldSprites_fn, &batch_cl);
 
 
     bbRenderingPipeline_flushWorldBatch(&batch_cl);
 
-    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
-        rendering_buffers->world_vertex_buffer_array.length);
+    //bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+    //    rendering_buffers->world_vertex_buffer_array.length);
 
     return bbSuccess;
 }
@@ -620,8 +620,8 @@ bbFlag bbRenderingPipeline_renderWorldSpritesIndex(bbGraphics_app* graphics_app,
     bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
 
-    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
-    rendering_buffers->world_vertex_buffer_array.length);
+    //bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+    //    rendering_buffers->world_vertex_buffer_array.length);
 
     bbPixelBuffer* pixel_buffer;
     bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,
@@ -681,8 +681,8 @@ bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRe
     bbRenderingBuffers* rendering_buffers = &pipeline->rendering_buffers;
     bbRenderingEnvironment* rendering_environment = &pipeline->rendering_environment;
 
-    bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
-    rendering_buffers->world_vertex_buffer_array.length);
+    //bbDebug("rendering_buffers->world_vertex_buffer_array.length = %u\n",
+    //    rendering_buffers->world_vertex_buffer_array.length);
 
     bbPixelBuffer* pixel_buffer;
     bbTry(bbSegmentedPool_lookup(graphics_app->pixel_buffers.pool,

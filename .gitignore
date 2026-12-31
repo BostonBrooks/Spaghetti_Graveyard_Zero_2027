@@ -14,3 +14,5 @@ cmake-build-*/
 /.cccc/
 /games/test_game/maps/test_OpenGL/Test_OpenGL
 /Spaghetti_Graveyard_2027 2026-12-27.zip
+/games/new_tests/maps/graphics_thread_tests/render_pass/
+/games/new_tests/maps/graphics_thread_tests/batched_rendering/

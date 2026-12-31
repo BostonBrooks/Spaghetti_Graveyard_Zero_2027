@@ -19,6 +19,24 @@ find_package(OpenGL REQUIRED)
 #enable link time optimisation
 #set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 
+# Locate render pass shaders
+#if(WIN32)
+#    file(COPY "${CMAKE_SOURCE_DIR}/engine/graphics/render_pass/shaders/"
+#            DESTINATION "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/render_pass")
+#else()
+    file(CREATE_LINK
+            "${CMAKE_SOURCE_DIR}/engine/graphics/render_pass/shaders"
+            "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/render_pass"
+            SYMBOLIC
+    )
+
+file(CREATE_LINK
+        "${CMAKE_SOURCE_DIR}/engine/graphics/batched_rendering/shaders"
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/batched_rendering"
+        SYMBOLIC
+)
+#endif()
+
 # Allow includes relative to the repository root
 include_directories(
         ${PROJECT_SOURCE_DIR}

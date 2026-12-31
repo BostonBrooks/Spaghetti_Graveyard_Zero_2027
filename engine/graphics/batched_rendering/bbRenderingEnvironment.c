@@ -4,8 +4,8 @@
 #include "engine/graphics/bbGraphics_app.h"
 #include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/graphics/texture_heap/bbTextureHeap.h"
-
-
+#include  "engine/graphics/render_pass/bbShader.h"
+/* Shaders are going to another place
 static const char *widget_vertex_source =
     "#version 450 core\n"
     "layout(location = 0) in vec2 position;\n"
@@ -127,7 +127,9 @@ static const char *pixelbuffer_fragment_source =
         "    fragColour = texture(textures, UV);\n"
         "}\n";
 
+*/
 
+/*
 static GLuint compileShader(GLenum type, const char *source) {
     GLuint shader = glCreateShader(type);
 
@@ -150,33 +152,44 @@ static GLuint compileShader(GLenum type, const char *source) {
 }
 
 static GLuint program;
-
+*/
 GLuint createWidgetProgram(void) {
-    GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, widget_vertex_source);
+    // GLuint vertex = compileShader(
+    //     GL_VERTEX_SHADER, widget_vertex_source);
+    //
+    // GLuint fragment = compileShader(
+    //     GL_FRAGMENT_SHADER, widget_fragment_source);
+    //
+    // program = glCreateProgram();
+    //
+    // glAttachShader(program, vertex);
+    // glAttachShader(program, fragment);
+    //
+    // glLinkProgram(program);
+    //
+    // GLint success;
+    // glGetProgramiv(program, GL_LINK_STATUS, &success);
+    //
+    // if (!success) {
+    //     char log[4096];
+    //
+    //     glGetProgramInfoLog(program, sizeof(log), NULL, log);
+    //
+    //     bbDebug( "Program linking failed:\n%s\n", log);
+    //     exit(EXIT_FAILURE);
+    // }
+    //
+    // glDeleteShader(vertex);
+    // glDeleteShader(fragment);
 
-    GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, widget_fragment_source);
 
-    program = glCreateProgram();
-
-    glAttachShader(program, vertex);
-    glAttachShader(program, fragment);
-
-    glLinkProgram(program);
-
-    GLint success;
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
-
-    if (!success) {
-        char log[4096];
-
-        glGetProgramInfoLog(program, sizeof(log), NULL, log);
-
-        bbDebug( "Program linking failed:\n%s\n", log);
-        exit(EXIT_FAILURE);
-    }
-
+    GLuint vertex = bbShader_compileFromFile(
+    GL_VERTEX_SHADER,
+    "batched_rendering/widget_sprite.vert");
+    GLuint fragment = bbShader_compileFromFile(
+        GL_FRAGMENT_SHADER,
+        "batched_rendering/widget_sprite.frag");
+    GLuint program = bbShader_linkProgram(vertex, fragment);
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 
@@ -185,31 +198,41 @@ GLuint createWidgetProgram(void) {
 
 
 GLuint createWorldProgram(void) {
-    GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, world_vertex_source);
+    // GLuint vertex = compileShader(
+    //     GL_VERTEX_SHADER, world_vertex_source);
+    //
+    // GLuint fragment = compileShader(
+    //     GL_FRAGMENT_SHADER, world_fragment_source);
+    //
+    // program = glCreateProgram();
+    //
+    // glAttachShader(program, vertex);
+    // glAttachShader(program, fragment);
+    //
+    // glLinkProgram(program);
+    //
+    // GLint success;
+    // glGetProgramiv(program, GL_LINK_STATUS, &success);
+    //
+    // if (!success) {
+    //     char log[4096];
+    //
+    //     glGetProgramInfoLog(program, sizeof(log), NULL, log);
+    //
+    //     bbDebug( "Program linking failed:\n%s\n", log);
+    //     exit(EXIT_FAILURE);
+    // }
+    //
+    // glDeleteShader(vertex);
+    // glDeleteShader(fragment);
 
-    GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, world_fragment_source);
-
-    program = glCreateProgram();
-
-    glAttachShader(program, vertex);
-    glAttachShader(program, fragment);
-
-    glLinkProgram(program);
-
-    GLint success;
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
-
-    if (!success) {
-        char log[4096];
-
-        glGetProgramInfoLog(program, sizeof(log), NULL, log);
-
-        bbDebug( "Program linking failed:\n%s\n", log);
-        exit(EXIT_FAILURE);
-    }
-
+    GLuint vertex = bbShader_compileFromFile(
+    GL_VERTEX_SHADER,
+    "batched_rendering/world_sprite.vert");
+    GLuint fragment = bbShader_compileFromFile(
+        GL_FRAGMENT_SHADER,
+        "batched_rendering/world_sprite.frag");
+    GLuint program = bbShader_linkProgram(vertex, fragment);
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 
@@ -219,11 +242,11 @@ GLuint createWorldProgram(void) {
 static GLuint pixel_buffer_program;
 
 GLuint createPixelBufferProgram(void) {
-    GLuint vertex = compileShader(
-        GL_VERTEX_SHADER, pixelbuffer_vertex_source);
+    GLuint vertex = bbShader_compileFromFile(
+        GL_VERTEX_SHADER, "batched_rendering/pixel_buffer.vert");
 
-    GLuint fragment = compileShader(
-        GL_FRAGMENT_SHADER, pixelbuffer_fragment_source);
+    GLuint fragment = bbShader_compileFromFile(
+        GL_FRAGMENT_SHADER, "batched_rendering/pixel_buffer.frag");
 
     pixel_buffer_program = glCreateProgram();
 
