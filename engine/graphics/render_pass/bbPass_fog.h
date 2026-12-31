@@ -18,7 +18,7 @@ typedef struct {
     GLuint fog_colour_location;
 
     float fog_start;
-    float fog_end;
+    float fog_density;
     GLfloat fog_colour[4];
 
     GLuint vao;
@@ -30,7 +30,7 @@ typedef struct {
 bbFlag bbPass_fog_init(
     bbPass_fog_struct *compositor,
     float fog_start,
-    float fog_end,
+    float fog_density,
     const GLfloat fog_colour[4]);
 
 

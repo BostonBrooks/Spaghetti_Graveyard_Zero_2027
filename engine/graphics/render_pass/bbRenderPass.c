@@ -51,8 +51,8 @@ bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
 
     bbPass_fog_init(
         &render_pass->fog,
-        -2048.f,
-        2048.f,
+        1024.f,
+        0.001f,
         (GLfloat[4]){0.75f, 0.80f, 0.85f, 1.f});
 
 

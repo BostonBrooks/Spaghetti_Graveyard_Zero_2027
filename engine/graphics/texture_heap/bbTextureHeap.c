@@ -131,6 +131,11 @@ static bbFlag bbTextureHeap_newSegment(bbTextureHeap *heap, U32 num_layers) {
     GLuint texture_array;
     GLenum error;
 
+    while ((error = glGetError()) != GL_NO_ERROR)
+    {
+        printf("Pre-existing GL error: 0x%x\n", error);
+    }
+
     glCreateTextures(GL_TEXTURE_2D_ARRAY, 1, &texture_array);
     error = glGetError();
     bbAssert(error == GL_NO_ERROR,
