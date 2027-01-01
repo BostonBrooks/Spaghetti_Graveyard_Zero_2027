@@ -36,6 +36,8 @@
 #include "engine/graphics/pixel_buffers/bbPixelBuffer_clear.h"
 #include "engine/terrain/ground_surface/bbGroundSurface.h"
 
+bbHeightMap* global_bbHeightMap;
+
 int main(void) {
 
 
@@ -132,7 +134,7 @@ int main(void) {
 
     bbGroundSurfaces_init(&graphics_app, &ground_surfaces,
         (bbSquareCoords){6,7},
-        "graphics/HeightMap16_2.png");
+        "graphics/AmmoniteHeightMap.png");
 
     bbGroundSurface_init(&ground_surfaces,&ground_surface,
         NULL,(bbSquareCoords){1,1});

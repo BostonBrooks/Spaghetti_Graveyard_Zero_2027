@@ -37,8 +37,8 @@ void main()
     layer = vertexLayer;
     binding = vertexBinding;
 
-    const vec2 sprite_size = vec2(320.0, 400.0);
-    const vec2 sprite_origin = vec2(160.0, 370.0);
+    const vec2 sprite_size = vec2(80.0, 100.0);
+    const vec2 sprite_origin = vec2(40.0, 100.0);
     vec3 relative_position = position - camera_sub_square;
     const float POINTS_PER_SQUARE = 4096.0;
     relative_position.xy += vec2(delta_square) * POINTS_PER_SQUARE;

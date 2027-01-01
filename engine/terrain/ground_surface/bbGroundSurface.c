@@ -52,6 +52,8 @@ bbFlag bbGroundSurfaces_init(bbGraphics_app* graphics_app,
         }
     }
 
+    global_bbHeightMap = &surfaces->height_map;
+
 
     return bbSuccess;
 }
