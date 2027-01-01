@@ -445,5 +445,6 @@ static void APIENTRY bbGL_debugCallback(
     if (type == GL_DEBUG_TYPE_ERROR)
     {
         bbDebug("OpenGL error: %s", message);
+        bbAssert(false);
     }
 }

@@ -21,7 +21,8 @@ bbFlag bbRenderingEnvironment_initWorld(bbGraphics_app* graphics_app, bbRenderin
 
     sfContext_setActive(graphics_app->default_context, sfTrue);
 
-    rendering_environment->world_program = createWorldProgram();
+    GLuint program = createWorldProgram();
+    rendering_environment->world_program = program;
     //rendering_environment->layer_location = glGetUniformLocation(rendering_environment->widget_program, "layer");
 
     glCreateVertexArrays(1, &rendering_environment->world_vao);
@@ -31,7 +32,7 @@ bbFlag bbRenderingEnvironment_initWorld(bbGraphics_app* graphics_app, bbRenderin
     ///May want to allocate this dynamically
     glNamedBufferStorage(
         rendering_environment->world_vbo,
-        200000 * sizeof(bbWorldSpriteVertexBuffer_element),
+        200000 * sizeof(bbWorldSpriteVertex),
         NULL,
         GL_DYNAMIC_STORAGE_BIT
     );
@@ -50,8 +51,8 @@ bbFlag bbRenderingEnvironment_initWorld(bbGraphics_app* graphics_app, bbRenderin
     glEnableVertexArrayAttrib(rendering_environment->world_vao, 0);
 
     glVertexArrayAttribFormat(
-        rendering_environment->world_vao, 0, 2,
-        GL_FLOAT, GL_FALSE, offsetof(bbWorldSpriteVertex, x));
+        rendering_environment->world_vao, 0, 3,
+        GL_FLOAT, GL_FALSE, offsetof(bbWorldSpriteVertex, i));
 
     glVertexArrayAttribBinding(rendering_environment->world_vao, 0, 0);
 
@@ -59,9 +60,9 @@ bbFlag bbRenderingEnvironment_initWorld(bbGraphics_app* graphics_app, bbRenderin
     glEnableVertexArrayAttrib(rendering_environment->world_vao, 1);
 
     glVertexArrayAttribFormat(
-        rendering_environment->world_vao, 1, 2,
+        rendering_environment->world_vao, 1, 4,
         GL_FLOAT, GL_FALSE,
-        offsetof(bbWorldSpriteVertex, u));
+        offsetof(bbWorldSpriteVertex, u0));
 
     glVertexArrayAttribBinding(rendering_environment->world_vao, 1, 0);
 
@@ -88,6 +89,29 @@ bbFlag bbRenderingEnvironment_initWorld(bbGraphics_app* graphics_app, bbRenderin
 
     glVertexArrayAttribBinding(
         rendering_environment->world_vao, 3, 0);
+
+    // Advance buffer binding 0 once per sprite instance
+    glVertexArrayBindingDivisor(
+        rendering_environment->world_vao, 0, 1);
+
+    //Get uniform locations and init
+
+
+    rendering_environment->buffer_size_id =
+        glGetUniformLocation(program, "buffer_size");
+    glProgramUniform2f(program, rendering_environment->buffer_size_id, 720.f, 480.f);
+
+    rendering_environment->scale_id =
+        glGetUniformLocation(program, "scale");
+    glProgramUniform1f(program, rendering_environment->scale_id, 1.f);
+
+    rendering_environment->camera_sub_square_id =
+        glGetUniformLocation(program, "camera_sub_square");
+    glProgramUniform3f(program, rendering_environment->camera_sub_square_id, 0.f, 0.f, 0.f);
+
+    rendering_environment->delta_square_id =
+    glGetUniformLocation(program, "delta_square");
+    glProgramUniform2i(program, rendering_environment->delta_square_id, 0, 0);
 
     return bbSuccess;
 }

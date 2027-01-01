@@ -433,3 +433,24 @@ set_target_properties(Test_PixelBufferPipeline PROPERTIES
 )
 
 ###################################################
+
+
+add_executable(Test_WorldTree
+        games/new_tests/maps/graphics_thread_tests/Test_WorldTree.c
+        engine/game_world/bbGameWorld_submitSprites.c
+        engine/terrain/ground_surface/bbGroundSurface.c
+        engine/geometry/bbHeightMap.c
+)
+target_link_libraries(Test_WorldTree PRIVATE
+        bbLua
+        bbGraphics
+        bbStorage
+        bbGUI
+        OpenGL::GL
+)
+set_target_properties(Test_WorldTree PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
+)
+
+###################################################

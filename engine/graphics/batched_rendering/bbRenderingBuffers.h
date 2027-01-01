@@ -3,6 +3,7 @@
 #include "bbRenderingEnvironment.h"
 #include "engine/graphics/widget_sprites/bbWidgetSprite.h"
 #include "engine/common/bbDynamicArray.h"
+#include "engine/geometry/bbGeometry.h"
 
 #define BB_MAX_SPRITE_BINDINGS 4
 
@@ -14,8 +15,8 @@ typedef struct {
 } bbWidgetDrawBuffer_element;
 
 typedef struct {
-    float x0, y0, x1, y1;
-    float u0, v0, u1, v1;
+    bbMapCoords map_coords;
+    GLfloat u0,v0,u1,v1;
     GLuint texture_array;
     U32 array_layer;
 } bbWorldDrawBuffer_element;
@@ -67,15 +68,12 @@ typedef struct {
 
 typedef struct bbWorldSpriteVertex
 {
-    GLfloat x,y;
-    GLfloat u,v;
+    GLfloat i,j,k;
+    GLfloat u0,v0,u1,v1;
     GLuint layer;
     GLuint binding;
 } bbWorldSpriteVertex;
 
-typedef struct {
-    bbWorldSpriteVertex vertices[6];
-} bbWorldSpriteVertexBuffer_element;
 
 typedef bbDynamicArray(bbPixelDrawBuffer_element) bbPixelDrawBuffer_Array;
 
@@ -84,7 +82,7 @@ typedef bbDynamicArray(bbWidgetSpriteVertexBuffer_element) bbWidgetVertexBuffer_
 typedef bbDynamicArray(bbWidgetSpriteBatchBuffer_element) bbWidgetSpriteBatchBuffer_Array;
 
 typedef bbDynamicArray(bbWorldDrawBuffer_element) bbWorldDrawBuffer_Array;
-typedef bbDynamicArray(bbWorldSpriteVertexBuffer_element) bbWorldVertexBuffer_Array;
+typedef bbDynamicArray(bbWorldSpriteVertex) bbWorldVertexBuffer_Array;
 typedef bbDynamicArray(bbWorldSpriteBatchBuffer_element) bbWorldSpriteBatchBuffer_Array;
 
 
@@ -99,6 +97,7 @@ typedef struct bbRenderingBuffers {
     bbWorldSpriteBatchBuffer_Array world_batch_buffer_array;
 
     GLint max_bindings;
+    //bbSquareCoords camera_square_coords;
 } bbRenderingBuffers;
 
 bbFlag bbRenderingBuffers_init(bbRenderingBuffers *rendering_buffers);

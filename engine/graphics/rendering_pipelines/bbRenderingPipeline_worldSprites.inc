@@ -1,9 +1,11 @@
-
+#include "engine/graphics/batched_rendering/bbRenderingBuffers.h"
 
 typedef struct bbRenderingPipeline_worldBatch_cl {
     bbRenderingBuffers *rendering_buffers;
 
     bbWorldSpriteBatchBuffer_element current_batch_element;
+
+    bbSquareCoords camera_square_coords;
 } bbRenderingPipeline_worldBatch_cl;
 
 static U32 bbRenderingPipeline_getWorldBinding(
@@ -40,6 +42,8 @@ static bbFlag bbRenderingPipeline_flushWorldBatch(bbRenderingPipeline_worldBatch
     if (batch->vertex_count == 0)
         return bbSuccess;
 
+
+    //TODO first_vertex -> first instance
     U32 first_vertex = batch->first_vertex + batch->vertex_count;
 
     bbArray_push(&rendering_buffers->world_batch_buffer_array, *batch);
@@ -57,11 +61,11 @@ bbFlag bbRenderingPipeline_batchWorldSprites_fn (bbWorldDrawBuffer_element* draw
 
     bbRenderingBuffers *rendering_buffers = cl->rendering_buffers;
     bbWorldSpriteBatchBuffer_element* batch = &cl->current_batch_element;
-
-    float x0 = draw_buffer_element->x0;
-    float y0 = draw_buffer_element->y0;
-    float x1 = draw_buffer_element->x1;
-    float y1 = draw_buffer_element->y1;
+    float i = draw_buffer_element->map_coords.sub_square.i
+    + POINTS_PER_SQUARE *(draw_buffer_element->map_coords.square.i - cl->camera_square_coords.i);
+    float j = draw_buffer_element->map_coords.sub_square.j
+    + POINTS_PER_SQUARE *(draw_buffer_element->map_coords.square.j - cl->camera_square_coords.j);;
+    float k = draw_buffer_element->map_coords.sub_square.k;
     float u0 = draw_buffer_element->u0;
     float v0 = draw_buffer_element->v0;
     float u1 = draw_buffer_element->u1;
@@ -79,25 +83,26 @@ bbFlag bbRenderingPipeline_batchWorldSprites_fn (bbWorldDrawBuffer_element* draw
 
     bbAssert(binding < rendering_buffers->max_bindings);
 
-    bbWorldSpriteVertexBuffer_element batch_element = {
-        .vertices = {
-            {x0, y0, u0, v0, layer, binding},
-            {x1, y0, u1, v0, layer, binding},
-            {x0, y1, u0, v1, layer, binding},
-            {x1, y0, u1, v0, layer, binding},
-            {x0, y1, u0, v1, layer, binding},
-            {x1, y1, u1, v1, layer, binding}
-        }
+    bbWorldSpriteVertex batch_element = {
+        .i = i,
+        .j = j,
+        .k = k,
+        .u0 = u0,
+        .v0 = v0,
+        .u1 = u1,
+        .v1 = v1,
+        .layer = layer,
+        .binding = binding
     };
 
     bbAssert(rendering_buffers->world_vertex_buffer_array.length < 200000);
     bbArray_push(&rendering_buffers->world_vertex_buffer_array, batch_element);
 
 
-    batch->vertex_count += 6;
+    batch->vertex_count++;
 
     bbAssert(batch->first_vertex + batch->vertex_count
-    == rendering_buffers->world_vertex_buffer_array.length * 6);
+    == rendering_buffers->world_vertex_buffer_array.length);
 
     return bbSuccess;
 }
@@ -131,7 +136,7 @@ bbFlag bbRenderingPipeline_batchWorldSpritesIndex(bbGraphics_app* graphics_app, 
 
 
 /// Convert sprite draw instructions into vertices and texture binding batches.
-bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline)
+bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline, bbSquareCoords camera_square_coords)
 {
 
     bbAssert(graphics_app != NULL && pipeline != NULL);
@@ -141,6 +146,7 @@ bbFlag bbRenderingPipeline_batchWorldSprites(bbGraphics_app* graphics_app, bbRen
         rendering_buffers->world_batch_buffer_array.length == 0);
 
     bbRenderingPipeline_worldBatch_cl batch_cl = {0};
+    batch_cl.camera_square_coords = camera_square_coords;
     batch_cl.rendering_buffers = rendering_buffers;
 
     //bbDebug("rendering_buffers->world_draw_buffer_array.length = %u\n",
@@ -199,7 +205,7 @@ bbFlag bbRenderingPipeline_renderWorldSpritesIndex(bbGraphics_app* graphics_app,
         glNamedBufferSubData(
          rendering_environment->world_vbo,
      0,
-    sizeof(bbWidgetSpriteVertexBuffer_element)* rendering_buffers->world_vertex_buffer_array.length,
+    sizeof(bbWorldSpriteVertex)* rendering_buffers->world_vertex_buffer_array.length,
     rendering_buffers->world_vertex_buffer_array.data
     );
 
@@ -233,7 +239,10 @@ bbFlag bbRenderingPipeline_renderWorldSpritesIndex(bbGraphics_app* graphics_app,
 }
 
 
-bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRenderingPipeline* pipeline)
+bbFlag bbRenderingPipeline_renderWorldSprites(
+    bbGraphics_app* graphics_app,
+    bbRenderingPipeline* pipeline,
+    bbPixelBuffer* depth_buffer)
 {
 
     bbAssert(graphics_app != NULL && pipeline != NULL);
@@ -256,6 +265,7 @@ bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRe
     glViewport(0, 0, pixel_buffer->width, pixel_buffer->height);
 
 
+
     if (rendering_buffers->world_vertex_buffer_array.length > 0) {
         glNamedBufferSubData(
          rendering_environment->world_vbo,
@@ -265,7 +275,7 @@ bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRe
     );
 
 
-
+        glBindTextureUnit(4,depth_buffer->shared_texture);
 
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -280,11 +290,12 @@ bbFlag bbRenderingPipeline_renderWorldSprites(bbGraphics_app* graphics_app, bbRe
             {
                 glBindTextureUnit(j, batch->textures[j]);
             }
-
-            glDrawArrays(
+            glDrawArraysInstancedBaseInstance(
                 GL_TRIANGLES,
-                batch->first_vertex,
-                batch->vertex_count);
+                0,
+                6,
+                batch->vertex_count,
+                batch->first_vertex);
         }
 
         //bbDebug("Rendered to FBO in the shared context\n");

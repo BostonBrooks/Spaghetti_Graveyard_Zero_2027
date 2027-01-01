@@ -94,6 +94,7 @@ bbFlag bbDrawFunction_worldSprite(
     bbDrawFunction_cl *target)
 
 {
+    /*
     bbGUI_app *app = target->gui_app;
     bbRenderingBuffers* rendering_buffers = &target->window->rendering_pipeline->rendering_buffers;
 
@@ -147,6 +148,8 @@ bbFlag bbDrawFunction_worldSprite(
     bbHere();
 
     //bbDebug("draw call batched\n");
+
+    */
     return bbSuccess;
 
 }
