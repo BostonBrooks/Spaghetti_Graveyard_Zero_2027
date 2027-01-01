@@ -22,6 +22,10 @@ typedef struct {
     GLuint world_vao;
     GLuint world_vbo;
     GLuint world_program;
+    GLint  buffer_size_id;
+    GLint  scale_id;
+    GLint  camera_sub_square_id;
+    GLint  delta_square_id;
 
 } bbRenderingEnvironment;
 

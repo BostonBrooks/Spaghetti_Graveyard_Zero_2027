@@ -59,3 +59,16 @@ bbFlag bbRenderPass_init(bbRenderPass* render_pass) {
 
     return bbSuccess;
 }
+
+
+bbFlag bbRenderPass_copy(bbPixelBuffer* source, bbPixelBuffer* destination)
+{
+    glCopyImageSubData(
+    source->shared_texture, GL_TEXTURE_2D, 0,
+    0, 0, 0,
+    destination->shared_texture, GL_TEXTURE_2D, 0,
+    0, 0, 0,
+    source->width, source->height, 1);
+
+    return bbSuccess;
+}

@@ -1,6 +1,6 @@
 
 
-#include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.h"
+#include "engine/graphics/rendering_pipelines/bbRenderingPipeline_resizeWindow.h"
 #include "engine/common/bbDiagnostics.h"
 
 ///set the resolution for a rendering pipeline that has a windowed pixel buffer

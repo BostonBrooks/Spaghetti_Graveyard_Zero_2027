@@ -13,6 +13,9 @@ typedef struct {
     U16* elevations;
 } bbHeightMap;
 
+
+extern bbHeightMap* global_bbHeightMap;
+
 typedef bbSubSquareCoords bbTileVertices[6];
 
 bbFlag bbHeightMap_init(

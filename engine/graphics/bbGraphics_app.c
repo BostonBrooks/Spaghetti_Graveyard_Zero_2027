@@ -32,6 +32,13 @@ bbFlag bbGraphics_init(bbGraphics_app* graphics_app,
     glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
     glDebugMessageCallback(bbGL_debugCallback, NULL);
 
+    glDebugMessageControl(
+    GL_DONT_CARE,
+    GL_DONT_CARE,
+    GL_DEBUG_SEVERITY_NOTIFICATION,
+    0, NULL, GL_FALSE
+);
+
     graphics_app->default_context = context;
 
     GLint max_texture_units;
@@ -438,5 +445,6 @@ static void APIENTRY bbGL_debugCallback(
     if (type == GL_DEBUG_TYPE_ERROR)
     {
         bbDebug("OpenGL error: %s", message);
+        bbAssert(false);
     }
 }
