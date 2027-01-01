@@ -148,6 +148,12 @@ int main(void) {
     bbAssert(!bbPixelBuffer_new(&graphics_app.pixel_buffers,
         &depth,&depth_handle,720,480,GL_R32F,"ANON"));
 
+
+    bbPixelBuffer* scene_depth;
+    bbHandle scene_depth_handle;
+    bbAssert(!bbPixelBuffer_new(&graphics_app.pixel_buffers,
+        &scene_depth,&scene_depth_handle,720,480,GL_R32F,"ANON"));
+
     bbPixelBuffer_clear(depth,FLT_MAX, 0.f, 0.f, 1.f);
     //
     // bbAssert(!bbGroundSurface_draw(
@@ -268,9 +274,12 @@ int main(void) {
             buffer1_handle,
             depth_handle);
 
+
+        bbRenderPass_copy(depth, scene_depth);
+
         bbPass_fog(
             &graphics_app.render_pass,
-            depth,
+            scene_depth,
             buffer1,
             buffer2);
         glFinish();

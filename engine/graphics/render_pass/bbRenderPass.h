@@ -21,4 +21,5 @@ typedef struct bbRenderPass {
 
 bbFlag bbRenderPass_init(bbRenderPass* render_passes);
 
+bbFlag bbRenderPass_copy(bbPixelBuffer* source, bbPixelBuffer* destination);
 #endif //BB_RENDER_PASS_H
