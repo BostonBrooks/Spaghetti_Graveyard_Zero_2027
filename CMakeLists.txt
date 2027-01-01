@@ -143,7 +143,7 @@ add_library(bbGraphics STATIC
         engine/graphics/rendering_pipelines/bbRenderingPipeline.c
         engine/graphics/batched_rendering/bbRenderingBuffers.c
         engine/graphics/events/bbGraphicsEvent.c
-        engine/graphics/rendering_pipelines/bbRenderingPipeline_resize.c
+        engine/graphics/rendering_pipelines/bbRenderingPipeline_resizeWindow.c
         engine/graphics/pixel_buffers/bbPixelBuffers.c
         engine/graphics/vertex_arrays/bbVertexArray.c
         engine/graphics/render_pass/HeightMap_interpolate.c
