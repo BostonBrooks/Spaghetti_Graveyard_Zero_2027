@@ -432,4 +432,12 @@ set_target_properties(Test_PixelBufferPipeline PROPERTIES
         "${CMAKE_SOURCE_DIR}/games/new_tests/maps/graphics_thread_tests/"
 )
 
+
+###################################################
+
+
+add_executable(Test_bbPath
+        games/new_tests/maps/stand_alone_tests/Test_bbPath.c
+)
+
 ###################################################
