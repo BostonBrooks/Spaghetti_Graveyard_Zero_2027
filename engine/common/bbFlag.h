@@ -31,7 +31,8 @@ typedef enum {
     X(bbNotFound,       16,  bbFlagType_controlFlow,    "Not found ie key not found in dictionary")\
     X(bbEOF,            17,  bbFlagType_controlFlow,    "Reached to end of a list")\
     X(bbNullArgument,   18,  bbFlagType_error,          "Passing a null argument")\
-    X(bbStub,           19,  bbFlagType_success,        "Returnoing from a function that is not implemented")
+    X(bbStub,           19,  bbFlagType_success,        "Returnoing from a function that is not implemented")\
+    X(bbOutOfSpace,     20,  bbFlagType_error,          "A fixed size buffer has run out of space")
 
 #define X(name, value, type, description) name = value,
 

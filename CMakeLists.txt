@@ -454,3 +454,11 @@ set_target_properties(Test_WorldTree PROPERTIES
 )
 
 ###################################################
+
+
+
+add_executable(Test_bbPath
+        games/new_tests/maps/stand_alone_tests/Test_bbPath.c
+)
+
+###################################################
